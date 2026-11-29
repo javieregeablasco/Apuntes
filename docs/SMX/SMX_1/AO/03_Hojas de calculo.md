@@ -560,9 +560,8 @@ Reúne todas las opciones para obtener asistencia, acceder a la documentación o
         1. A partir del momento de apertura de la tarea, dispondréis de **2 semanas** para subir vuestros trabajos.
         1. Pasado ese tiempo la tarea se cerrará y ya no será posible subir vuestras respuestas.         
 
-### HASTA AQUI
+### Tarea RA3-CEc-4 - Formúlas y funciones avanzadas
 
-### **Tarea RA3-CEc-4 - Formúlas y funciones avanzadas**
 En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva ley de FP, es decir:  
 
 - Los alumnos deberan obtener **una nota superior a 5** en todos los RA's para superar el módulo.
@@ -576,8 +575,10 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
 
     **Condiciones para la evaluación del alumnado**  
 
-    - **El alumno será evaluado por resultados de aprendizaje (RA) que a la vez se componen de criterios de evaluación (CE)**. Para aprobar el módulo, el alumno deberá sacar **una nota superior o igual a 5 en todos los RA's**.  
-    - **La nota final** que abtendrá el alumno en **el módulo** será **la media ponderada de todos los RA's**. **Ejemplo:** `Nota final módulo = 0.25*RA1 + 0.40*RA2 + 0.35*RA3`.    
+    - **El alumno será evaluado por resultados de aprendizaje (RA) que a la vez se componen de criterios de evaluación (CE)**.
+    - Para aprobar el módulo, el alumno deberá sacar **una nota superior o igual a 5 en todos los RA's**.  
+    - **La nota final** que abtendrá el alumno en **el módulo** será **la media ponderada de todos los RA's**.
+        - **Ejemplo:** `Nota final módulo = 0.25*RA1 + 0.40*RA2 + 0.35*RA3`.    
     - Cada RA se compone de **una serie de criterios de evaluación**. Para aprobar el RA el alumno deberá sacar **una nota superior a 5 en el RA y además una nota superior a 3 en cada criterio de evaluación (CE)**.  
     - **La nota final de cada RA** será **la media ponderada de todos los criterios de evaluación**. **Ejemplo:** `Nota final RA2 = 0.25*CEa + 0.50*CEb + 0.25*CEc`.  
     - **Cada criterio de evaluación** se compone de **una serie de métodos de evaluación** (tareas, exámenes, exposiciones orales...).  
@@ -723,7 +724,10 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
         El archivo a subir deberá ser de tipo **.ods** (formato nativo de LibreOffice Calc).  
         **No se aceptará ningún otro formato de archivo**.  
 
-### **Tarea RA3-CEd-1 - Gráficos**
+### HASTA AQUI
+
+### Tarea RA3-CEd-1 - Gráficos
+
 Los gráficos son representaciones visuales de datos que facilitan la comprensión y el análisis de la información.  
 Permiten identificar patrones, tendencias y relaciones entre diferentes conjuntos de datos de manera más intuitiva que con tablas de datos.  
 
