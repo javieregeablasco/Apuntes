@@ -45,7 +45,8 @@ Tipos (iconos disponibles).
 
 ## Insertar símbolos
 
-    
+!!! tip ":black_small_square: Texto 1<br>:black_small_square: Texto 2"
+
 ## Admonition anidados
 
 Utilizar en tareas.
