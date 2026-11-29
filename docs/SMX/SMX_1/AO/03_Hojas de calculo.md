@@ -595,7 +595,7 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
 
     |**Criterios de evaluación de la unidad didáctica:**|Ponderación|
     |-|:-:|
-    |**a)** Se ha personalizado las opciones de software y barra de herramientas. |5%|
+    |**a)** Se ha personalizado las opciones de software y barra de herramientas.<br><br>**CEa** = RA3-CEa |5%|
     |**CEa** = RA3-CEa||
     |**b)** Se han utilizado los diversos tipos de datos y referencia para celdas, rangos, hojas y libros. |15%|
     |**CEb** = 0.5xRA3-CEb-1 + 0.5xRA3-CEb-2  ||
