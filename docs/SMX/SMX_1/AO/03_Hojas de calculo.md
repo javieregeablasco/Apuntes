@@ -570,7 +570,7 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
 - Para el cálculo de la nota final de cada alumno se aplicará **una ponderación entre RA's**.
 - Para el cálculo de **la nota de cada RA** se aplicará **una ponderación entre CE's**.
 
-!!! exercice "Tarea RA3-CEc-4 - Trabajando con fórmulas y funciones avanzadas"
+!!! note "Tarea RA3-CEc-4 - Trabajando con fórmulas y funciones avanzadas"
     En este ejercicio, haremos una calificador similar al que se usa para evaluar los alumnos en los ciclos formativos de formacion profesional. Para ello haremos uso de todo lo aprendido hasta ahora y empezaremos a usar **el asistente para funciones LibreOffice Calc para elaborar fórmulas avanzadas**.
 
     **Condiciones para la evaluación del alumnado**  
@@ -590,7 +590,7 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
     - **La nota final del criterio de evaluación** será **la media ponderada** de todos **los métodos de evaluación**.
         - **Ejemplo:** `Nota CEa = 0.50*CEa1 + 0.25*CEa2 + 0.25*CEa3`.     
 
-    !!! sucess "Ejemplo real"  
+    !!! success "Ejemplo real"  
 
         **RA3. Elabora documentos y plantillas de cálculo, describiendo y aplicando opciones avanzadas de hojas de cálculo.**  
 
@@ -605,13 +605,12 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
         |**g)** = Se ha utilizado la hoja de cálculo como base de datos: formularios, creación de listas, filtrado, protección y ordenación de datos.<br><br>**CEg** = 0.5xRA3-CEg-1 + 0.5xRA3-CEg-2|25%|
         |**h)** Se han utilizado aplicaciones y periféricos para introducir textos, números, códigos e imágenes.<br><br>**CEh** = RA3-CEh|5%|
     
-    !!! exercise "Tarea parte 1. Descargar el archivo"  
-    Descargar y abrir el archivo 'RA3-CEc-4' pinchando en el enlace siguiente: [Descargar archivo](./03_hojas_de_calculo/tareas/RA3-CEc-4%20nombreapellidos.ods).  
-    La hoja de cálculo se compone de 7 hojas.
-
-    - En la hoja **Módulo** encontraréis las notas de cada RA y más elementos de control estadístico.
-    - En la hojas **RA1, RA2 y RA3** encontraréis las notas de cada criterio de evaluación.
-    - En la hojas **RA1 Ponderaciones, RA2 Ponderaciones y RA3 Ponderaciones** encontraréis todas las ponderaciones que se usarán para **el cálculo de los RA's, CE's y nota final del módulo**.
+    !!! tip "Tarea parte 1. Descargar el archivo"  
+        - Descargar y abrir el archivo 'RA3-CEc-4' pinchando en el enlace siguiente: [Descargar archivo](./03_hojas_de_calculo/tareas/RA3-CEc-4%20nombreapellidos.ods).  
+        - La hoja de cálculo se compone de 7 hojas.
+            1. En la hoja **Módulo** encontraréis las notas de cada RA y más elementos de control estadístico.
+            1. En la hojas **RA1, RA2 y RA3** encontraréis las notas de cada criterio de evaluación.
+            1. En la hojas **RA1 Ponderaciones, RA2 Ponderaciones y RA3 Ponderaciones** encontraréis todas las ponderaciones que se usarán para **el cálculo de los RA's, CE's y nota final del módulo**.
     
     !!! exercise "Tarea parte 2"
     
