@@ -643,6 +643,7 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
         - Insertar la columna **Nota final CE** y aplicar **==la fórmula lógica SI()==** que **devolverá el valor de la columna anterior con las siguientes condiciones**:  
             1. Si la nota es **superior a 3**, la fórmula devolverá el valor de la columna **Primer crivado**.   
             1. Si la nota es **inferior o igual a 3** o el valor de la celda es **Recuperar**, la fórmula devolverá **Recuperar**.   
+        
         !!! abstract "Poner un formato condicional a la columna Nota CEa de la siguiente manera:"  
             - Si la nota es superior a 5 aplicar el estilo **bueno**.  
             - Si la nota es igual a 5 aplicar el estilo **neutro**.  
@@ -654,24 +655,26 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
             - Si la celda **no contiene** "Recuperar", aplicar el estilo **neutro**.  
       
         !!! Success "Resultado esperado hasta ahora (sin aplicar estilos e inmovilizando una columna)"  
-            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cec4-5.png){ .leftsietecero .margintopbottom10}<br>   
+            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cec4-5.png){ .leftsietecero .margintopbottom10}
 
         - Repetir los pasos anteriores con los criterios de evaluación CEb y CEc.
 
         !!! Success "Resultado esperado hasta ahora (sin aplicar estilos)"
-            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cec4-6.png){ .left .margintopbottom10}<br>
+            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cec4-6.png){ .left .margintopbottom10}
 
         - La columna **Nota final RA** ya tiene la fórmula que calcula la nota final del RA que devuelve la nota del alumno o Ordinaria si el alumno debe recuperar algún RA. Aplicarle un formato condicional que aplique el estilo **Malo** si el contenido de la celda es igual a "Ordinaria" y "Bueno" si es diferente. 
         - Las columnas **CEa, CEb, CEc** ya tienen la fórmula que decide si el alumno ha de recuperar el CE correspondiente. Aplicarle un formato condicional que aplique el estilo **Error** si el contenido de la celda es igual a "X" y "Neutro" si es diferente a "X".    
     
-        !!! Success "Resultado esperado hasta ahora (sin aplicar estilos)"  
-            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cec4-7.png){ .left .margintopbottom10}<br>   
+        !!! success "Resultado esperado hasta ahora (sin aplicar estilos)"  
+            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cec4-7.png){ .left .margintopbottom10}
         
         !!! success "Resultado final de la hoja RA1"  
-            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cec4-8.png){ .left .margintopbottom10}<br>   
+            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cec4-8.png){ .left .margintopbottom10}
+        
         !!! warning "Repetir las instrucciones anteriores con las hojas RA2 y RA3 y también con las hojas RA1 Ponderaciones, RA2 Ponderaciones y RA3 Ponderaciones**.  
+
     **Resultado esperado para RA2**
-    ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cec4-9.png){ .left .margintopbottom10}<br>   
+    ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cec4-9.png){ .left .margintopbottom10}
     **Resultado esperado para RA3**
     ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cec4-10.png){ .left .margintopbottom10}<br>   
 
