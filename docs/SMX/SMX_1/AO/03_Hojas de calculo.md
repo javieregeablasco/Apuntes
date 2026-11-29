@@ -607,7 +607,8 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
     
     !!! tip "Tarea parte 1. Descargar el archivo"  
         - Descargar y abrir el archivo 'RA3-CEc-4' pinchando en el enlace siguiente: [Descargar archivo](./03_hojas_de_calculo/tareas/RA3-CEc-4%20nombreapellidos.ods).  
-        - La hoja de cálculo se compone de 7 hojas.
+        - La hoja de cálculo se compone de **8 hojas**.
+            1. En la hoja **RA** encontrareís un ejemplo de como se realiza **el cálculo de la nota de los RA y de la nota final**. 
             1. En la hoja **Módulo** encontraréis las notas de cada RA y más elementos de control estadístico.
             1. En la hojas **RA1, RA2 y RA3** encontraréis las notas de cada criterio de evaluación.
             1. En la hojas **RA1 Ponderaciones, RA2 Ponderaciones y RA3 Ponderaciones** encontraréis todas las ponderaciones que se usarán para **el cálculo de los RA's, CE's y nota final del módulo**.
