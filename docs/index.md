@@ -43,6 +43,9 @@ Tipos (iconos disponibles).
 !!! example "example"
 !!! quote "quote"
 
+## Insertar símbolos
+
+    
 ## Admonition anidados
 
 Utilizar en tareas.
