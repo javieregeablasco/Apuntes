@@ -682,7 +682,7 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
             - Recuperar los valores de la columna "Nota final RA" (columna AC) de las hojas RA1, RA2 y RA3.
             - Aplicar un formato condicional **Malo** si el valor de la celda contiene "Ordinaria" y **Neutro** si no lo contiene. 
 
-        !!! absbract "`Columna Nota final módulo`"
+        !!! absbract "Columna `Nota final módulo`"
             - Aplicar la fórmula: SI(ESNUMERICO(suma ponderada de RA1, RA2 y RA3); (suma ponderada de RA1, RA2 y RA3); "Ordinaria") (no hacer, la fórmula ya está puesta).  
             - Aplicar un formato condicional **Malo** si el valor de la celda contiene "Ordinaria" y **Bueno** si no lo contiene.
      
@@ -702,9 +702,12 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
             - Para ello usar la fórmula **==CONTAR.SI.CONJUNTO(intervalo_1 de celdas a contar; criterio_1 de selección; intervalo_2 de celdas a contar; criterio_2 de selección; ...)==**.
   
     !!! warning "Entrega de la tarea"
-        Subir la tarea a AULES en el apartado correspondiente.  
-        El archivo a subir deberá ser de tipo **.ods** (formato nativo de LibreOffice Calc).  
-        **No se aceptará ningún otro formato de archivo**.  
+        1. Guardar vuestra tarea como **RA3-CEc-4-NombreApellidosAlumno**.
+        1. Subir vuestra tarea a la tarea correspondiente de aules.  
+        1. Los archivos a subir deberán ser de tipo OpenDocument Spreasheet (.ods) (formato predeterminado de LibreOffice Calc).  
+        1. **No se aceptará ningún otro formato de archivo**.
+        1. A partir del momento de apertura de la tarea, dispondréis de **2 semanas** para subir vuestros trabajos.
+        1. Pasado ese tiempo la tarea se cerrará y ya no será posible subir vuestras respuestas. 
 
 ### HASTA AQUI
 
