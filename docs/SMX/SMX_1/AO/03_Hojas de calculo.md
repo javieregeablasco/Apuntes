@@ -579,8 +579,12 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
     - Para aprobar el módulo, el alumno deberá sacar **una nota superior o igual a 5 en todos los RA's**.  
     - **La nota final** que abtendrá el alumno en **el módulo** será **la media ponderada de todos los RA's**.
         - **Ejemplo:** `Nota final módulo = 0.25*RA1 + 0.40*RA2 + 0.35*RA3`.    
-    - Cada RA se compone de **una serie de criterios de evaluación**. Para aprobar el RA el alumno deberá sacar **una nota superior a 5 en el RA y además una nota superior a 3 en cada criterio de evaluación (CE)**.  
-    - **La nota final de cada RA** será **la media ponderada de todos los criterios de evaluación**. **Ejemplo:** `Nota final RA2 = 0.25*CEa + 0.50*CEb + 0.25*CEc`.  
+    - Cada RA se compone de **una lista de criterios de evaluación**.
+    - Para aprobar el RA el alumno deberá:
+        - Sacar **una nota superior a 5 en el RA**.
+        - Sacar **una nota superior a 3 en cada criterio de evaluación (CE)**.  
+    - **La nota final de cada RA** será **la media ponderada de todos los criterios de evaluación**.
+        - **Ejemplo:** `Nota final RA2 = 0.25*CEa + 0.50*CEb + 0.25*CEc`.  
     - **Cada criterio de evaluación** se compone de **una serie de métodos de evaluación** (tareas, exámenes, exposiciones orales...).  
     - **Para poder mediar**, el alumno deberá obtener **una nota no inferior a 3 en cada método de evaluación**.
     - **La nota final del criterio de evaluación** será **la media ponderada** de todos **los métodos de evaluación**. **Ejemplo:** `Nota CEa = 0.50*CEa1 + 0.25*CEa2 + 0.25*CEa3`.     
