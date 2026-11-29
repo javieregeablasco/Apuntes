@@ -666,12 +666,12 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
         - Las columnas **CEa, CEb, CEc** ya tienen la fórmula que decide si el alumno ha de recuperar el CE correspondiente. Aplicarle un formato condicional que aplique el estilo **Error** si el contenido de la celda es igual a "X" y "Neutro" si es diferente a "X".    
     
         !!! success "Resultado esperado hasta ahora (sin aplicar estilos)"  
-            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cec4-7.png){ .cien .margintopbottom10}
+            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cec4-7.png){ .leftcuatrocero .margintopbottom10}
         
         !!! success "Resultado final de la hoja RA1"  
             ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cec4-8.png){ .cien .margintopbottom10}
         
-        !!! warning "Repetir las instrucciones anteriores con las hojas RA2 y RA3 y también con las hojas RA1 Ponderaciones, RA2 Ponderaciones y RA3 Ponderaciones**.  
+        !!! warning "Repetir las instrucciones anteriores con las hojas RA2 y RA3 y también con las hojas RA1 Ponderaciones, RA2 Ponderaciones y RA3 Ponderaciones.""  
 
         !!! success "Resultado esperado para RA2"
             ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cec4-9.png){ .cien .margintopbottom10}
