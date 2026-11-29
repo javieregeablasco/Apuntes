@@ -612,18 +612,14 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
             1. En la hojas **RA1, RA2 y RA3** encontraréis las notas de cada criterio de evaluación.
             1. En la hojas **RA1 Ponderaciones, RA2 Ponderaciones y RA3 Ponderaciones** encontraréis todas las ponderaciones que se usarán para **el cálculo de los RA's, CE's y nota final del módulo**.
     
-    !!! exercise "Tarea parte 2"
-    
-    - Conjunto de la hoja de cálculo: Dar formatos, anchos altos de columnas, colores, fondos, bordes a las tablas para que el documento sea legible. **Tenéis libertad total en este apartado**.
-    - Aunque se ponga como primer elemento de la tarea, **no se recomienda empezar por aplicar estilos**, esperar a tener la tarea completada para hacerlo.
+    !!! tip "Tarea parte 2"
+        - Conjunto de la hoja de cálculo: Dar formatos, anchos altos de columnas, colores, fondos, bordes a las tablas para que el documento sea legible. **Tenéis libertad total en este apartado**.
+        - Aunque se ponga como primer elemento de la tarea, **no se recomienda empezar por aplicar estilos**, esperar a tener la tarea completada para hacerlo.
 
-    !!! exercise "Tarea parte 3"
-    **Hojas RA1 Ponderaciones, RA2 Ponderaciones y RA3 Ponderaciones**.
-    
-    - Poner una fórmula que sume el total de los porcentajes de las hojas, RA1 Ponderaciones, RA2 Ponderaciones y RA3 Ponderaciones.
-    - Poner un formato condicional que aplique el estilo **bueno** si el resultado es igual a 100% y **error** si no lo es. 
-    <br>
-    ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cec4-1.png){ .leftsietecero .margintopbottom10 }<br>   
+    !!! tip "Tarea parte 3 - Hojas RA1 Ponderaciones, RA2 Ponderaciones y RA3 Ponderaciones"
+        - Poner una fórmula que sume el total de los porcentajes de las hojas, RA1 Ponderaciones, RA2 Ponderaciones y RA3 Ponderaciones.
+        - Poner un formato condicional que aplique el estilo **bueno** si el resultado es igual a 100% y **error** si no lo es.  
+        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cec4-1.png){ .leftsietecero .margintopbottom10 }<br>   
     
     - Poner una fórmula que sume el total de las ponderaciones de los CE dentro del RA.
     - Poner un formato condicional que aplique el estilo **bueno** si el resultado es igual a 100% y **error** si no lo es. 
