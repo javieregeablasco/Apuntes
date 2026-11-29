@@ -640,25 +640,26 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
     
         - Insertar la columna **Nota CEa** y aplicar **==la fórmula matricial SUMA.PRODUCTO(intervalo de valores;intervalo de ponderadores)==** que **calcule la nota ponderada del CEa** con la ayuda de los valores de la hoja **RA1 Ponderaciones** (también se puede hacer sumando y ponderado las notas de los CEa).  
         - Insertar la columna **Primer crivado** y aplicar **==la fórmula lógica SI(condición; Resultado si condición es verdadero; Resultado si condición es falso)==** que **devolverá el valor de la columna anterior si la columna Válido es verdadero** y **Recuperar** si **la columna Válido es falsa**.   
-        - Insertar la columna **Nota final CE** y aplicar **la fórmula lógica SI()** que **devolverá el valor de la columna anterior con las siguientes condiciones**:  
+        - Insertar la columna **Nota final CE** y aplicar **==la fórmula lógica SI()==** que **devolverá el valor de la columna anterior con las siguientes condiciones**:  
             1. Si la nota es **superior a 3**, la fórmula devolverá el valor de la columna **Primer crivado**.   
             1. Si la nota es **inferior o igual a 3** o el valor de la celda es **Recuperar**, la fórmula devolverá **Recuperar**.   
-    - Poner un formato condicional a la columna Nota CEa de la siguiente manera:  
-    &emsp; Si la nota es superior a 5 aplicar el estilo **bueno**.  
-    &emsp; Si la nota es igual a 5 aplicar el estilo **neutro**.  
-    &emsp; Si la nota está entre 4.99 y 3.01 aplicar el estilo **malo**.  
-    &emsp; Si la nota es inferior o igual a 3 aplicar el estilo **error**.  
-    - Poner un formato condicional a **las columna Primer crivado y Nota final CE** de la siguiente manera:  
-    &emsp; Si la celda contiene "Recuperar", aplicar el estilo **malo**.  
-    &emsp; Si la celda **no contiene** "Recuperar", aplicar el estilo **neutro**.  
-    <br>  
-    **Resultado esperado hasta ahora (sin aplicar estilos e inmovilizando una columna)**.  
-    ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cec4-5.png){ .leftsietecero .margintopbottom10}<br>   
+        !!! abstract "Poner un formato condicional a la columna Nota CEa de la siguiente manera"  
+            - Si la nota es superior a 5 aplicar el estilo **bueno**.  
+            - Si la nota es igual a 5 aplicar el estilo **neutro**.  
+            - Si la nota está entre 4.99 y 3.01 aplicar el estilo **malo**.  
+            - Si la nota es inferior o igual a 3 aplicar el estilo **error**.  
+        
+        !!! abstract "Poner un formato condicional a **las columna Primer crivado y Nota final CE** de la siguiente manera:""  
+            - Si la celda contiene "Recuperar", aplicar el estilo **malo**.  
+            - Si la celda **no contiene** "Recuperar", aplicar el estilo **neutro**.  
+      
+        !!! Success "Resultado esperado hasta ahora (sin aplicar estilos e inmovilizando una columna)"  
+            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cec4-5.png){ .leftsietecero .margintopbottom10}<br>   
 
-    - Repetir los pasos anteriores con los criterios de evaluación CEb y CEc.
-    <br>
-    **Resultado esperado hasta ahora (sin aplicar estilos)**.  
-    ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cec4-6.png){ .left .margintopbottom10}<br>
+        - Repetir los pasos anteriores con los criterios de evaluación CEb y CEc.
+
+        !!! Success "Resultado esperado hasta ahora (sin aplicar estilos)"
+            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cec4-6.png){ .left .margintopbottom10}<br>
 
     - La columna **Nota final RA** ya tiene la fórmula que calcula la nota final del RA que devuelve la nota del alumno o Ordinaria si el alumno debe recuperar algún RA. Aplicarle un formato condicional que aplique el estilo **Malo** si el contenido de la celda es igual a "Ordinaria" y "Bueno" si es diferente. 
     - Las columnas **CEa, CEb, CEc** ya tienen la fórmula que decide si el alumno ha de recuperar el CE correspondiente. Aplicarle un formato condicional que aplique el estilo **Error** si el contenido de la celda es igual a "X" y "Neutro" si es diferente a "X".    
