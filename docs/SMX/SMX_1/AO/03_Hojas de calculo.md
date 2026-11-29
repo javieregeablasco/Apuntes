@@ -619,18 +619,17 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
     !!! tip "Tarea parte 3 - Hojas RA1 Ponderaciones, RA2 Ponderaciones y RA3 Ponderaciones"
         - Poner una fórmula que sume el total de los porcentajes de las hojas, RA1 Ponderaciones, RA2 Ponderaciones y RA3 Ponderaciones.
         - Poner un formato condicional que aplique el estilo **bueno** si el resultado es igual a 100% y **error** si no lo es.  
-        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cec4-1.png){ .cien .margintopbottom20 .margintop10}   
+        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cec4-1.png){ .cien .margintopbottom30 .margintop10}   
     
         - Poner una fórmula que sume el total de las ponderaciones de los CE dentro del RA.
         - Poner un formato condicional que aplique el estilo **bueno** si el resultado es igual a 100% y **error** si no lo es.  
-        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cec4-2.png){ .cien .margintopbottom10}   
+        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cec4-2.png){ .cien .margintopbottom30 .margintop10}   
 
-    - Poner una fórmula que sume el total de las ponderaciones dentro de cada CE.
-    - Poner un formato condicional que aplique el estilo **bueno** si el resultado es igual a 100% y **error** si no lo es. 
-    <br>
-    ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cec4-3.png){ .leftsietecero .margintopbottom10}<br>   
+        - Poner una fórmula que sume el total de las ponderaciones dentro de cada CE.
+        - Poner un formato condicional que aplique el estilo **bueno** si el resultado es igual a 100% y **error** si no lo es. 
+        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cec4-3.png){ .cien .margintopbottom30 .margintop10}   
 
-    !!! exercise "Tarea parte 4"
+    !!! tip "Tarea parte 4"
     **Hojas RA1, RA2 y RA3**.
     
     - Insertar la columna **Todas entregadas** y aplicar **la fórmula lógica Y(condición_1;condición_2;...)** que **devolverá verdadero si todas las tareas se han entregado** es decir tienen una nota superior (o diferente) a 0.   
