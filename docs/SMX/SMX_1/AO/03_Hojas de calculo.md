@@ -597,7 +597,7 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
     |-|:-:|
     |**a)** Se ha personalizado las opciones de software y barra de herramientas.<br><br>**CEa** = RA3-CEa |5%|
     |**b)** Se han utilizado los diversos tipos de datos y referencia para celdas, rangos, hojas y libros.<br><br>**CEb** = 0.5xRA3-CEb-1 + 0.5xRA3-CEb-2 |15%|
-    |**c)** Se han aplicado fórmulas y funciones.<br><br>CEc = 0.15xRA3-CEc-1 + 0.15xRA3-CEc-2 + 0.15xRA3-CEc-3 + 0.15xRA3-CEc-4 + 0.40xRA3-CEc-5 |30%|
+    |**c)** Se han aplicado fórmulas y funciones.<br><br>**CEc** = 0.20xRA3-CEc-1 + 0.20xRA3-CEc-2 + 0.30xRA3-CEc-3 + 0.30xRA3-CEc-4 |30%|
     |**d)** Se han generado y modificado gráficos de diferentes tipos.<br><br>**CEd** = 0.4xRA3-CEd-1 + 0.6xRA3-CEd-2 |10%|
     |**e)** Se han empleado macros para la realización de documentos y plantillas.<br><br>**CEe** = RA3-CEe|5%|
     |**f)** Se han importado y exportado hojas de cálculo creadas con otras aplicaciones y en otros formatos.<br><br>**CEf** = Evaluado en empresa|5%|
