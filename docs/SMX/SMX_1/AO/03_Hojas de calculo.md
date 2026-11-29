@@ -629,14 +629,12 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
         - Poner un formato condicional que aplique el estilo **bueno** si el resultado es igual a 100% y **error** si no lo es. 
         ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cec4-3.png){ .cien .marginbottom30 .margintop10}   
 
-    !!! tip "Tarea parte 4"
-    **Hojas RA1, RA2 y RA3**.
+    !!! tip "Tarea parte 4 - Hojas RA1, RA2 y RA3"
+        - Insertar la columna **Todas entregadas** y aplicar **la fórmula lógica Y(condición_1;condición_2;...)** que **devolverá verdadero si todas las tareas se han entregado** es decir tienen una nota superior (o diferente) a 0.   
+        - Insertar la columna **Todas superiores a 3** y aplicar **una fórmula lógica Y()** que **devolverá verdadero si todas las tareas tienen una nota superior a 3**.  
+        - Insertar la columna **Válido** y aplicar **una fórmula lógica Y()** que **devolverá verdadero si las 2 columnas anteriores son verdaderas**. De lo contrario devolverá **falso**.
+        - Poner un formato condicional y aplicar el estilo **bueno** si el resultado verdadero y **alerta** si no lo es.  
     
-    - Insertar la columna **Todas entregadas** y aplicar **la fórmula lógica Y(condición_1;condición_2;...)** que **devolverá verdadero si todas las tareas se han entregado** es decir tienen una nota superior (o diferente) a 0.   
-    - Insertar la columna **Todas superiores a 3** y aplicar **una fórmula lógica Y()** que **devolverá verdadero si todas las tareas tienen una nota superior a 3**.  
-    - Insertar la columna **Válido** y aplicar **una fórmula lógica Y()** que **devolverá verdadero si las 2 columnas anteriores son verdaderas**. De lo contrario devolverá **falso**.
-    - Poner un formato condicional y aplicar el estilo **bueno** si el resultado verdadero y **alerta** si no lo es.  
-    <br>
     **Resultado esperado hasta ahora (sin aplicar estilos)**.  
     ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cec4-4.png){ .leftsietecero .margintopbottom10}<br>   
     <br>
