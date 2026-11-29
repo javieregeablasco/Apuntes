@@ -797,6 +797,8 @@ Con esto también tendrás SFTP en Windows Server por el puerto 22, igual que en
     - Comentar las capturas de pantalla explicando el trabajo realizado para llegar a ese punto y el resultado obtenido.
     - A partir del momento de apertura de la tarea, dispondréis de **2 semanas** para subir vuestros trabajos.
     - Pasado ese tiempo la tarea se cerrará y ya no será posible subir vuestras respuestas.
+<!--
+
 
 # HASTA AQUI
 
