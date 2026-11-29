@@ -682,15 +682,15 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
             - Recuperar los valores de la columna "Nota final RA" (columna AC) de las hojas RA1, RA2 y RA3.
             - Aplicar un formato condicional **Malo** si el valor de la celda contiene "Ordinaria" y **Neutro** si no lo contiene. 
 
-        !!! absbract "Columna Nota final módulo"
+        !!! absbract "`Columna Nota final módulo`"
             - Aplicar la fórmula: SI(ESNUMERICO(suma ponderada de RA1, RA2 y RA3); (suma ponderada de RA1, RA2 y RA3); "Ordinaria") (no hacer, la fórmula ya está puesta).  
             - Aplicar un formato condicional **Malo** si el valor de la celda contiene "Ordinaria" y **Bueno** si no lo contiene.
      
-        !!! abstract "Celda aprobados"
+        !!! abstract "Celda `aprobados`"
             - En esta celda aparecerá la cantidad de alumnos que han aprobado el módulo es decir, solo contaremos las celdas que contienen valores numéricos. 
             - Para ello usar la fórmula CONTAR(intervalo de celdas a contar)
 
-        !!! abstract "Celda suspensos"
+        !!! abstract "Celda `suspensos`"
             - En esta celda aparecerá la cantidad de alumnos que no han aprobado el módulo es decir, solo contaremos las celdas que contienen la palabra "Ordinaria". 
             - Para ello usar la fórmula CONTAR.SI(intervalo de celdas a contar; criterio de selección).
     
