@@ -639,7 +639,7 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
             ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cec4-4.png){ .cien }   
     
         - Insertar la columna **Nota CEa** y aplicar **==la fórmula matricial SUMA.PRODUCTO(intervalo de valores;intervalo de ponderadores)==** que **calcule la nota ponderada del CEa** con la ayuda de los valores de la hoja **RA1 Ponderaciones** (también se puede hacer sumando y ponderado las notas de los CEa).  
-        - Insertar la columna **Primer crivado** y aplicar **la fórmula lógica SI(condición; Resultado si condición es verdadero; Resultado si condición es falso)** que **devolverá el valor de la columna anterior si la columna Válido es verdadero** y **Recuperar** si **la columna Válido es falsa**.   
+        - Insertar la columna **Primer crivado** y aplicar **==la fórmula lógica SI(condición; Resultado si condición es verdadero; Resultado si condición es falso)==** que **devolverá el valor de la columna anterior si la columna Válido es verdadero** y **Recuperar** si **la columna Válido es falsa**.   
         - Insertar la columna **Nota final CE** y aplicar **la fórmula lógica SI()** que **devolverá el valor de la columna anterior con las siguientes condiciones**:  
             1. Si la nota es **superior a 3**, la fórmula devolverá el valor de la columna **Primer crivado**.   
             1. Si la nota es **inferior o igual a 3** o el valor de la celda es **Recuperar**, la fórmula devolverá **Recuperar**.   
