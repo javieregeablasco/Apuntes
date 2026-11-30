@@ -1,23 +1,4 @@
-### 4.3 Instalación de los servicios
-
 <!-- NUEVO: criterio de evaluación b) -->
-
-
-
-
-
-#### 4.3.3 OpenSSH Server
-
-**En Windows (10/11 y Server 2019 o superior):**
-
-```powershell
-Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
-Start-Service sshd
-Set-Service -Name sshd -StartupType Automatic
-Get-NetFirewallRule -Name *ssh*
-```
-
-La instalación crea automáticamente la regla de firewall `OpenSSH-Server-In-TCP` para el puerto 22. Se comprueba con la última orden.
 
 
 ### 4.4 Uso práctico de los clientes
