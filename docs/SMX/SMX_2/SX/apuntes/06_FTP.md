@@ -1140,6 +1140,10 @@ sudo ss -tlnp | grep ':21'
     - A partir del momento de apertura de la tarea, dispondréis de **2 semanas** para subir vuestros trabajos.
     - Pasado ese tiempo la tarea se cerrará y ya no será posible subir vuestras respuestas.
 
+# HASTA AQUI
+
+<!--
+
 ### 4.4 Tarea RA3-CEfg - Primer uso de clientes FTP
 
 #### 4.4.1 Cliente `ftp` de consola (CLI)
@@ -1154,12 +1158,6 @@ sudo ss -tlnp | grep ':21'
     # IP pública nueva (a nivel de sitio)
     Set-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Filter "system.applicationHost/sites/site[@name='MiSitioFTP']/ftpServer/firewallSupport" -Name externalIp4Address -Value "203.0.113.10"
     ```
-
-# HASTA AQUI
-# HASTA AQUI
-# HASTA AQUI
-# HASTA AQUI
-# HASTA AQUI
 
 ## 5 - Gestión de usuarios, aislamiento, bastionado y auditoría
 
@@ -1497,11 +1495,9 @@ Por defecto, Windows Server concede únicamente permisos de **lectura** al grupo
 
 > 📷 **Evidencia 7 (insertar en tu documento Word) — Realizar captura de pantalla** de la regla `FTP Pasivo Datos (50000-50100)` creada en el Firewall de Windows y del servicio `Microsoft FTP Service` en ejecución.
 
-
+-->
 
 ## 7 - Cierre de la unidad
-
-<!-- NUEVO: resumen, glosario, cuestionario y bibliografía -->
 
 ### 7.1 Resumen de la unidad
 
