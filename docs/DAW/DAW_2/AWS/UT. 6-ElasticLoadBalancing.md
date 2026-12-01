@@ -461,16 +461,20 @@ A diferencia de las otras prácticas donde solo lanzabamos las instancias sin ha
 
 - Para que estas estrategias funcionen, Auto Scaling utiliza los siguientes elementos:
 
-    1. **Launch Template (Plantilla de Lanzamiento)**: Es el "plano" que define cómo debe ser cada nueva instancia (AMI, tipo de instancia, volúmenes EBS, roles de IAM y scripts de User Data).
-    1. **Capacidad Mínima, Máxima y Deseada**: Se definen límites para asegurar que siempre haya un número base de servidores funcionando (mínimo) y que el sistema no exceda un presupuesto determinado (máximo).
-    1. **Elasticidad**: Es la capacidad no solo de escalar hacia afuera (scaling out) para añadir recursos, sino también de escalar hacia adentro (scaling in) para eliminar instancias cuando ya no son necesarias y así optimizar costos.
-    1. **Health Checks**: Auto Scaling monitorea constantemente el estado de las instancias a través de verificaciones de EC2 (health checks) o del equilibrador de carga (ELB.)
+    1. **Launch Template (Plantilla de Lanzamiento)**:  
+    Es el "plano" que define cómo debe ser cada nueva instancia (AMI, tipo de instancia, volúmenes EBS, roles de IAM y scripts de User Data).
+    1. **Capacidad Mínima, Máxima y Deseada**:  
+    Se definen límites para asegurar que siempre haya un número base de servidores funcionando (mínimo) y que el sistema no exceda un presupuesto determinado (máximo).
+    1. **Elasticidad**:  
+    Es la capacidad no solo de escalar hacia afuera (scaling out) para añadir recursos, sino también de escalar hacia adentro (scaling in) para eliminar instancias cuando ya no son necesarias y así optimizar costos.
+    1. **Health Checks**:  
+    Auto Scaling monitorea constantemente el estado de las instancias a través de verificaciones de EC2 (health checks) o del equilibrador de carga (ELB.)
 
 #### 2.4.3 Escenario propuesto
 
-- En este caso solo deberemos definir la VPC, las zonas de disponibilidad y el grupo de seguridad de las EC2. El lanzamiento de las instancias se hará con una plantilla que cargaremos en el ASG. 
+- En este caso solo deberemos definir la VPC, las zonas de disponibilidad y el grupo de seguridad de las EC2. El lanzamiento de las instancias se hará con una plantilla que cargaremos en el ASG.
 
-![](./ut6/ASG/ASG-1.png){ .cuatrozero }<br>
+![img](./ut6/ASG/ASG-1.png){ .sietezero }
 
 #### **2.4.4 - Creación de la plantilla de lanzamiento**
 Vamos a EC2 → Plantillas de lanzamiento → Crear plantilla de lanzamiento.
