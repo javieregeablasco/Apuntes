@@ -423,50 +423,52 @@ A diferencia de las otras prácticas donde solo lanzabamos las instancias sin ha
         - Realizar capturas de cada instancia entrando por su IP.  
         - Realizar capturas de cada instancia entrando por el ELB.
 
+### 2.4 Auto Scaling
 
-### **2.4 - Auto Scaling** 
-Auto Scaling permite adaptar la capacidad de cómputo de la infraestructura a la demanda real del sistema.  
-AWS ofrece dos enfoques principales:
+- Auto Scaling permite adaptar la capacidad de cómputo de la infraestructura a la demanda real del sistema.  
+
+- AWS ofrece dos enfoques principales:
 
 | Tipo                 |Descripción  |
-| - | - |
+| - | |
 | **EC2 Auto Scaling** | Escalado automático exclusivo de instancias EC2 mediante Auto Scaling Groups (ASG)        |
 | **AWS Auto Scaling** | Escalado automático de múltiples recursos además de EC2, como DynamoDB, Aurora, ECS, etc. (Recursos no disponibles con LabRole).**|
 
-#### **2.4.1 - Escalado automático de instancias (EC2 ASG) EC2**
+#### 2.4.1 Escalado automático de instancias EC2 (EC2 ASG)
 
 - El escalado automático de instancias EC2 se gestiona a través de los **Auto Scaling Groups (ASG)**, que permiten definir políticas para añadir o eliminar instancias en función de métricas como la utilización de CPU, el tráfico de red o cualquier otra métrica personalizada.  
 - El escalado automático no es exclusivo de las instancias EC2. También se puede aplicar a otros servicios como ECS (Elastic Container Services) y EKS (Elastic Kubernete Service).
 - ASG integra diversos servicios como CloudWatch (servivio de monitorización) y también el ELB (Elastic Load Balancing) que acabamos de ver. CloudWatch monitoriza las métricas y, cuando se cumplen las condiciones definidas en las políticas de escalado, ASG ajusta automáticamente el número de instancias EC2 en el grupo. En el caso de que el ASG esté asociado a un ELB, las nuevas instancias se registran automáticamente en el balanceador de carga, asegurando que el tráfico se distribuya adecuadamente entre todas las instancias disponibles.
-- En el caso de que una instancia EC2 falle o se vuelva inactiva, ASG puede detectar este estado a través de las comprobaciones de estado (status checks) y reemplazar automáticamente la instancia defectuosa, manteniendo así la capacidad y disponibilidad del grupo según lo definido en la configuración del ASG. 
+- En el caso de que una instancia EC2 falle o se vuelva inactiva, ASG puede detectar este estado a través de las comprobaciones de estado (status checks) y reemplazar automáticamente la instancia defectuosa, manteniendo así la capacidad y disponibilidad del grupo según lo definido en la configuración del ASG.
 
-#### **2.4.2 - Estrategias de auto escalado**
-Las estrategias de auto escalado permiten ajustar automáticamente la cantidad de instancias para mantener la disponibilidad y gestionar la demanda de manera eficiente. El escalado siempre será **horizontal**, lo que significa que el ASG **añade o elimina instancias** en lugar de cambiar el **tamaño de una sola**.
+#### 2.4.2 Estrategias de auto escalado
 
-Dentro del tipo de estrategias encontramos:
+- Las estrategias de auto escalado permiten ajustar automáticamente la cantidad de instancias para mantener la disponibilidad y gestionar la demanda de manera eficiente. El escalado siempre será **horizontal**, lo que significa que el ASG **añade o elimina instancias** en lugar de cambiar el **tamaño de una sola**.
 
-1. **Escalado Dinámico (Dynamic Scaling):**  
-Es la estrategia más común y se basa en la respuesta automática a la demanda real mediante métricas de CloudWatch.  
+- Dentro del tipo de estrategias encontramos:
 
-2. **Escalado Programado (Scheduled Scaling):**  
-Esta estrategia permite aumentar o disminuir la capacidad basándose en horarios específicos.  
+  1. **Escalado Dinámico (Dynamic Scaling):**  
+  Es la estrategia más común y se basa en la respuesta automática a la demanda real mediante métricas de CloudWatch.  
 
-3. **Escalado Predictivo (Predictive Scaling):**  
-Utiliza modelos de **Machine Learning** para analizar datos históricos y predecir cuándo ocurrirán cambios futuros en la demanda.  
+  1. **Escalado Programado (Scheduled Scaling):**  
+  Esta estrategia permite aumentar o disminuir la capacidad basándose en horarios específicos.  
 
-4. **Escalado Manual:**  
-Consiste en ajustar manualmente el tamaño deseado del grupo de Auto Scaling. 
+  1. **Escalado Predictivo (Predictive Scaling):**  
+  Utiliza modelos de **Machine Learning** para analizar datos históricos y predecir cuándo ocurrirán cambios futuros en la demanda.  
 
-Para que estas estrategias funcionen, Auto Scaling utiliza los siguientes elementos:
+  1. **Escalado Manual:**  
+  Consiste en ajustar manualmente el tamaño deseado del grupo de Auto Scaling. 
 
-- Launch Template (Plantilla de Lanzamiento): Es el "plano" que define cómo debe ser cada nueva instancia (AMI, tipo de instancia, volúmenes EBS, roles de IAM y scripts de User Data).
-- Capacidad Mínima, Máxima y Deseada: Se definen límites para asegurar que siempre haya un número base de servidores funcionando (mínimo) y que el sistema no exceda un presupuesto determinado (máximo).
-- Elasticidad: Es la capacidad no solo de escalar hacia afuera (scaling out) para añadir recursos, sino también de escalar hacia adentro (scaling in) para eliminar instancias cuando ya no son necesarias y así optimizar costos.
-- Health Checks: Auto Scaling monitorea constantemente el estado de las instancias a través de verificaciones de EC2 (health checks) o del equilibrador de carga (ELB.)
+- Para que estas estrategias funcionen, Auto Scaling utiliza los siguientes elementos:
 
+  1. **Launch Template (Plantilla de Lanzamiento)**: Es el "plano" que define cómo debe ser cada nueva instancia (AMI, tipo de instancia, volúmenes EBS, roles de IAM y scripts de User Data).
+  1. **Capacidad Mínima, Máxima y Deseada**: Se definen límites para asegurar que siempre haya un número base de servidores funcionando (mínimo) y que el sistema no exceda un presupuesto determinado (máximo).
+  1. **Elasticidad**: Es la capacidad no solo de escalar hacia afuera (scaling out) para añadir recursos, sino también de escalar hacia adentro (scaling in) para eliminar instancias cuando ya no son necesarias y así optimizar costos.
+  1. **Health Checks**: Auto Scaling monitorea constantemente el estado de las instancias a través de verificaciones de EC2 (health checks) o del equilibrador de carga (ELB.)
 
-#### **2.4.3 - Escenario propuesto**
-En este caso solo deberemos definir la VPC, las zonas de disponibilidad y el grupo de seguridad de las EC2. El lanzamiento de las instancias se hará con una plantilla que cargaremos en el ASG. 
+#### 2.4.3 Escenario propuesto
+
+- En este caso solo deberemos definir la VPC, las zonas de disponibilidad y el grupo de seguridad de las EC2. El lanzamiento de las instancias se hará con una plantilla que cargaremos en el ASG. 
 
 ![](./ut6/ASG/ASG-1.png){ .cuatrozero }<br>
 
