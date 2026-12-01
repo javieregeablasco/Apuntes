@@ -1,28 +1,5 @@
-
-
-
-# Aqui arriba todo el contenido por revisar.
-
-
-
-
-
-## 7 - [Windows Server] Transferencia de ficheros con FileZilla y diagnóstico de modo pasivo (RA3-CEe)
-
-> ⚠️ **Obligatorio seguir las normas para la presentación de trabajos escritos.**
->
-> Todas las evidencias deberán incluir capturas de pantalla completas donde se aprecie claramente el nombre del equipo, usuario y la fecha/hora.
->
-
-Una vez instalado y configurado el servidor FTP en **Windows Server (`Servidor_FTPSSH`)**, vamos a verificar inmediatamente desde nuestro equipo del aula que el canal de control (`21` TCP) y el canal de datos en **modo pasivo** (`50000-50100` TCP) funcionan correctamente antes de avanzar a configuraciones más complejas.
-
----
-
 ### 7.1 Conexión y transferencia hacia Windows Server con FileZilla
 
-> ⚠️ **¿Retomas la práctica en un día diferente o tras reiniciar Windows Server?**
->
-> Si la instancia `Servidor_FTPSSH` se ha detenido y reiniciado hoy, **su IP pública habrá cambiado**:
 > * **En FileZilla:** Introduce en el campo **Servidor** la **nueva IP pública de Windows** (consúltala en la consola de AWS EC2).
 > * **Problema típico si no actualizas IIS:** FileZilla conectará con éxito al puerto 21 (`230 User logged in`), pero al enviar la orden `PASV` el servidor responderá con la IP vieja. FileZilla se quedará esperando y fallará con `Error: Conexión superó el tiempo de espera` y `No se pudo recibir la lista de directorios`.
 > * 👉 **Solución:** Actualiza la IP pública en IIS siguiendo el [Apartado 6.5: Soporte de Firewall de FTP](#actualizar-ip-windows) (o ejecuta el comando rápido de PowerShell indicado allí).
@@ -45,8 +22,6 @@ Una vez instalado y configurado el servidor FTP en **Windows Server (`Servidor_F
 
 ![Transferencia de archivo completada con éxito hacia Windows Server en FileZilla](./07_Transferencia_Ficheros_FTP_SSH/imagenes/33_filezilla_transferencia_ftp_ok.png)
 *Figura 33: Directorio raíz listado en modo pasivo y archivo Prova_ftp.txt transferido con éxito al servidor Windows Server.*
-
-> 📷 **Evidencia 8 (insertar en tu documento Word) — Realizar captura de pantalla** de FileZilla mostrando la conexión exitosa en modo pasivo y el archivo subido al servidor Windows Server.
 
 ---
 
