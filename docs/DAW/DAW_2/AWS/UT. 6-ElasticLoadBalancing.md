@@ -476,18 +476,19 @@ A diferencia de las otras prácticas donde solo lanzabamos las instancias sin ha
 
 ![img](./ut6/ASG/ASG-1.png){ .sietezero }
 
-#### **2.4.4 - Creación de la plantilla de lanzamiento**
-Vamos a EC2 → Plantillas de lanzamiento → Crear plantilla de lanzamiento.
+#### 2.4.4 Creación de la plantilla de lanzamiento
 
-![](./ut6/ASG/ASG-3.png){ .sietecinco .marco }<br>
+- Vamos a EC2 → Plantillas de lanzamiento → Crear plantilla de lanzamiento.
 
-Definimos el nombre y la descripción de la plantilla de lanzamiento.   
+    ![img](./ut6/ASG/ASG-3.png){ .cien .marco }
 
-![](./ut6/ASG/ASG-4.png){ .sietecinco .marco }<br>
+- Definimos el nombre y la descripción de la plantilla de lanzamiento.
 
-Seleccionamos la AMI que usaremos.   
+    ![img](./ut6/ASG/ASG-4.png){ .cien .marco }
 
-![](./ut6/ASG/ASG-5.png){ .sietecinco .marco }<br>
+- Seleccionamos la AMI que usaremos.
+
+    ![img](./ut6/ASG/ASG-5.png){ .cien .marco }
 
 Seleccionamos el tipo de instancia y el par de claves.
 
