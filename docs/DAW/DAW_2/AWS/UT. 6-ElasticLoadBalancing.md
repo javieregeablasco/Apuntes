@@ -480,59 +480,60 @@ A diferencia de las otras prácticas donde solo lanzabamos las instancias sin ha
 
 - Vamos a EC2 → Plantillas de lanzamiento → Crear plantilla de lanzamiento.
 
-    ![img](./ut6/ASG/ASG-3.png){ .cien .marco }{.marginbottom20}
+    ![img](./ut6/ASG/ASG-3.png){ .cien .marco .marginbottom20}
 
 - Definimos el nombre y la descripción de la plantilla de lanzamiento.
 
-    ![img](./ut6/ASG/ASG-4.png){ .cien .marco }{.marginbottom20}
+    ![img](./ut6/ASG/ASG-4.png){ .cien .marco .marginbottom20}
 
 - Seleccionamos la AMI que usaremos.
 
-    ![img](./ut6/ASG/ASG-5.png){ .cien .marco }{.marginbottom20}
+    ![img](./ut6/ASG/ASG-5.png){ .cien .marco .marginbottom20}
 
 - Seleccionamos el tipo de instancia y el par de claves.
 
-    ![img](./ut6/ASG/ASG-6.png){ .cien .marco }{.marginbottom20}
+    ![img](./ut6/ASG/ASG-6.png){ .cien .marco .marginbottom20}
 
 - Seleccionamos el grupo de seguridad de las instancias que se crearán con el ASG.
 
-    ![img](./ut6/ASG/ASG-7.png){ .cien .marco }{.marginbottom20}
-    ![img](./ut6/ASG/ASG-8.png){ .cien .marco }{.marginbottom20}
+    ![img](./ut6/ASG/ASG-7.png){ .cien .marco .marginbottom20}
+    ![img](./ut6/ASG/ASG-8.png){ .cien .marco .marginbottom20}
 
 - En detalles avanzados ponemos un script que instalará un servidor web (similar al utilizado en el ELB).
 
-![](./ut6/ASG/ASG-9.png){ .sietecinco .marco }<br>
+    ![img](./ut6/ASG/ASG-9.png){ .cien .marco .marginbottom20}
 
-Si todo ha ido bien, tendremos creada nuestra plantilla de lanzamiento.
+- Si todo ha ido bien, tendremos creada nuestra plantilla de lanzamiento.
 
-![](./ut6/ASG/ASG-10.png){ .sietecinco .marco }<br>
+    ![img](./ut6/ASG/ASG-10.png){ .cien .marco .marginbottom20}
 
+#### 2.4.5 Creación del grupo de escalado automático
 
-#### **2.4.5 - Creación del grupo de escalado automático**
-Vamos a grupos de auto scaling.
+- Vamos a grupos de auto scaling.
 
-![](./ut6/ASG/ASG-11.png){ .sietecinco .marco }<br>
+    ![img](./ut6/ASG/ASG-11.png){ .cien .marco }
 
-Damos un nombre a nuestro ASG y seleccionamos la plantilla de lanzamiento.
+- Damos un nombre a nuestro ASG y seleccionamos la plantilla de lanzamiento.
 
-![](./ut6/ASG/ASG-12.png){ .sietecinco .marco }<br>
+    ![img](./ut6/ASG/ASG-12.png){ .cien .marco }
 
-Elegimos las opciones de lanzamiento.
+- Elegimos las opciones de lanzamiento.
 
-![](./ut6/ASG/ASG-13.png){ .sietecinco .marco }<br>
+    ![img](./ut6/ASG/ASG-13.png){ .cien .marco .marginbottom20}
 
-Integrar en otros servicios: Dejamos todas las opciones por defecto.
+- Integrar en otros servicios: Dejamos todas las opciones por defecto.
 
-![](./ut6/ASG/ASG-14.png){ .sietecinco .marco }<br>
+    ![img](./ut6/ASG/ASG-14.png){ .cien .marco .marginbottom20}
 
-Configurar escalamiento y tamaño de grupo:  
-Elegimos una capacidad deseada, mínima y máxima de 2, **sin escalamiento automático**. En un caso real, será conveniente definir la política de escalamiento. 
+- Configurar escalamiento y tamaño de grupo:  
+Elegimos una capacidad deseada, mínima y máxima de 2, **sin escalamiento automático**.  
+En un caso real, será conveniente definir la política de escalamiento.
 
-![](./ut6/ASG/ASG-15.png){ .sietecinco .marco }<br>
+    ![img](./ut6/ASG/ASG-15.png){ .cien .marco .marginbottom20}
 
-Añadir notificación: Dejamos en blanco.
+- Añadir notificación: Dejamos en blanco.
 
-![](./ut6/ASG/ASG-16.png){ .sietecinco .marco }<br>
+    ![img](./ut6/ASG/ASG-16.png){ .cien .marco .marginbottom20}
 
 Añadir etiquetas: Dejamos en blanco.
 
