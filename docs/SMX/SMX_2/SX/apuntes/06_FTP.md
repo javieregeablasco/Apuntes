@@ -524,7 +524,7 @@ Antes de configurar los servicios en la máquina, debemos configurar el **Securi
 1. Abrir una consola de `PowerShell` como **administrador**.
 1. Para instalar el rol FTP (IIS) ejecutaremos los siguientes comandos:
 
-    !!! warning "No ejecutar los comandos si ya habeís instalado los roles"
+    !!! warning "No ejecutar los comandos si ya habeís instalado los roles en el punto anterior."
     ```powershell
     Install-WindowsFeature -Name Web-Server, Web-Ftp-Server, Web-Ftp-Service, Web-Ftp-Ext, Web-Mgmt-Console
     ```
@@ -597,13 +597,17 @@ Antes de configurar los servicios en la máquina, debemos configurar el **Securi
 
 ##### 4.3.1.7 Crear un usuario local y la estructura de carpetas
 
-- Previamente hay que crear una carpeta raíz, que es la que se publicará por FTP.
-- Luego crearemos un usuario y su contraseña con los siguiente comandos.
+- Previamente crearemos un usuario y su contraseña con los siguiente comandos.
+- Luego crearemos una carpeta raíz, que es la que se publicará por FTP.
 
     ```bash
+    # Crear y almacenar la contraseña de forma segura 
     $pwd = Read-Host -AsSecureString "Contrasenya"
-    New-LocalUser -Name "usuario" -Password $pwd -PasswordNeverExpires
 
+    # Agregar el usuario local con la contraseña y que no caduque
+    New-LocalUser -Name "usuario" -Password $pwd -PasswordNeverExpires
+    
+    # Asignar una carpeta al usuario (C:\FTP_raiz\documentos) y crearla si no existe
     New-Item -ItemType Directory -Path C:\FTP_raiz\documentos -Force
     ```
 
@@ -648,8 +652,13 @@ New-WebFtpSite -Name "MiSitioFTP" -Port 21 -PhysicalPath "C:\FTP_raiz" -Force
 # Cargar el módulo de administración de IIS
 Import-Module WebAdministration
 
+# Configurar la autenticación básica de usuario
 Set-ItemProperty "IIS:\Sites\MiSitioFTP" -Name ftpServer.security.authentication.basicAuthentication.enabled -Value $true
+
+# Configurar la autenticación anónima (desactivada) 
 Set-ItemProperty "IIS:\Sites\MiSitioFTP" -Name ftpServer.security.authentication.anonymousAuthentication.enabled -Value $false
+
+# Configurar el cifrado SSL/TLS como opcional
 Set-ItemProperty "IIS:\Sites\MiSitioFTP" -Name ftpServer.security.ssl.controlChannelPolicy -Value 0
 Set-ItemProperty "IIS:\Sites\MiSitioFTP" -Name ftpServer.security.ssl.dataChannelPolicy -Value 0
 ```
