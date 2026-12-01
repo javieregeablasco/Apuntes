@@ -761,9 +761,9 @@ Get-Service ftpsvc
     - A partir del momento de apertura de la tarea, dispondréis de **2 semanas** para subir vuestros trabajos.
     - Pasado ese tiempo la tarea se cerrará y ya no será posible subir vuestras respuestas.
 
-#### 4.3.2 Tarea-RA3-CEb-2 - Instalar VSFTP y OpenSSH en Ubuntu Server 26.04 LTS
+### 4.4 Tarea-RA3-CEb-2 - Instalar VSFTP y OpenSSH en Ubuntu Server 26.04 LTS
 
-##### 4.3.2.1 Lanzar una instancia EC2 con Ubuntu Server 26.04 en AWS
+#### 4.4.1 Lanzar una instancia EC2 con Ubuntu Server 26.04 en AWS
 
 - En la consola de **EC2** lanzar una instancia con los siguientes parámetros:
 
@@ -784,7 +784,7 @@ Get-Service ftpsvc
 - Resultado esperado.
     ![img](./img_6/img-6-11.png){.marco .leftsietecero .margintop10 .marginbottom20}
 
-##### 4.3.2.2 Preparación de la instancia en AWS y apertura de puertos
+##### 4.4.2 Preparación de la instancia en AWS y apertura de puertos
 
 - Al igual que en la tarea anterior , debemos configurar el **Security Group** de AWS para que autorice las conexiones RDP, SSH y los puertos requeridos por FTP.
 - En este caso no será necesario realizar ninguna operación al utilizar el mismo grupo de seguridad `SG-WindowsServer-FTP` que la instancia `Servidor_FTPSSH`, que ya hemos configurado previamente.
@@ -792,7 +792,7 @@ Get-Service ftpsvc
     ==Realizar captura de pantalla==  
     ![img](./img_6/img-6-12.png){.marco .leftsietecero .margintop10 .marginbottom20}
 
-##### 4.3.2.3 Instalación del servicio VSFTPD (Linux, Debian/Ubuntu)
+##### 4.4.3 Instalación del servicio VSFTPD (Linux, Debian/Ubuntu)
 
 1. Para instalar el servicio ejecutaremos los siguientes comandos
 
@@ -893,7 +893,7 @@ Get-Service ftpsvc
     ```
         ![img](./img_6/img-6-16.png){ .cien .marginbottom20}
 
-##### 4.3.2.4 Instalación de OpenSSH Server
+##### 4.4.2.4 Instalación de OpenSSH Server
 
 - Para instalar OpenSSH ejecutaremos los siguientes comandos:
     ```bash
