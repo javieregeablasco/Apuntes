@@ -895,6 +895,9 @@ Get-Service ftpsvc
 
 ##### 4.3.2.4 Instalación de OpenSSH Server
 
+!!! note "Nombre del servicio"
+    En Debian y Ubuntu el servicio se llama `ssh`. En Red Hat y derivadas se llama `sshd`.
+
 - Para instalar OpenSSH ejecutaremos los siguientes comandos:
     ```bash
     sudo apt install openssh-server
@@ -905,12 +908,9 @@ Get-Service ftpsvc
     ==Realizar captura de pantalla==
         ![img](./img_6/img-6-17.png){ .cien .margintop10 .marginbottom20}
 
-!!! note "Nombre del servicio"
-    En Debian y Ubuntu el servicio se llama `ssh`. En Red Hat y derivadas se llama `sshd`.
-
 - Como podemos ver en el log de la instalación, `SFTP (OpenSSH)` funciona, sin instalar nada, porque va incluido como subsistema (`Subsystem sftp ...` en `sshd_config`). Solamente hemos tenido que habilitarlo.
 
-##### 4.3.2.4 Crear un usuario local y la estructura de carpetas
+##### 4.3.2.5 Crear un usuario local y la estructura de carpetas
 
 - Previamente crearemos un usuario y su contraseña con los siguientes comandos.
 - Luego crearemos una carpeta raíz, que es la que se publicará por FTP.
@@ -923,28 +923,26 @@ Get-Service ftpsvc
     sudo mkdir -p /home/usuario/ftp/documentos
     ```
 
-##### 4.3.2.5 Permisos del sistema de archivos
+##### 4.3.2.6 Permisos del sistema de archivos
 
 - En Linux los permisos se controlan con **propietario, grupo y modo** (`chown` y `chmod`). Solo existe **una capa** de permisos: la del sistema de archivos (no hay reglas de autorización aparte como en IIS).
 - vsftpd **enjaula** (*chroot*) al usuario en su carpeta raíz. Por seguridad, vsftpd **se niega a funcionar si la carpeta raíz de la jaula tiene permiso de escritura** para el usuario. Por eso:
     1. La carpeta raíz (`/home/usuario/ftp`) será **de solo lectura** y no pertenecerá al usuario.
     1. La subcarpeta `documentos` sí será **escribible** por el usuario.
 
-==Realizar captura de pantalla==
-```bash
-# Raíz de la jaula: sin permiso de escritura
-sudo chown nobody:nogroup /home/usuario/ftp
-sudo chmod a-w /home/usuario/ftp
+    ==Realizar captura de pantalla==
+    ```bash
+    # Raíz de la jaula: sin permiso de escritura
+    sudo chown nobody:nogroup /home/usuario/ftp
+    sudo chmod a-w /home/usuario/ftp
 
-# Subcarpeta de trabajo: el usuario puede leer y escribir
-sudo chown usuario:usuario /home/usuario/ftp/documentos
+    # Subcarpeta de trabajo: el usuario puede leer y escribir
+    sudo chown usuario:usuario /home/usuario/ftp/documentos
 
-# Archivo de prueba para verificar la descarga
-echo "Hola FTP" | sudo tee /home/usuario/ftp/documentos/documento.txt
-sudo ls s/home/usuario/ftp/documentos/
-```
-
-![img](./img_6/img-6-20.png)
+    # Archivo de prueba para verificar la descarga
+    echo "Hola FTP" | sudo tee /home/usuario/ftp/documentos/documento.txt
+    sudo ls s/home/usuario/ftp/documentos/
+    ```
 
 !!! info "Explicación de los comandos"
     |Parte|Significado|
@@ -954,52 +952,54 @@ sudo ls s/home/usuario/ftp/documentos/
     |chown usuario:usuario|Da la propiedad de la carpeta al usuario FTP|
     |tee|Escribe el texto en un archivo (necesario con `sudo` en lugar de `>`)|
 
-##### 4.3.1.11 Configuración, autenticación y SSL
+- Listado de archivos creados dentro del directorio `/home/usuario/ftp/documentos/`  
+==Realizar captura de pantalla==
+![img](./img_6/img-6-20.png)
+
+##### 4.3.2.7 Configuración, autenticación y SSL
 
 - Configuramos cómo se identifican los usuarios en el servidor FTP:
-    - Se **desactiva el acceso anónimo**.
-    - Se **activan los usuarios locales** (usuario y contraseña del sistema) con permiso de escritura.
-    - Se **enjaula** a cada usuario en su carpeta.
+    1. Se **desactiva el acceso anónimo**.
+    1. Se **activan los usuarios locales** (usuario y contraseña del sistema) con permiso de escritura.
+    1. Se **enjaula** a cada usuario en su carpeta.
 - También se dejará **el cifrado SSL/TLS desactivado**, para que clientes sencillos como ftp.exe puedan conectarse sin cifrar.
 - Hacemos una copia de seguridad del archivo original y creamos uno nuevo. Aquí también se incluye la configuración del modo pasivo (ver apartado siguiente).
+    ```bash
+    # Copia de seguridad de la configuración original
+    sudo cp /etc/vsftpd.conf /etc/vsftpd.conf.bak
+    ```
+- Comprobamos que las siguientes directivas existen
+    ```bash
+    # Nueva configuración
+    # --- Básico ---
+    listen=YES
+    listen_ipv6=NO
+    use_localtime=YES
+    xferlog_enable=YES
+    connect_from_port_20=YES
+    dirmessage_enable=YES
 
-==Realizar captura de pantalla==
-```bash
-# Copia de seguridad de la configuración original
-sudo cp /etc/vsftpd.conf /etc/vsftpd.conf.bak
+    # --- Autenticación ---
+    anonymous_enable=NO
+    local_enable=YES
+    write_enable=YES
+    local_umask=022
+    pam_service_name=vsftpd
 
-# Nueva configuración
-sudo tee /etc/vsftpd.conf > /dev/null <<'EOF'
-# --- Básico ---
-listen=YES
-listen_ipv6=NO
-use_localtime=YES
-xferlog_enable=YES
-connect_from_port_20=YES
-dirmessage_enable=YES
+    # --- Jaula (chroot) ---
+    chroot_local_user=YES
+    local_root=/home/usuario/ftp
+    secure_chroot_dir=/var/run/vsftpd/empty
 
-# --- Autenticación ---
-anonymous_enable=NO
-local_enable=YES
-write_enable=YES
-local_umask=022
-pam_service_name=vsftpd
+    # --- SSL/TLS desactivado ---
+    ssl_enable=NO
 
-# --- Jaula (chroot) ---
-chroot_local_user=YES
-local_root=/home/usuario/ftp
-secure_chroot_dir=/var/run/vsftpd/empty
-
-# --- SSL/TLS desactivado ---
-ssl_enable=NO
-
-# --- Modo pasivo (ver apartado 4.3.1.12) ---
-pasv_enable=YES
-pasv_min_port=50000
-pasv_max_port=50100
-pasv_address=3.91.15.145
-EOF
-```
+    # --- Modo pasivo ---
+    pasv_enable=YES
+    pasv_min_port=50000
+    pasv_max_port=50100
+    pasv_address=3.91.15.145
+    ```
 
 !!! info "Explicación de los parámetros principales"
     |Parámetro|Significado|
@@ -1011,12 +1011,12 @@ EOF
     |local_root|Carpeta que verá el usuario como `/`|
     |ssl_enable=NO|Sin cifrado SSL/TLS|
 
-##### 4.3.1.12 Modo pasivo (rango y IP externa)
+##### 4.3.2.8 Modo pasivo (rango y IP externa)
 
 - Son las últimas 4 líneas del archivo anterior (ya configuradas):
-    - `pasv_enable`: activa el modo pasivo.
-    - `pasv_min_port` y `pasv_max_port`: definen el rango de puertos (50000-50100) que usará el servicio FTP para el canal de datos.
-    - `pasv_address`: indica la IP pública con la que el servidor se anunciará a los clientes en modo pasivo. Es necesaria cuando el servidor está detrás de NAT (como en AWS); de lo contrario anunciaría su IP privada y el cliente no podría conectar al canal de datos.
+    1. `pasv_enable`: activa el modo pasivo.
+    1. `pasv_min_port` y `pasv_max_port`: definen el rango de puertos (50000-50100) que usará el servicio FTP para el canal de datos.
+    1. `pasv_address`: indica la IP pública con la que el servidor se anunciará a los clientes en modo pasivo. Es necesaria cuando el servidor está detrás de NAT (como en AWS); de lo contrario anunciaría su IP privada y el cliente no podría conectar al canal de datos.
 
 !!! warning "Este paso deberá repetirse cada vez que la instancia tenga una IP pública nueva"
 
@@ -1028,9 +1028,16 @@ EOF
     sudo systemctl restart vsftpd
     ```
 
-    Para evitarlo se puede asignar una **Elastic IP** a la instancia.
+- Después de reiniciar el servicio FTP comprobaremos su estado.
+    ```bash
+    # Comprobar estado
+    sudo systemctl status vsftpd
+    ```
 
-##### 4.3.1.13 Firewall
+    ==Realizar captura de pantalla==
+    ![img](./img_6/img-6-21.png)
+
+##### 4.3.2.9 Firewall
 
 - Definiremos las reglas de firewall para el servicio FTP.
 - En Ubuntu el firewall es **ufw**, que suele venir **desactivado** por defecto. Si no está activo, estos comandos no tienen efecto, pero conviene dejarlos documentados.
@@ -1045,7 +1052,10 @@ sudo ufw allow 50000:50100/tcp
 sudo ufw status
 ```
 
-##### 4.3.1.14 Arrancar y verificar
+==Realizar captura de pantalla==
+![img](./img_6/img-6-22.png)
+
+##### 4.3.2.10 Arrancar y verificar
 
 - Finalmente reiniciaremos el servicio y comprobaremos si está operativo y escuchando en el puerto 21.
 
@@ -1056,13 +1066,15 @@ sudo systemctl status vsftpd
 sudo ss -tlnp | grep ':21'
 ```
 
-##### 4.3.1.15 Primeras pruebas de conexión
+![img](./img_6/img-6-23.png)
+
+##### 4.3.2.11 Primeras pruebas de conexión
 
 !!! tip "Conexión con cliente ftp.exe de consola (Windows)"
     - Abriremos una consola de `PowerShell` y ejecutaremos los siguientes comandos.  
     ==Realizar captura de pantalla==
     ```bash
-    C:\> ftp 3.91.15.145
+    C:\> ftp 3.93.1.149
     ```
     - Una vez conectado, veremos el mensaje:
     ```bash
@@ -1078,18 +1090,27 @@ sudo ss -tlnp | grep ':21'
     ```bash
     ftp> bye
     ```
+    ==Realizar captura de pantalla==
+    ![img](./img_6/img-6-24.png)
 
 !!! tip "Conexión con curl.exe de consola (Windows)"
     - Abriremos una consola de `PowerShell` y ejecutaremos los siguientes comandos.  
-    ==Realizar captura de pantalla==
     ```bash
-    C:\> curl.exe ftp://3.91.15.145/documentos/ --user `<nombre de usuario>`:`<contraseña>`
+    C:\> curl.exe ftp://`<IP instancia>`/documentos/ --user `<nombre de usuario>`:`<contraseña>`
     ```
-    - Veremos el listado de la carpeta `documentos` (en este caso, `documento.txt`).
+    - Veremos el listado de la carpeta `documentos`.
     - Para descargar el archivo:
     ```bash
-    C:\> curl.exe ftp://3.91.15.145/documentos/documento.txt --user `<nombre de usuario>`:`<contraseña>` -o documento.txt
+    C:\> curl.exe ftp://`<IP instancia>`/documentos/documento.txt --user `<nombre de usuario>`:`<contraseña>` -o documento.txt
     ```
+    - Resultados esperados
+    ==Realizar captura de pantalla==  
+    ![img](./img_6/img-6-25.png){.marginbottom20}
+    ![img](./img_6/img-6-26.png){.marginbottom20}
+    ![img](./img_6/img-6-27.png){.marginbottom20}
+
+
+
 
 !!! tip "Conexión con cliente ftp de Linux (opcional)"
     - Desde otra máquina Linux (instalar con `sudo apt install ftp`):
