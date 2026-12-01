@@ -750,7 +750,7 @@ Get-Service ftpsvc
     - Dependiendo del contenido de la carpeta, veremos un listado de archivos o un mensaje de error si no hay ninguno.
     ![img](./img_6/img-6-19.png){ .cien .margintop10}
 
-##### 4.3.1.9 Entrega de la tarea
+#### 4.3.2 Entrega de la tarea
 
 !!! warning "Entrega de la tarea"
 
