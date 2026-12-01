@@ -447,24 +447,24 @@ A diferencia de las otras prácticas donde solo lanzabamos las instancias sin ha
 
 - Dentro del tipo de estrategias encontramos:
 
-  1. **Escalado Dinámico (Dynamic Scaling):**  
-  Es la estrategia más común y se basa en la respuesta automática a la demanda real mediante métricas de CloudWatch.  
+    1. **Escalado Dinámico (Dynamic Scaling):**  
+    Es la estrategia más común y se basa en la respuesta automática a la demanda real mediante métricas de CloudWatch.  
 
-  1. **Escalado Programado (Scheduled Scaling):**  
-  Esta estrategia permite aumentar o disminuir la capacidad basándose en horarios específicos.  
+    1. **Escalado Programado (Scheduled Scaling):**  
+    Esta estrategia permite aumentar o disminuir la capacidad basándose en horarios específicos.  
 
-  1. **Escalado Predictivo (Predictive Scaling):**  
-  Utiliza modelos de **Machine Learning** para analizar datos históricos y predecir cuándo ocurrirán cambios futuros en la demanda.  
+    1. **Escalado Predictivo (Predictive Scaling):**  
+    Utiliza modelos de **Machine Learning** para analizar datos históricos y predecir cuándo ocurrirán cambios futuros en la demanda.  
 
-  1. **Escalado Manual:**  
-  Consiste en ajustar manualmente el tamaño deseado del grupo de Auto Scaling. 
+    1. **Escalado Manual:**  
+    Consiste en ajustar manualmente el tamaño deseado del grupo de Auto Scaling. 
 
 - Para que estas estrategias funcionen, Auto Scaling utiliza los siguientes elementos:
 
-  1. **Launch Template (Plantilla de Lanzamiento)**: Es el "plano" que define cómo debe ser cada nueva instancia (AMI, tipo de instancia, volúmenes EBS, roles de IAM y scripts de User Data).
-  1. **Capacidad Mínima, Máxima y Deseada**: Se definen límites para asegurar que siempre haya un número base de servidores funcionando (mínimo) y que el sistema no exceda un presupuesto determinado (máximo).
-  1. **Elasticidad**: Es la capacidad no solo de escalar hacia afuera (scaling out) para añadir recursos, sino también de escalar hacia adentro (scaling in) para eliminar instancias cuando ya no son necesarias y así optimizar costos.
-  1. **Health Checks**: Auto Scaling monitorea constantemente el estado de las instancias a través de verificaciones de EC2 (health checks) o del equilibrador de carga (ELB.)
+    1. **Launch Template (Plantilla de Lanzamiento)**: Es el "plano" que define cómo debe ser cada nueva instancia (AMI, tipo de instancia, volúmenes EBS, roles de IAM y scripts de User Data).
+    1. **Capacidad Mínima, Máxima y Deseada**: Se definen límites para asegurar que siempre haya un número base de servidores funcionando (mínimo) y que el sistema no exceda un presupuesto determinado (máximo).
+    1. **Elasticidad**: Es la capacidad no solo de escalar hacia afuera (scaling out) para añadir recursos, sino también de escalar hacia adentro (scaling in) para eliminar instancias cuando ya no son necesarias y así optimizar costos.
+    1. **Health Checks**: Auto Scaling monitorea constantemente el estado de las instancias a través de verificaciones de EC2 (health checks) o del equilibrador de carga (ELB.)
 
 #### 2.4.3 Escenario propuesto
 
