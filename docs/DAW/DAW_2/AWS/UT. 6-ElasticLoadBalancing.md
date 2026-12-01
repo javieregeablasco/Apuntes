@@ -423,7 +423,6 @@ A diferencia de las otras prácticas donde solo lanzabamos las instancias sin ha
         - Realizar capturas de cada instancia entrando por su IP.  
         - Realizar capturas de cada instancia entrando por el ELB.
 
-# HASTA AQUI
 
 ### **2.4 - Auto Scaling** 
 Auto Scaling permite adaptar la capacidad de cómputo de la infraestructura a la demanda real del sistema.  

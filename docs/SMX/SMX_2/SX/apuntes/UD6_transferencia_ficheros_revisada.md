@@ -1,94 +1,7 @@
 <!-- NUEVO: criterio de evaluación b) -->
 
-
-### 4.4 Uso práctico de los clientes
-
 <!-- NUEVO: criterios de evaluación f) y g) -->
 
-#### 4.4.1 Cliente `ftp` de consola
-
-```text
-C:\> ftp 203.0.113.10
-Conectado a 203.0.113.10.
-220 Microsoft FTP Service
-Usuario: usuari_ventas
-331 Password required
-Contraseña:
-230 User logged in.
-ftp> binary
-ftp> ls
-ftp> cd documentos
-ftp> get manual.pdf
-ftp> put informe.docx
-ftp> bye
-```
-
-| Comando | Función |
-|---|---|
-| `open servidor` | Abre la conexión con un servidor |
-| `ls` / `dir` | Lista el directorio remoto |
-| `cd` / `lcd` | Cambia de directorio en el servidor / en el equipo local |
-| `pwd` | Muestra el directorio remoto actual |
-| `get` / `mget` | Descarga un fichero / varios ficheros |
-| `put` / `mput` | Sube un fichero / varios ficheros |
-| `delete`, `mkdir`, `rmdir` | Gestionan ficheros y carpetas remotas |
-| `binary` / `ascii` | Cambia el modo de transferencia |
-| `passive` | Activa o desactiva el modo pasivo (cliente `ftp` de Linux) |
-| `prompt` | Evita que `mget`/`mput` pregunten por cada fichero |
-| `debug` | Muestra los comandos reales que se envían al servidor |
-| `quote <comando>` | Envía un comando FTP "en crudo" (por ejemplo, `quote SYST`) |
-| `bye` / `quit` | Cierra la sesión |
-
-!!! warning "Limitaciones del `ftp.exe` de Windows"
-    El cliente `ftp` incluido en Windows **no soporta FTPS ni SFTP**, y **no soporta modo pasivo**. Para probar FTPS o el modo pasivo hay que usar FileZilla, `curl` o `lftp`.
-
-#### 4.4.2 SFTP, SCP y SSH
-
-```bash
-sftp usuario@203.0.113.10             # sesión interactiva
-sftp -P 2222 usuario@203.0.113.10     # puerto distinto del 22 (P mayúscula)
-sftp -i ~/.ssh/id_ed25519 usuario@203.0.113.10   # con clave privada
-```
-
-Dentro de la sesión `sftp`: `ls`, `lls` (listado local), `cd`, `lcd`, `pwd`, `lpwd`, `get fichero`, `get -r carpeta`, `put fichero`, `mkdir`, `rm`, `chmod`, `bye`.
-
-```bash
-scp informe.pdf usuario@203.0.113.10:/home/usuario/       # subir
-scp usuario@203.0.113.10:/var/log/auth.log .              # descargar
-scp -r carpeta/ usuario@203.0.113.10:/srv/datos/          # carpeta completa
-```
-
-**Generar y copiar un par de claves:**
-
-```bash
-ssh-keygen -t ed25519 -C "alumno@aula"      # crea ~/.ssh/id_ed25519 y .pub
-ssh-copy-id usuario@203.0.113.10             # instala la clave pública (Linux/macOS)
-```
-
-En un **servidor Windows** no existe `ssh-copy-id`. La clave pública se copia a mano en `C:\Users\<usuario>\.ssh\authorized_keys` o, si el usuario es administrador, en `C:\ProgramData\ssh\administrators_authorized_keys`, y hay que ajustar los permisos de este último:
-
-```powershell
-icacls.exe "$env:ProgramData\ssh\administrators_authorized_keys" /inheritance:r /grant "Administrators:F" /grant "SYSTEM:F"
-```
-
-#### 4.4.3 `curl` y `lftp`
-
-```bash
-# Descarga por FTP
-curl -u usuari_ventas ftp://203.0.113.10/manual.pdf -O
-
-# FTPS explícito (certificado autofirmado: -k lo acepta)
-curl --ssl-reqd -k -u usuari_ventas ftp://203.0.113.10/manual.pdf -O
-
-# Subida por SFTP
-curl -u usuario -T informe.pdf sftp://203.0.113.10/home/usuario/
-
-# lftp con FTPS explícito y modo pasivo desactivado (modo activo)
-lftp -u usuari_ventas ftp://203.0.113.10
-lftp :~> set ftp:ssl-force true
-lftp :~> set ssl:verify-certificate no
-lftp :~> set ftp:passive-mode off
-```
 
 #### 4.4.4 FileZilla (cliente gráfico)
 
@@ -375,136 +288,7 @@ AllowGroups sftpusers sshadmins
 !!! danger "Antes de desactivar las contraseñas"
     **Comprueba que el acceso por clave funciona antes de poner `PasswordAuthentication no`**, y hazlo **abriendo una segunda sesión sin cerrar la primera**. Si activas el cambio con la clave mal instalada, te quedarás **sin acceso al servidor**, y en la nube (AWS) recuperarlo es largo y complicado. Después de editar `sshd_config`, valida la sintaxis con `sudo sshd -t` y reinicia el servicio.
 
-### 5.7 Auditoría, análisis forense y monitorización de registros (Logs y Wireshark)
 
-<!-- CORREGIDO: numeración (antes 4.4), descripción de c-ip y de lo que muestra Wireshark; NUEVO: registros de OpenSSH y vsftpd -->
-
-La observabilidad y el registro de eventos son requisitos indispensables para garantizar la trazabilidad de accesos, detectar intrusiones y cumplir con normativas de ciberseguridad como el **Esquema Nacional de Seguridad (ENS)** y el **RGPD**:
-
-#### 5.7.1 Registros en formato W3C en Microsoft IIS
-
-El servicio FTP de IIS almacena sus accesos en ficheros de texto estructurados conforme al estándar **W3C Extended Log Format** (ubicados por defecto en `C:\inetpub\logs\LogFiles\FTPSVC1\`):
-
-```text
-#Fields: date time c-ip cs-username s-ip s-port cs-method cs-uri-stem sc-status sc-win32-status
-2026-10-21 10:15:32 198.51.100.25 usuari_ventas 172.31.25.100 21 USER usuari_ventas 331 0
-2026-10-21 10:15:32 198.51.100.25 usuari_ventas 172.31.25.100 21 PASS *** 230 0
-2026-10-21 10:16:05 198.51.100.25 usuari_ventas 172.31.25.100 21 RETR /manual.pdf 226 0
-2026-10-21 10:17:12 198.51.100.25 anonymous 172.31.25.100 21 STOR /subir.exe 550 5
-```
-
-- `date`: Fecha en la que se registra el evento (formato `AAAA-MM-DD`, en hora UTC por defecto en el formato W3C).
-- `time`: Hora exacta del evento (formato `HH:MM:SS`). Junto con `date` permite reconstruir la cronología de una intrusión o un fallo.
-- `c-ip`: Dirección IP del cliente que realiza la conexión (la IP origen que ve el servidor, pública o privada según la red).
-- `cs-username`: Nombre del usuario que intenta la operación.
-- `s-ip`: Dirección IP del servidor que atiende la conexión (útil cuando el servidor tiene varias interfaces o sitios FTP).
-- `s-port`: Puerto TCP del servidor al que se conecta el cliente (`21` para el canal de control FTP/FTPES).
-- `cs-method`: Comando FTP ejecutado (`USER`, `PASS`, `LIST`, `RETR`, `STOR`, `DELE`).
-- `cs-uri-stem`: Ruta y nombre del fichero afectado en el servidor.
-- `sc-status`: Código de estado numérico devuelto por el servidor (ej. `331` para usuario aceptado a la espera de contraseña, `230` para éxito de login, `226` para transferencia completada, `550` para acceso denegado).
-- `sc-win32-status`: Código de error de Windows asociado a la operación. El valor `0` indica que no hubo error; otros valores indican la causa a nivel de sistema operativo (por ejemplo, `5` equivale a "Acceso denegado", `2` a "Archivo no encontrado").
-
-**Prefijos de los campos:** `c-` = cliente, `s-` = servidor, `cs-` = del cliente al servidor (petición) y `sc-` = del servidor al cliente (respuesta).
-
-**Lectura del ejemplo:**
-
-1. Las dos primeras líneas muestran el inicio de sesión de `usuari_ventas`: el servidor acepta el usuario (`331`) y la contraseña (`230`). IIS enmascara la contraseña con `***`.
-1. La tercera línea muestra una descarga correcta de `/manual.pdf` (`226`, error Win32 `0`).
-1. La cuarta línea es un evento sospechoso: el usuario `anonymous` intenta subir `/subir.exe` y el servidor lo deniega (`550`, error Win32 `5` = acceso denegado). Conviene revisar la IP de origen y valorar si se deshabilita el acceso anónimo.
-
-#### 5.7.2 Registros en servidores Linux
-
-- `/var/log/vsftpd.log`: Registra cada conexión entrante, inicios de sesión y operaciones de subida y descarga con indicación exacta de bytes transferidos. Con `log_ftp_protocol=YES` (y `xferlog_std_format=NO`) registra además **todos los comandos FTP** del cliente y las respuestas, lo cual es muy útil para depurar.
-- `/var/log/auth.log` (o `/var/log/secure`): Registra todos los intentos de autenticación en el servidor (accesos aceptados por clave pública `Accepted publickey`, intentos fallidos por contraseña `Failed password for invalid user`, y elevaciones mediante `sudo`).
-- `journalctl -u ssh` (o `-u sshd` en Red Hat): Muestra los registros del servicio SSH a través de `systemd`.
-
-#### 5.7.3 Registros de OpenSSH
-
-<!-- NUEVO -->
-
-- **En Windows:** *Visor de eventos → Registros de aplicaciones y servicios → OpenSSH → Operational*. Se registran los inicios de sesión correctos y fallidos del servicio `sshd`. También con PowerShell:
-    ```powershell
-    Get-WinEvent -LogName "OpenSSH/Operational" -MaxEvents 20
-    ```
-- **En Linux:** por defecto solo se registran las autenticaciones. Para ver **qué ficheros transfiere cada usuario por SFTP** hay que subir el nivel de detalle:
-    ```text
-    # /etc/ssh/sshd_config
-    LogLevel VERBOSE
-    Subsystem sftp internal-sftp -l VERBOSE
-    ```
-
-#### 5.7.4 Inspección de paquetes de red con Wireshark
-
-Mediante el uso de analizadores de tráfico en el aula o laboratorio, es posible visualizar la diferencia palpable entre la opacidad del tráfico cifrado y la vulnerabilidad del tráfico plano:
-
-- **En FTP estándar (Puerto 21):** Los paquetes TCP revelan claramente las cabeceras `USER` y `PASS` con las contraseñas legibles en texto ASCII, así como los datos transferidos. Con el filtro `ftp` o `ftp-data`, y la opción *Seguir flujo TCP*, se lee toda la conversación.
-- **En FTPS (TLS):** El comando `AUTH TLS` y la respuesta `234` **sí se ven en claro**, porque se envían antes del *handshake*. A partir de ahí, los paquetes aparecen etiquetados como *Application Data* de TLS, con *payloads* aleatorios ininteligibles. El filtro útil es `tls`.
-- **En SFTP (SSH):** tras el intercambio inicial de versiones y claves, Wireshark muestra los paquetes como *Encrypted packet*, sin posibilidad de ver ni el usuario ni los ficheros. El filtro útil es `ssh`.
-
-### 5.8 Buenas prácticas y control de costes en laboratorios Cloud
-
-Al operar infraestructuras en entornos de nube pública (**AWS Academy / AWS Learner Lab**), el rol del administrador de sistemas incluye la gestión rigurosa de los recursos:
-
-1. **Principio de mínimo privilegio:** Desactivar el acceso directo de cuentas con privilegios de superusuario (`Administrator` o `root`) al servicio FTP.
-1. **Defensa en profundidad en cortafuegos:** Limitar la apertura de puertos pasivos en los grupos de seguridad estrictamente al rango acotado necesario para las transferencias del aula. Abrir solo los puertos necesarios: 21 y el rango pasivo para FTP/FTPS, y 22 para SFTP/SSH.
-1. **Control y optimización de costes en AWS:** Las instancias virtuales EC2 consumen saldo del laboratorio mientras permanecen en estado `Running`. Al finalizar la sesión lectiva o el trabajo en casa, es **obligatorio detener las instancias (`Stop instance`)** desde la consola web de AWS. Detener la instancia congela el consumo de cómputo preservando íntegros los datos del disco SSD (EBS).
-1. **Efecto de detener la instancia sobre la IP:** Al detener y volver a iniciar una instancia, **su IP pública cambia** si no tiene una Elastic IP asociada. Hay que recordar entonces actualizar `pasv_address` o el campo *External IP Address of Firewall* de IIS, y la IP que se usa en el cliente. De lo contrario, el login funcionará pero las transferencias de datos fallarán por *timeout*.
-
-## 6 - Tarea RA3-CEb-1 - Instalación y configuración de IIS FTP y OpenSSH
-
-<!-- NUEVO: introducción de la tarea. El enunciado y los pasos de la práctica están pendientes de redactar. -->
-
-En esta tarea se aborda la puesta en marcha de dos servicios de transferencia de ficheros sobre un servidor Windows, con enfoques y niveles de seguridad distintos. Por un lado, se instalará y configurará el **servicio FTP de Microsoft IIS**, que permite publicar un sitio FTP con control de usuarios, permisos de acceso, aislamiento de directorios y cifrado opcional mediante **FTPS** (TLS/SSL con certificado X.509). Por otro lado, se desplegará **OpenSSH Server**, que ofrece **SFTP** a través de un único puerto (TCP 22) y admite autenticación por contraseña o por claves asimétricas.
-
-El objetivo es comparar en la práctica ambas alternativas, tomando como referencia lo visto en el análisis teórico de los protocolos (FTP, FTPS, SFTP y SCP): comprobar cómo se instalan y configuran, qué reglas de **firewall** requiere cada una y qué diferencias existen en cuanto a seguridad y facilidad de administración. Además, se verificará su funcionamiento con clientes como **FileZilla** o la consola `sftp`, y se revisarán los **registros de acceso** generados (como los logs W3C de IIS) para auditar conexiones correctas y accesos denegados.
-
-Al finalizar la tarea, se habrá obtenido un entorno funcional con ambos servicios operativos y se dispondrá de criterios técnicos para decidir cuál es más adecuado según el escenario: FTPS cuando se necesita compatibilidad con infraestructura FTP existente, y SFTP como opción recomendada para entornos actuales por su simplicidad y robustez.
-
-!!! info "Apartados de la unidad que se aplican en esta tarea"
-    | Fase de la tarea | Apartado de consulta |
-    |---|---|
-    | Instalación de IIS FTP y OpenSSH | 4.3.1 y 4.3.3 |
-    | Usuarios, grupos y permisos | 5.2.1 y 5.2.3 |
-    | Acceso anónimo | 5.3.1 |
-    | Aislamiento de usuarios | 5.4.2 y 5.4.3 |
-    | Límites de conexión | 5.5 |
-    | Modo activo y pasivo, firewall e IP externa | 2.5, 2.6 y 4.4.5 |
-    | FTPS y certificado | 3.2 y 3.6.2 |
-    | Claves SSH | 4.4.2 y 5.6.1 |
-    | Pruebas con clientes | 4.4 |
-    | Revisión de logs | 5.7 |
-
-## 7 - Cierre de la unidad
-
-<!-- NUEVO: resumen, glosario, cuestionario y bibliografía -->
-
-### 7.1 Resumen de la unidad
-
-- **FTP** (RFC 959) usa **dos conexiones TCP**: control (puerto 21) y datos (puerto 20 en activo o puerto efímero en pasivo). Todo viaja **sin cifrar**.
-- En **modo activo** el servidor abre la conexión de datos hacia el cliente (suele ser bloqueada por NAT y cortafuegos). En **modo pasivo** es el cliente quien abre ambas conexiones, y es el modo habitual en Internet.
-- En servidores detrás de NAT o en la nube hay que configurar **la IP pública, un rango acotado de puertos pasivos y todos los cortafuegos**.
-- **FTPS** añade TLS a FTP (explícito con `AUTH TLS` por el puerto 21, implícito en desuso por el 990). **SFTP** es otro protocolo sobre **SSH** y usa solo el puerto 22. **SCP** está desaconsejado como protocolo.
-- La administración de un servidor incluye **usuarios y grupos**, **acceso anónimo** (solo lectura), **enjaulado**, **límites**, **bastionado de SSH** y **auditoría de logs**.
-- Los clientes deben **verificar la identidad del servidor** (huella SSH o certificado) para evitar ataques de intermediario.
-
-### 7.2 Glosario
-
-| Término | Definición |
-|---|---|
-| **ALG** (*Application Layer Gateway*) | Función de un router o cortafuegos que inspecciona un protocolo (por ejemplo, FTP) y modifica los paquetes para que funcione con NAT |
-| **NAT / PAT** | Traducción de direcciones (y puertos) privadas a públicas |
-| **Canal de control / de datos** | Las dos conexiones de FTP: órdenes y respuestas, frente a ficheros y listados |
-| **Modo activo / pasivo** | Quién abre la conexión de datos: el servidor (activo) o el cliente (pasivo) |
-| **TLS** | Protocolo de cifrado que sustituye a SSL. Es la base de HTTPS y FTPS |
-| **Certificado X.509** | Documento digital que une una clave pública con una identidad y está firmado por una autoridad de certificación |
-| **CA** (*Certificate Authority*) | Entidad de confianza que firma certificados |
-| **Handshake** | Negociación inicial en la que cliente y servidor acuerdan algoritmos y claves |
-| **chroot / enjaulado** | Mecanismo que restringe a un usuario a un directorio, que pasa a ser su raíz |
-| **Clave pública / privada** | Pareja de claves asimétricas: la pública se reparte y la privada nunca sale del cliente |
-| **Huella (*fingerprint*)** | Resumen corto de una clave, que sirve para comprobar que es la esperada |
-| **Hardening / bastionado** | Conjunto de ajustes para reducir la superficie de ataque de un servicio |
-| **Elastic IP** | Dirección IP pública fija de AWS que no cambia al reiniciar la instancia |
-| **Security Group** | Cortafuegos virtual de AWS asociado a una instancia (*stateful*) |
 
 ### 7.3 Cuestionario de repaso
 
@@ -535,16 +319,51 @@ Al finalizar la tarea, se habrá obtenido un entorno funcional con ambos servici
     1. La IP pública cambia, por lo que `pasv_address` o *External IP Address of Firewall* dejan de ser correctos. El login funciona, pero las transferencias fallan por *timeout*.
     1. Un intento de subir un ejecutable por parte de un usuario anónimo, denegado (`550`, error Win32 `5`). Es un evento sospechoso: hay que revisar la IP de origen y valorar deshabilitar el acceso anónimo.
 
-### 7.4 Bibliografía y referencias
+<!-- 
+#### 4.4.2 SFTP, SCP y SSH
 
-- **RFC 959** - File Transfer Protocol (1985).
-- **RFC 2228** - FTP Security Extensions.
-- **RFC 2428** - FTP Extensions for IPv6 and NATs.
-- **RFC 3659** - Extensions to FTP.
-- **RFC 4217** - Securing FTP with TLS.
-- **RFC 1350** - The TFTP Protocol (Revision 2).
-- **RFC 4251 a 4254** - Arquitectura, autenticación, transporte y conexión del protocolo SSH.
-- Documentación de **vsftpd**: `man vsftpd.conf`.
-- Documentación de **OpenSSH**: `man sshd_config` y [openssh.com](https://www.openssh.com).
-- Microsoft Learn: documentación del **servidor FTP de IIS** y de **OpenSSH en Windows**.
-- Documentación de **FileZilla**: [wiki.filezilla-project.org](https://wiki.filezilla-project.org).
+```bash
+sftp usuario@203.0.113.10             # sesión interactiva
+sftp -P 2222 usuario@203.0.113.10     # puerto distinto del 22 (P mayúscula)
+sftp -i ~/.ssh/id_ed25519 usuario@203.0.113.10   # con clave privada
+```
+
+Dentro de la sesión `sftp`: `ls`, `lls` (listado local), `cd`, `lcd`, `pwd`, `lpwd`, `get fichero`, `get -r carpeta`, `put fichero`, `mkdir`, `rm`, `chmod`, `bye`.
+
+```bash
+scp informe.pdf usuario@203.0.113.10:/home/usuario/       # subir
+scp usuario@203.0.113.10:/var/log/auth.log .              # descargar
+scp -r carpeta/ usuario@203.0.113.10:/srv/datos/          # carpeta completa
+```
+
+**Generar y copiar un par de claves:**
+
+```bash
+ssh-keygen -t ed25519 -C "alumno@aula"      # crea ~/.ssh/id_ed25519 y .pub
+ssh-copy-id usuario@203.0.113.10             # instala la clave pública (Linux/macOS)
+```
+
+En un **servidor Windows** no existe `ssh-copy-id`. La clave pública se copia a mano en `C:\Users\<usuario>\.ssh\authorized_keys` o, si el usuario es administrador, en `C:\ProgramData\ssh\administrators_authorized_keys`, y hay que ajustar los permisos de este último:
+
+```powershell
+icacls.exe "$env:ProgramData\ssh\administrators_authorized_keys" /inheritance:r /grant "Administrators:F" /grant "SYSTEM:F"
+```
+
+#### 4.4.3 `curl` y `lftp`
+
+```bash
+# Descarga por FTP
+curl -u usuari_ventas ftp://203.0.113.10/manual.pdf -O
+
+# FTPS explícito (certificado autofirmado: -k lo acepta)
+curl --ssl-reqd -k -u usuari_ventas ftp://203.0.113.10/manual.pdf -O
+
+# Subida por SFTP
+curl -u usuario -T informe.pdf sftp://203.0.113.10/home/usuario/
+
+# lftp con FTPS explícito y modo pasivo desactivado (modo activo)
+lftp -u usuari_ventas ftp://203.0.113.10
+lftp :~> set ftp:ssl-force true
+lftp :~> set ssl:verify-certificate no
+lftp :~> set ftp:passive-mode off
+``` -->
