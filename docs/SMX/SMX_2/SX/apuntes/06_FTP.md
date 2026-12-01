@@ -1090,7 +1090,7 @@ sudo ss -tlnp | grep ':21'
     ```bash
     ftp> bye
     ```
-    ==Realizar captura de pantalla==
+    ==Realizar captura de pantalla==  
     ![img](./img_6/img-6-24.png)
 
 !!! tip "Conexión con curl.exe de consola (Windows)"
