@@ -1059,20 +1059,19 @@ sudo ufw status
 
 - Finalmente reiniciaremos el servicio y comprobaremos si está operativo y escuchando en el puerto 21.
 
-==Realizar captura de pantalla==
 ```bash
 sudo systemctl restart vsftpd
 sudo systemctl status vsftpd
 sudo ss -tlnp | grep ':21'
 ```
 
+==Realizar captura de pantalla==
 ![img](./img_6/img-6-23.png)
 
 ##### 4.3.2.11 Primeras pruebas de conexión
 
 !!! tip "Conexión con cliente ftp.exe de consola (Windows)"
     - Abriremos una consola de `PowerShell` y ejecutaremos los siguientes comandos.  
-    ==Realizar captura de pantalla==
     ```bash
     C:\> ftp 3.93.1.149
     ```
@@ -1091,19 +1090,19 @@ sudo ss -tlnp | grep ':21'
     ftp> bye
     ```
     ==Realizar captura de pantalla==  
-    ![img](./img_6/img-6-24.png)
+    ![img](./img_6/img-6-24.png){.margintop10}
 
 !!! tip "Conexión con curl.exe de consola (Windows)"
     - Abriremos una consola de `PowerShell` y ejecutaremos los siguientes comandos.  
     ```bash
-    C:\> curl.exe ftp://`<IP instancia>`/documentos/ --user `<nombre de usuario>`:`<contraseña>`
+    C:\> curl.exe ftp://<IP instancia>/documentos/ --user <nombre de usuario>:<contraseña>
     ```
     - Veremos el listado de la carpeta `documentos`.
     - Para descargar el archivo:
     ```bash
-    C:\> curl.exe ftp://`<IP instancia>`/documentos/documento.txt --user `<nombre de usuario>`:`<contraseña>` -o documento.txt
+    C:\> curl.exe ftp://<IP instancia>/documentos/documento.txt --user <nombre de usuario>:<contraseña> -o documento.txt
     ```
-    - Resultados esperados
+    - Resultados esperados:  
     ==Realizar captura de pantalla==  
     ![img](./img_6/img-6-25.png){.marginbottom20}
     ![img](./img_6/img-6-26.png){.marginbottom20}
