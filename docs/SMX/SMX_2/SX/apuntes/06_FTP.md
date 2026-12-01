@@ -923,18 +923,7 @@ Get-Service ftpsvc
     sudo mkdir -p /home/usuario/ftp/documentos
     ```
 
-
-
-
-
-
-
-
-
-
-
-
-##### 4.3.1.10 Permisos del sistema de archivos
+##### 4.3.2.5 Permisos del sistema de archivos
 
 - En Linux los permisos se controlan con **propietario, grupo y modo** (`chown` y `chmod`). Solo existe **una capa** de permisos: la del sistema de archivos (no hay reglas de autorización aparte como en IIS).
 - vsftpd **enjaula** (*chroot*) al usuario en su carpeta raíz. Por seguridad, vsftpd **se niega a funcionar si la carpeta raíz de la jaula tiene permiso de escritura** para el usuario. Por eso:
@@ -952,8 +941,10 @@ sudo chown usuario:usuario /home/usuario/ftp/documentos
 
 # Archivo de prueba para verificar la descarga
 echo "Hola FTP" | sudo tee /home/usuario/ftp/documentos/documento.txt
-sudo chown usuario:usuario /home/usuario/ftp/documentos/documento.txt
+sudo ls s/home/usuario/ftp/documentos/
 ```
+
+![img](./img_6/img-6-20.png)
 
 !!! info "Explicación de los comandos"
     |Parte|Significado|
