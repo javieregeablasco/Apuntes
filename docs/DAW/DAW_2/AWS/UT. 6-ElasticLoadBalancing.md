@@ -543,7 +543,7 @@ En un caso real, será conveniente definir la política de escalamiento.
 
 - Si todo ha ido bien, tendremos nuestro primer grupo de autoescalado creado.
 
-    ![img](./ut6/ASG/ASG-18.png){ .sietecinco .marco }
+    ![img](./ut6/ASG/ASG-18.png){ .cien .marco }
 
 #### 2.4.6 Explorando el grupo de escalado automático
 
