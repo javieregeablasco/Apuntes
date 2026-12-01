@@ -735,11 +735,20 @@ Get-Service ftpsvc
     150 Opening ASCII mode data connection
     501 PORT command failed.
     ftp>
-    ```bash
+    ```
     - Para salir del cliente ftp.exe, escribiremos el comando `bye`.
     ```bash
     ftp> bye
     ```
+
+!!! tip "Conexión con curl.exe de consola (Windows)"
+    - Abriremos una consola de `PowerShell` y ejecutaremos los siguientes comandos.
+    ==Realizar captura de pantalla==
+    ```bash
+    C:\> curl.exe ftp://3.91.15.145/ --user `<nombre de usuario>`:`<contraseña>`
+    ```
+    - Dependiendo del contenido de la carpeta, veremos un listado de archivos o un mensaje de error si no hay ninguno.
+    ![img](./img_6/img-6-19.png){ .cien .margintop10 .marginbottom20}
 
 
 # HASTA AQUI
