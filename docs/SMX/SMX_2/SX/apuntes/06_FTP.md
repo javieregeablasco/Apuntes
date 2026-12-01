@@ -1108,8 +1108,8 @@ sudo ss -tlnp | grep ':21'
     ![img](./img_6/img-6-26.png){.marginbottom10}
     ![img](./img_6/img-6-27.png)
 
-!!! tip "Conexión con cliente ftp de Linux (opcional)"
-    - Desde otra máquina Linux (p.e. Ubuntu_Cliente_FTP), instalar el cliente FTP con `sudo apt install ftp`:
+!!! tip "Conexión con cliente ftp de Linux"
+    - Desde otra máquina Linux (p.e. `Ubuntu_Cliente_FTP`, `t3.micro`, `SG-WindowsServer-FTP`), instalar el cliente FTP con `sudo apt install ftp`:
     ```bash
     $ ftp 
     ftp> ls
@@ -1117,6 +1117,11 @@ sudo ss -tlnp | grep ':21'
     ftp> bye
     ```
     - Si falla el canal de datos, activar o desactivar el modo pasivo con el comando `passive`.
+
+    - Resultados esperados:  
+    ==Realizar captura de pantalla== 
+    ![img](./img_6/img-6-28.png){.marginbottom10}
+    ![img](./img_6/img-6-29.png)
 
 !!! info "Si algo falla"
     - **Registro de vsftpd:** `sudo tail -f /var/log/vsftpd.log`
