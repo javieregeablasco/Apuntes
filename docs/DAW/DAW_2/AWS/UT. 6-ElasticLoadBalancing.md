@@ -480,26 +480,26 @@ A diferencia de las otras prácticas donde solo lanzabamos las instancias sin ha
 
 - Vamos a EC2 → Plantillas de lanzamiento → Crear plantilla de lanzamiento.
 
-    ![img](./ut6/ASG/ASG-3.png){ .cien .marco }
+    ![img](./ut6/ASG/ASG-3.png){ .cien .marco }{.marginbottom20}
 
 - Definimos el nombre y la descripción de la plantilla de lanzamiento.
 
-    ![img](./ut6/ASG/ASG-4.png){ .cien .marco }
+    ![img](./ut6/ASG/ASG-4.png){ .cien .marco }{.marginbottom20}
 
 - Seleccionamos la AMI que usaremos.
 
-    ![img](./ut6/ASG/ASG-5.png){ .cien .marco }
+    ![img](./ut6/ASG/ASG-5.png){ .cien .marco }{.marginbottom20}
 
-Seleccionamos el tipo de instancia y el par de claves.
+- Seleccionamos el tipo de instancia y el par de claves.
 
-![](./ut6/ASG/ASG-6.png){ .sietecinco .marco }<br>
+    ![img](./ut6/ASG/ASG-6.png){ .cien .marco }{.marginbottom20}
 
-Seleccionamos el grupo de seguridad de las instancias que se crearán con el ASG.
+- Seleccionamos el grupo de seguridad de las instancias que se crearán con el ASG.
 
-![](./ut6/ASG/ASG-7.png){ .sietecinco .marco }<br>
-![](./ut6/ASG/ASG-8.png){ .sietecinco .marco }<br>
+    ![img](./ut6/ASG/ASG-7.png){ .cien .marco }{.marginbottom20}
+    ![img](./ut6/ASG/ASG-8.png){ .cien .marco }{.marginbottom20}
 
-En detalles avanzados ponemos un script que instalará un servidor web (similar al utilizado en el ELB).
+- En detalles avanzados ponemos un script que instalará un servidor web (similar al utilizado en el ELB).
 
 ![](./ut6/ASG/ASG-9.png){ .sietecinco .marco }<br>
 
