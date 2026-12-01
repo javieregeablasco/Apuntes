@@ -1052,7 +1052,7 @@ sudo ufw allow 50000:50100/tcp
 sudo ufw status
 ```
 
-==Realizar captura de pantalla==
+==Realizar captura de pantalla==  
 ![img](./img_6/img-6-22.png)
 
 ##### 4.3.2.10 Arrancar y verificar
@@ -1110,8 +1110,6 @@ sudo ss -tlnp | grep ':21'
     ![img](./img_6/img-6-27.png){.marginbottom20}
 
 
-
-
 !!! tip "Conexión con cliente ftp de Linux (opcional)"
     - Desde otra máquina Linux (instalar con `sudo apt install ftp`):
     ```bash
@@ -1127,7 +1125,6 @@ sudo ss -tlnp | grep ':21'
     - **Error `500 OOPS: vsftpd: refusing to run with writable root inside chroot()`:** la carpeta raíz (`/home/usuario/ftp`) tiene permiso de escritura. Repetir el apartado 4.3.1.10.
     - **Error `530 Login incorrect`:** contraseña errónea o usuario inexistente.
     - **Listado o descarga se cuelgan:** revisar el rango pasivo en el Security Group y en `ufw`, y que `pasv_address` coincida con la IP pública actual.
-
 
 ##### 4.3.2.6 Entrega de la tarea
 
