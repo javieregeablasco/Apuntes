@@ -750,7 +750,7 @@ Get-Service ftpsvc
     - Dependiendo del contenido de la carpeta, veremos un listado de archivos o un mensaje de error si no hay ninguno.
     ![img](./img_6/img-6-19.png){ .cien .margintop10}
 
-#### 4.3.2 Entrega de la tarea
+##### 4.3.1.16 Entrega de la tarea
 
 !!! warning "Entrega de la tarea"
 
@@ -761,9 +761,9 @@ Get-Service ftpsvc
     - A partir del momento de apertura de la tarea, dispondréis de **2 semanas** para subir vuestros trabajos.
     - Pasado ese tiempo la tarea se cerrará y ya no será posible subir vuestras respuestas.
 
-### 4.4 Tarea-RA3-CEb-2 - Instalar VSFTP y OpenSSH en Ubuntu Server 26.04 LTS
+#### 4.3.2 Tarea-RA3-CEb-2 - Instalar VSFTP y OpenSSH en Ubuntu Server 26.04 LTS
 
-#### 4.4.1 Lanzar una instancia EC2 con Ubuntu Server 26.04 en AWS
+##### 4.3.2.1 Lanzar una instancia EC2 con Ubuntu Server 26.04 en AWS
 
 - En la consola de **EC2** lanzar una instancia con los siguientes parámetros:
 
