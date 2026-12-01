@@ -583,7 +583,7 @@ Antes de configurar los servicios en la máquina, debemos configurar el **Securi
     New-NetFirewallRule -Name sshd -DisplayName "OpenSSH Server (sshd)" -Enabled True -Direction Inbound -Protocol TCP -Action Allow -LocalPort 22
     ```
 
-##### 4.3.1.7 Crear un usuario local y la estructura de carpetas
+##### 4.3.1.8 Crear un usuario local y la estructura de carpetas
 
 - Previamente crearemos un usuario y su contraseña con los siguiente comandos.
 - Luego crearemos una carpeta raíz, que es la que se publicará por FTP.
@@ -599,7 +599,7 @@ Antes de configurar los servicios en la máquina, debemos configurar el **Securi
     New-Item -ItemType Directory -Path C:\FTP_raiz\documentos -Force
     ```
 
-##### 4.3.1.8 Permisos NTFS
+##### 4.3.1.9 Permisos NTFS
 
 - **NTFS (New Technology File System)** es el sistema de archivos que usa Windows para organizar y guardar los datos en el disco.
 - Cuando el FTP de IIS recibe una operación, se comprueban **2 capas de permisos**, y las dos deben permitir la acción:
@@ -619,7 +619,7 @@ icacls C:\FTP_raiz /grant "usuario:(OI)(CI)M"
     |(OI)|Object Inherit: lo heredan los archivos de dentro|
     |(CI)|Container Inherit: lo heredan las subcarpetas|
 
-##### 4.3.1.9 Crear el sitio FTP
+##### 4.3.1.10 Crear el sitio FTP
 
 - Creamos el sitio FTP en IIS para poder acceder a él mediante el servicio FTP.
 
@@ -631,7 +631,7 @@ Import-Module WebAdministration
 New-WebFtpSite -Name "MiSitioFTP" -Port 21 -PhysicalPath "C:\FTP_raiz" -Force
 ```
 
-##### 4.3.1.10 Autenticación y SSL
+##### 4.3.1.11 Autenticación y SSL
 
 - Configuramos cómo se identifican los usuarios en el sitio FTP (activando la autenticación básica con usuario y contraseña y desactivando el acceso anónimo)
 - También se dejará **el cifrado SSL/TLS como opcional**, para que clientes sencillos como ftp.exe puedan conectarse sin cifrar.
@@ -651,7 +651,7 @@ Set-ItemProperty "IIS:\Sites\MiSitioFTP" -Name ftpServer.security.ssl.controlCha
 Set-ItemProperty "IIS:\Sites\MiSitioFTP" -Name ftpServer.security.ssl.dataChannelPolicy -Value 0
 ```
 
-##### 4.3.1.11 Autorización (lectura y escritura para el usuario)
+##### 4.3.1.12 Autorización (lectura y escritura para el usuario)
 
 - Configuramos los permisos de acceso al sitio FTP para el usuario creado previamente, permitiendo lectura y escritura.
 
@@ -659,7 +659,7 @@ Set-ItemProperty "IIS:\Sites\MiSitioFTP" -Name ftpServer.security.ssl.dataChanne
 Add-WebConfiguration "/system.ftpServer/security/authorization" -Value @{accessType="Allow"; users="usuario"; permissions=3} -PSPath IIS:\ -Location "MiSitioFTP"
 ```
 
-##### 4.3.1.12 Modo pasivo (rango y IP externa)
+##### 4.3.1.13 Modo pasivo (rango y IP externa)
 
 - Abriremos una consola de `PowerShell` y ejecutaremos los siguientes comandos.
 - Los 2 primeros comandos definirán los puertos que usará el servicio FTP, para el canal de datos (50000-50100).
@@ -680,7 +680,7 @@ Set-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Filter "/system.
 Restart-Service ftpsvc
 ```
 
-##### 4.3.1.13 Firewall de Windows
+##### 4.3.1.14 Firewall de Windows
 
 - Definiremos las reglas de firewall de windows para el servicio FTP.
 
@@ -693,7 +693,7 @@ New-NetFirewallRule -DisplayName "FTP pasivo" -Direction Inbound -Protocol TCP -
 Restart-Service ftpsvc
 ```
 
-##### 4.3.1.14 Arrancar y verificar
+##### 4.3.1.15 Arrancar y verificar
 
 - Finalmente arrancaremos el servicio y comprobaremos si está operativo.
 
@@ -704,7 +704,7 @@ Get-Website
 Get-Service ftpsvc
 ```
 
-##### 4.3.1.15 Primeras pruebas de conexión
+##### 4.3.1.16 Primeras pruebas de conexión
 
 !!! warning "Este paso deberá repetirse cada vez que la instancia tenga una IP pública nueva"
 
@@ -750,7 +750,7 @@ Get-Service ftpsvc
     - Dependiendo del contenido de la carpeta, veremos un listado de archivos o un mensaje de error si no hay ninguno.
     ![img](./img_6/img-6-19.png){ .cien .margintop10}
 
-##### 4.3.1.16 Entrega de la tarea
+##### 4.3.1.17 Entrega de la tarea
 
 !!! warning "Entrega de la tarea"
 
@@ -784,7 +784,7 @@ Get-Service ftpsvc
 - Resultado esperado.
     ![img](./img_6/img-6-11.png){.marco .leftsietecero .margintop10 .marginbottom20}
 
-##### 4.4.2 Preparación de la instancia en AWS y apertura de puertos
+##### 4.3.2.2 Preparación de la instancia en AWS y apertura de puertos
 
 - Al igual que en la tarea anterior , debemos configurar el **Security Group** de AWS para que autorice las conexiones RDP, SSH y los puertos requeridos por FTP.
 - En este caso no será necesario realizar ninguna operación al utilizar el mismo grupo de seguridad `SG-WindowsServer-FTP` que la instancia `Servidor_FTPSSH`, que ya hemos configurado previamente.
@@ -792,7 +792,7 @@ Get-Service ftpsvc
     ==Realizar captura de pantalla==  
     ![img](./img_6/img-6-12.png){.marco .leftsietecero .margintop10 .marginbottom20}
 
-##### 4.4.3 Instalación del servicio VSFTPD (Linux, Debian/Ubuntu)
+##### 4.3.2.3 Instalación del servicio VSFTPD (Linux, Debian/Ubuntu)
 
 1. Para instalar el servicio ejecutaremos los siguientes comandos
 
@@ -813,7 +813,7 @@ Get-Service ftpsvc
             - `--now`: Lo arranca ya mismo, sin esperar a reiniciar.
         1. `sudo systemctl status vsftpd` → Muestra el estado del servicio → Si todo va bien → active (running) en verde.
         1. `sudo ufw allow 21/tcp`→ Abre el puerto 21 en el firewall UFW. Es el puerto de control de FTP.
-        1. `sudo ufw allow 50000:50100/tcp` → Abre un rango de puertos (50000 a 50100) para el modo pasivo de FTP. **Este rango debe coincidir con lo que configures en `/etc/vsftpd.conf`**:
+        1. `sudo ufw allow 50000:50100/tcp` → Abre un rango de puertos (50000 a 50100) para el modo pasivo de FTP. **Este rango debe coincidir con lo que se configure en `/etc/vsftpd.conf`**:
             ```bash
             pasv_enable=YES
             pasv_min_port=50000
@@ -885,7 +885,7 @@ Get-Service ftpsvc
             ![img](./img_6/img-6-15.png){ .cien .margintop10 .marginbottom20}
 
     !!! tip "Error típico con FileZilla"
-        Si FileZilla muestra `522 SSL connection failed; session reuse required`, añade `require_ssl_reuse=NO` y reinicia vsftpd.
+        Si FileZilla muestra `522 SSL connection failed; session reuse required`, añadir `require_ssl_reuse=NO` y reiniciar vsftpd.
 
     - Si hay errores visualizaremos el `log` con:
     ```bash
@@ -893,7 +893,7 @@ Get-Service ftpsvc
     ```
         ![img](./img_6/img-6-16.png){ .cien .marginbottom20}
 
-##### 4.4.2.4 Instalación de OpenSSH Server
+##### 4.3.2.4 Instalación de OpenSSH Server
 
 - Para instalar OpenSSH ejecutaremos los siguientes comandos:
     ```bash
@@ -910,7 +910,214 @@ Get-Service ftpsvc
 
 - Como podemos ver en el log de la instalación, `SFTP (OpenSSH)` funciona, sin instalar nada, porque va incluido como subsistema (`Subsystem sftp ...` en `sshd_config`). Solamente hemos tenido que habilitarlo.
 
-##### 4.3.2.5 Entrega de la tarea
+##### 4.3.2.4 Crear un usuario local y la estructura de carpetas
+
+- Previamente crearemos un usuario y su contraseña con los siguientes comandos.
+- Luego crearemos una carpeta raíz, que es la que se publicará por FTP.
+
+    ```bash
+    # Crear el usuario (pedirá la contraseña de forma interactiva)
+    sudo adduser usuario
+
+    # Crear la carpeta raíz FTP y la subcarpeta de trabajo (si no existen)
+    sudo mkdir -p /home/usuario/ftp/documentos
+    ```
+
+
+
+
+
+
+
+
+
+
+
+
+##### 4.3.1.10 Permisos del sistema de archivos
+
+- En Linux los permisos se controlan con **propietario, grupo y modo** (`chown` y `chmod`). Solo existe **una capa** de permisos: la del sistema de archivos (no hay reglas de autorización aparte como en IIS).
+- vsftpd **enjaula** (*chroot*) al usuario en su carpeta raíz. Por seguridad, vsftpd **se niega a funcionar si la carpeta raíz de la jaula tiene permiso de escritura** para el usuario. Por eso:
+    1. La carpeta raíz (`/home/usuario/ftp`) será **de solo lectura** y no pertenecerá al usuario.
+    1. La subcarpeta `documentos` sí será **escribible** por el usuario.
+
+==Realizar captura de pantalla==
+```bash
+# Raíz de la jaula: sin permiso de escritura
+sudo chown nobody:nogroup /home/usuario/ftp
+sudo chmod a-w /home/usuario/ftp
+
+# Subcarpeta de trabajo: el usuario puede leer y escribir
+sudo chown usuario:usuario /home/usuario/ftp/documentos
+
+# Archivo de prueba para verificar la descarga
+echo "Hola FTP" | sudo tee /home/usuario/ftp/documentos/documento.txt
+sudo chown usuario:usuario /home/usuario/ftp/documentos/documento.txt
+```
+
+!!! info "Explicación de los comandos"
+    |Parte|Significado|
+    |||
+    |chown nobody:nogroup|Cambia el propietario y el grupo de la carpeta (usuario sin privilegios)|
+    |chmod a-w|Quita el permiso de escritura (**w**) a todos (**a**ll)|
+    |chown usuario:usuario|Da la propiedad de la carpeta al usuario FTP|
+    |tee|Escribe el texto en un archivo (necesario con `sudo` en lugar de `>`)|
+
+##### 4.3.1.11 Configuración, autenticación y SSL
+
+- Configuramos cómo se identifican los usuarios en el servidor FTP:
+    - Se **desactiva el acceso anónimo**.
+    - Se **activan los usuarios locales** (usuario y contraseña del sistema) con permiso de escritura.
+    - Se **enjaula** a cada usuario en su carpeta.
+- También se dejará **el cifrado SSL/TLS desactivado**, para que clientes sencillos como ftp.exe puedan conectarse sin cifrar.
+- Hacemos una copia de seguridad del archivo original y creamos uno nuevo. Aquí también se incluye la configuración del modo pasivo (ver apartado siguiente).
+
+==Realizar captura de pantalla==
+```bash
+# Copia de seguridad de la configuración original
+sudo cp /etc/vsftpd.conf /etc/vsftpd.conf.bak
+
+# Nueva configuración
+sudo tee /etc/vsftpd.conf > /dev/null <<'EOF'
+# --- Básico ---
+listen=YES
+listen_ipv6=NO
+use_localtime=YES
+xferlog_enable=YES
+connect_from_port_20=YES
+dirmessage_enable=YES
+
+# --- Autenticación ---
+anonymous_enable=NO
+local_enable=YES
+write_enable=YES
+local_umask=022
+pam_service_name=vsftpd
+
+# --- Jaula (chroot) ---
+chroot_local_user=YES
+local_root=/home/usuario/ftp
+secure_chroot_dir=/var/run/vsftpd/empty
+
+# --- SSL/TLS desactivado ---
+ssl_enable=NO
+
+# --- Modo pasivo (ver apartado 4.3.1.12) ---
+pasv_enable=YES
+pasv_min_port=50000
+pasv_max_port=50100
+pasv_address=3.91.15.145
+EOF
+```
+
+!!! info "Explicación de los parámetros principales"
+    |Parámetro|Significado|
+    |||
+    |anonymous_enable=NO|Desactiva el acceso anónimo|
+    |local_enable=YES|Permite entrar con los usuarios locales del sistema|
+    |write_enable=YES|Permite escribir, crear y borrar archivos|
+    |chroot_local_user=YES|Encierra al usuario dentro de su carpeta|
+    |local_root|Carpeta que verá el usuario como `/`|
+    |ssl_enable=NO|Sin cifrado SSL/TLS|
+
+##### 4.3.1.12 Modo pasivo (rango y IP externa)
+
+- Son las últimas 4 líneas del archivo anterior (ya configuradas):
+    - `pasv_enable`: activa el modo pasivo.
+    - `pasv_min_port` y `pasv_max_port`: definen el rango de puertos (50000-50100) que usará el servicio FTP para el canal de datos.
+    - `pasv_address`: indica la IP pública con la que el servidor se anunciará a los clientes en modo pasivo. Es necesaria cuando el servidor está detrás de NAT (como en AWS); de lo contrario anunciaría su IP privada y el cliente no podría conectar al canal de datos.
+
+!!! warning "Este paso deberá repetirse cada vez que la instancia tenga una IP pública nueva"
+
+    ```bash
+    # Cambiar la IP pública anunciada (sustituir 3.91.15.145 por la nueva)
+    sudo sed -i 's/^pasv_address=.*/pasv_address=3.91.15.145/' /etc/vsftpd.conf
+
+    # Reiniciar el servicio FTP para aplicar los cambios
+    sudo systemctl restart vsftpd
+    ```
+
+    Para evitarlo se puede asignar una **Elastic IP** a la instancia.
+
+##### 4.3.1.13 Firewall
+
+- Definiremos las reglas de firewall para el servicio FTP.
+- En Ubuntu el firewall es **ufw**, que suele venir **desactivado** por defecto. Si no está activo, estos comandos no tienen efecto, pero conviene dejarlos documentados.
+- En AWS, además, hay que abrir los mismos puertos en el **Security Group** de la instancia (TCP 21 y TCP 50000-50100).
+
+```bash
+# Abrir el puerto de control 21
+sudo ufw allow 21/tcp
+# Abrir el rango pasivo
+sudo ufw allow 50000:50100/tcp
+# Comprobar las reglas
+sudo ufw status
+```
+
+##### 4.3.1.14 Arrancar y verificar
+
+- Finalmente reiniciaremos el servicio y comprobaremos si está operativo y escuchando en el puerto 21.
+
+==Realizar captura de pantalla==
+```bash
+sudo systemctl restart vsftpd
+sudo systemctl status vsftpd
+sudo ss -tlnp | grep ':21'
+```
+
+##### 4.3.1.15 Primeras pruebas de conexión
+
+!!! tip "Conexión con cliente ftp.exe de consola (Windows)"
+    - Abriremos una consola de `PowerShell` y ejecutaremos los siguientes comandos.  
+    ==Realizar captura de pantalla==
+    ```bash
+    C:\> ftp 3.91.15.145
+    ```
+    - Una vez conectado, veremos el mensaje:
+    ```bash
+    230 Login successful.
+    ftp>
+    ```
+    - Intentaremos listar los archivos con el comando `ls`.
+    ```bash
+    ftp> ls
+    ```
+    - Fallará con un error en el canal de datos (por ejemplo, `425 Failed to establish connection`) porque el cliente ftp.exe de Windows no soporta el modo pasivo y el servidor no puede conectar de vuelta con el cliente.
+    - Para salir del cliente ftp.exe, escribiremos el comando `bye`.
+    ```bash
+    ftp> bye
+    ```
+
+!!! tip "Conexión con curl.exe de consola (Windows)"
+    - Abriremos una consola de `PowerShell` y ejecutaremos los siguientes comandos.  
+    ==Realizar captura de pantalla==
+    ```bash
+    C:\> curl.exe ftp://3.91.15.145/documentos/ --user `<nombre de usuario>`:`<contraseña>`
+    ```
+    - Veremos el listado de la carpeta `documentos` (en este caso, `documento.txt`).
+    - Para descargar el archivo:
+    ```bash
+    C:\> curl.exe ftp://3.91.15.145/documentos/documento.txt --user `<nombre de usuario>`:`<contraseña>` -o documento.txt
+    ```
+
+!!! tip "Conexión con cliente ftp de Linux (opcional)"
+    - Desde otra máquina Linux (instalar con `sudo apt install ftp`):
+    ```bash
+    $ ftp 3.91.15.145
+    ftp> ls
+    ftp> get documentos/documento.txt
+    ftp> bye
+    ```
+    - Si falla el canal de datos, activar o desactivar el modo pasivo con el comando `passive`.
+
+!!! info "Si algo falla"
+    - **Registro de vsftpd:** `sudo tail -f /var/log/vsftpd.log`
+    - **Error `500 OOPS: vsftpd: refusing to run with writable root inside chroot()`:** la carpeta raíz (`/home/usuario/ftp`) tiene permiso de escritura. Repetir el apartado 4.3.1.10.
+    - **Error `530 Login incorrect`:** contraseña errónea o usuario inexistente.
+    - **Listado o descarga se cuelgan:** revisar el rango pasivo en el Security Group y en `ufw`, y que `pasv_address` coincida con la IP pública actual.
+
+
+##### 4.3.2.6 Entrega de la tarea
 
 !!! warning "Entrega de la tarea"
 
