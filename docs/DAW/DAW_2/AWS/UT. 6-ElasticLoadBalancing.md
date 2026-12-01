@@ -553,15 +553,15 @@ En un caso real, será conveniente definir la política de escalamiento.
 
 - En EC2, veremos las 2 instancias creadas por el ASG.
 
-    ![img](./ut6/ASG/ASG-20.png){ .cien .marco }
+    ![img](./ut6/ASG/ASG-20.png){ .cien .marco .marginbottom20}
 
 - También podemos acceder a ellas.
 
-    ![img](./ut6/ASG/ASG-21.png){ .cien .marco }
+    ![img](./ut6/ASG/ASG-21.png){ .cien .marco .marginbottom20}
 
 - Si eliminamos una instancia:
 
-    ![img](./ut6/ASG/ASG-22.png){ .cien .marco }
+    ![img](./ut6/ASG/ASG-22.png){ .cien .marco .marginbottom20}
 
 - Pasado el periodo de carencia, el ASG lanzará un nueva instancia.
 
@@ -569,24 +569,25 @@ En un caso real, será conveniente definir la política de escalamiento.
     ![img](./ut6/ASG/ASG-25.png){ .cien .marco .marginbottom20}
     ![img](./ut6/ASG/ASG-24.png){ .cien .marco .marginbottom20}
 
-#### **2.4.7 - Creación de una AMI a partir de una instancia existente**
-Este apartado no tiene que ver directamente con el ASG pero es importante saber cómo crear una **AMI personalizada** a partir de una instancia **EC2 existente**, ya que en muchos casos necesitaremos lanzar instancias con configuraciones específicas.
+#### 2.4.7 - Creación de una AMI a partir de una instancia existente
+
+- Este apartado no tiene que ver directamente con el ASG pero es importante saber cómo crear una **AMI personalizada** a partir de una instancia **EC2 existente**, ya que en muchos casos necesitaremos lanzar instancias con configuraciones específicas.
 
 - Seleccionamos la instancia EC2 que queremos convertir en AMI.
 
-![](./ut6/ASG/ASG-26.png){ .sietecinco .marco }<br>
+![img](./ut6/ASG/ASG-26.png){ .cien .marco }
 
 - Rellenamos los campos necesarios para la creación de la AMI.
 
-![](./ut6/ASG/ASG-27.png){ .sietecinco .marco }<br>
+![img](./ut6/ASG/ASG-27.png){ .cien .marco }
 
 - Una vez creada la AMI, podemos verla en el apartado **Imágenes** → **AMIs**.
 
-![](./ut6/ASG/ASG-28.png){ .sietecinco .marco }<br>
+![img](./ut6/ASG/ASG-28.png){ .cien .marco }
 
 - Si decidimos lanzar una nueva instancia podremos seleccionar la AMI que acabamos de crear. 
 
-![](./ut6/ASG/ASG-29.png){ .sietecinco .marco }<br>
+![img](./ut6/ASG/ASG-29.png){ .cien .marco }
 
 ## Enlaces de interés
 
