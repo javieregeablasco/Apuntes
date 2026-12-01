@@ -450,7 +450,7 @@ Hasta ahora hemos visto cómo el servidor identifica al usuario. Pero el **clien
 !!! warning "Obligatorio seguir las normas para la presentación de trabajos escritos."
 
 - En esta tarea se abordará la puesta en marcha de dos servicios de transferencia de ficheros sobre un servidor Windows, con enfoques y niveles de seguridad distintos.
-- Por un lado, se instalará y configurará el **servicio FTP de Microsoft IIS**, que permite publicar un sitio FTP con control de usuarios, permisos de acceso, aislamiento de directorios y cifrado opcional mediante FTPS (TLS/SSL con certificado X.509).
+- Por un lado, se instalará y configurará el **servicio FTP de Microsoft IIS** (**I**nternet **I**nformation **S**ervices), que permite publicar un sitio FTP con control de usuarios, permisos de acceso, aislamiento de directorios y cifrado opcional mediante FTPS (TLS/SSL con certificado X.509).
 - Por otro lado, se desplegará **OpenSSH Server**, que ofrece SFTP a través de un único puerto (TCP 22) y admite autenticación por contraseña o por claves asimétricas.
 
 ##### 4.3.1.1 Lanzar una instancia EC2 con Windows Server 2025 en AWS
@@ -529,10 +529,14 @@ Antes de configurar los servicios en la máquina, debemos configurar el **Securi
     Install-WindowsFeature -Name Web-Server, Web-Ftp-Server, Web-Ftp-Service, Web-Ftp-Ext, Web-Mgmt-Console
     ```
 
-1. Para comprobar que los servicios se han instalado correctamente, ejecutaremos el siguiente comando.
+##### 4.3.1.6 Comprobar los servicios
+
+- Para comprobar que los servicios se han instalado correctamente, ejecutaremos el siguiente comando.
+
     ```powershell
     Get-WindowsFeature Web-Ftp*
     ```
+
     ==Realizar captura de pantalla==  
     ![Instalación completada con éxito de IIS y FTP Server](./img_6/img-6-10.png){.margintop10 .marginbottom20}
 
@@ -548,7 +552,7 @@ Antes de configurar los servicios en la máquina, debemos configurar el **Securi
    ```
    Restart-Service ftpsvc -->
 
-##### 4.3.1.6 Instalación y activación del Servidor OpenSSH
+##### 4.3.1.7 Instalación y activación del Servidor OpenSSH
 
 - En las imágenes oficiales de Windows Server proporcionadas por Amazon Web Services (AWS EC2), la característica de **OpenSSH Server** ya viene preinstalada en el sistema como característica opcional (**Optional feature**), por lo que únicamente es necesario verificar su presencia e iniciar su servicio.
 
@@ -579,7 +583,7 @@ Antes de configurar los servicios en la máquina, debemos configurar el **Securi
     Set-Service -Name sshd -StartupType Automatic
     ```
 
-- Normalmente la habilitación de OpenSSH crea una regla en el firewall de windows. Podemos verificar si esa regla existe con:
+- Normalmente la habilitación de OpenSSH crea una regla en el firewall de windows. Verificaremos si esa regla existe con:
     ```powershell
     Get-NetFirewallRule -Name *ssh*
     ```
@@ -591,40 +595,24 @@ Antes de configurar los servicios en la máquina, debemos configurar el **Securi
     New-NetFirewallRule -Name sshd -DisplayName "OpenSSH Server (sshd)" -Enabled True -Direction Inbound -Protocol TCP -Action Allow -LocalPort 22
     ```
 
-<!-- ##### 4.3.1.7 Configuración de los puertos del canal de datos
-
-- Abriremos una consola de `PowerShell` y ejecutaremos los siguientes comandos.
-- Los 2 primeros comandos definirán los puertos que usará el servicio FTP, para el canal de datos, el último abrirá los puertos dentro del `firewall` de windows.
-
-    ```bash
-    Import-Module WebAdministration
-
-    # Rango de puertos pasivos (a nivel de servidor)
-    Set-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Filter "system.ftpServer/firewallSupport" -Name lowDataChannelPort -Value 50000
-    Set-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Filter "system.ftpServer/firewallSupport" -Name highDataChannelPort -Value 50100
-    New-NetFirewallRule -DisplayName "FTP pasivo" -Direction Inbound -Protocol TCP -LocalPort 50000-50100 -Action Allow
-    
-    Restart-Service ftpsvc
-    ``` -->
-
 ##### 4.3.1.7 Crear un usuario local y la estructura de carpetas
 
 - Previamente hay que crear una carpeta raíz, que es la que se publicará por FTP.
 - Luego crearemos un usuario y su contraseña con los siguiente comandos.
 
-```bash
-$pwd = Read-Host -AsSecureString "Contrasenya"
-New-LocalUser -Name "usuario" -Password $pwd -PasswordNeverExpires
+    ```bash
+    $pwd = Read-Host -AsSecureString "Contrasenya"
+    New-LocalUser -Name "usuario" -Password $pwd -PasswordNeverExpires
 
-New-Item -ItemType Directory -Path C:\FTP_raiz\documentos -Force
-```
+    New-Item -ItemType Directory -Path C:\FTP_raiz\documentos -Force
+    ```
 
 ##### 4.3.1.8 Permisos NTFS
 
 - **NTFS (New Technology File System)** es el sistema de archivos que usa Windows para organizar y guardar los datos en el disco.
-- Cuando el FTP de IIS recibe una operación, se comprueban dos capas de permisos, y las dos deben permitir la acción:
-    1. Reglas de autorización de FTP (en IIS): "¿puede este usuario leer/escribir por FTP?"
-    1. Permisos NTFS (en el disco): "¿puede este usuario leer/escribir en esta carpeta de Windows?"
+- Cuando el FTP de IIS recibe una operación, se comprueban **2 capas de permisos**, y las dos deben permitir la acción:
+    1. **Reglas de autorización de FTP (en IIS)**: "¿puede este usuario leer/escribir por FTP?"
+    1. **Permisos NTFS (en el disco)**: "¿puede este usuario leer/escribir en esta carpeta de Windows?"
 
 ==Realizar captura de pantalla==
 ```bash
@@ -645,15 +633,21 @@ icacls C:\FTP_raiz /grant "usuario:(OI)(CI)M"
 
 ==Realizar captura de pantalla==
 ```bash
+# 1. Cargar el módulo de administración de IIS
 Import-Module WebAdministration
+# 2. Crear el sitio FTP
 New-WebFtpSite -Name "MiSitioFTP" -Port 21 -PhysicalPath "C:\FTP_raiz" -Force
 ```
 
 ##### 4.3.1.10 Autenticación y SSL
 
-- Configuramos cómo se identifican los usuarios en el sitio FTP (activando la autenticación básica con usuario y contraseña y desactivando el acceso anónimo) y se va a dejar el cifrado SSL/TLS como opcional, para que clientes sencillos como ftp.exe puedan conectarse sin cifrar.
+- Configuramos cómo se identifican los usuarios en el sitio FTP (activando la autenticación básica con usuario y contraseña y desactivando el acceso anónimo)
+- También se dejará **el cifrado SSL/TLS como opcional**, para que clientes sencillos como ftp.exe puedan conectarse sin cifrar.
 
 ```bash
+# Cargar el módulo de administración de IIS
+Import-Module WebAdministration
+
 Set-ItemProperty "IIS:\Sites\MiSitioFTP" -Name ftpServer.security.authentication.basicAuthentication.enabled -Value $true
 Set-ItemProperty "IIS:\Sites\MiSitioFTP" -Name ftpServer.security.authentication.anonymousAuthentication.enabled -Value $false
 Set-ItemProperty "IIS:\Sites\MiSitioFTP" -Name ftpServer.security.ssl.controlChannelPolicy -Value 0
@@ -668,10 +662,23 @@ Add-WebConfiguration "/system.ftpServer/security/authorization" -Value @{accessT
 
 ##### 4.3.1.12 Modo pasivo (rango y IP externa)
 
+- Abriremos una consola de `PowerShell` y ejecutaremos los siguientes comandos.
+- Los 2 primeros comandos definirán los puertos que usará el servicio FTP, para el canal de datos (50000-50100).
+- El tercero indicará la IP pública con la que el servidor se anunciará a los clientes en modo pasivo.
+
 ```powershell
+# 1. Cargar el módulo de administración de IIS
+Import-Module WebAdministration
+
+# 2. Rango de puertos pasivos del canal de datos (global)
 Set-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Filter "system.ftpServer/firewallSupport" -Name lowDataChannelPort -Value 50000
 Set-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Filter "system.ftpServer/firewallSupport" -Name highDataChannelPort -Value 50100
-Set-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Filter "system.applicationHost/sites/site[@name='MiSitioFTP']/ftpServer/firewallSupport" -Name externalIp4Address -Value "3.88.4.151"
+
+# 3. IP pública que se anunciará a los clientes en modo pasivo (por sitio)
+Set-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Filter "/system.applicationHost/sites/site[@name='MiSitioFTP']/ftpServer/firewallSupport" -Name externalIp4Address -Value "3.88.4.151"
+
+# 5. Reiniciar el servicio FTP para aplicar los cambios
+Restart-Service ftpsvc
 ```
 
 ##### 4.3.1.13 Firewall de Windows
@@ -679,7 +686,9 @@ Set-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Filter "system.a
 - Definiremos las reglas de firewall de windows para el servicio FTP.
 
 ```powershell
+# Abrir el el puerto de control 21 en el firewall de Windows
 New-NetFirewallRule -DisplayName "FTP 21" -Direction Inbound -Protocol TCP -LocalPort 21 -Action Allow
+# Abrir el rango pasivo en el firewall de Windows
 New-NetFirewallRule -DisplayName "FTP pasivo" -Direction Inbound -Protocol TCP -LocalPort 50000-50100 -Action Allow
 ```
 
