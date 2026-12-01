@@ -511,11 +511,11 @@ A diferencia de las otras prácticas donde solo lanzabamos las instancias sin ha
 
 - Vamos a grupos de auto scaling.
 
-    ![img](./ut6/ASG/ASG-11.png){ .cien .marco }
+    ![img](./ut6/ASG/ASG-11.png){ .cien .marco .marginbottom20}
 
 - Damos un nombre a nuestro ASG y seleccionamos la plantilla de lanzamiento.
 
-    ![img](./ut6/ASG/ASG-12.png){ .cien .marco }
+    ![img](./ut6/ASG/ASG-12.png){ .cien .marco .marginbottom20}
 
 - Elegimos las opciones de lanzamiento.
 
@@ -535,38 +535,39 @@ En un caso real, será conveniente definir la política de escalamiento.
 
     ![img](./ut6/ASG/ASG-16.png){ .cien .marco .marginbottom20}
 
-Añadir etiquetas: Dejamos en blanco.
+- Añadir etiquetas: Dejamos en blanco.
 
-![](./ut6/ASG/ASG-17.png){ .sietecinco .marco }<br>
+    ![img](./ut6/ASG/ASG-17.png){ .cien .marco .marginbottom20 }
 
-Revisar: Revisamos y creamos el grupo de autoescalado.  
-Si todo ha ido bien, tendremos nuestro primer grupo de autoescalado creado.
+- Revisar: Revisamos y creamos el grupo de autoescalado.  
 
-![](./ut6/ASG/ASG-18.png){ .sietecinco .marco }<br>
+- Si todo ha ido bien, tendremos nuestro primer grupo de autoescalado creado.
 
+    ![img](./ut6/ASG/ASG-18.png){ .sietecinco .marco }
 
-#### **2.4.6 - Explorando el grupo de escalado automático**
-Si vamos a ASG → Administración de instancias veremos que el ASG ha creado 2 instancias. Una en cada zona de disponibilidad.
+#### 2.4.6 Explorando el grupo de escalado automático
 
-![](./ut6/ASG/ASG-19.png){ .sietecinco .marco }<br>
+- Vamos a ASG → Administración de instancias veremos que el ASG ha creado 2 instancias. Una en cada zona de disponibilidad.
 
-En EC2, veremos las 2 instancias creadas por el ASG.
+    ![img](./ut6/ASG/ASG-19.png){ .cien .marco  .marginbottom20}
 
-![](./ut6/ASG/ASG-20.png){ .sietecinco .marco }<br>
+- En EC2, veremos las 2 instancias creadas por el ASG.
 
-También podemos acceder a ellas.
+    ![img](./ut6/ASG/ASG-20.png){ .cien .marco }
 
-![](./ut6/ASG/ASG-21.png){ .sietecinco .marco }<br>
+- También podemos acceder a ellas.
 
-Si eliminamos una instancia:
+    ![img](./ut6/ASG/ASG-21.png){ .cien .marco }
 
-![](./ut6/ASG/ASG-22.png){ .sietecinco .marco }<br>
+- Si eliminamos una instancia:
 
-Pasado el periodo de carencia, el ASG lanzará un nueva instancia.
+    ![img](./ut6/ASG/ASG-22.png){ .cien .marco }
 
-![](./ut6/ASG/ASG-23.png){ .sietecinco .marco }<br>
-![](./ut6/ASG/ASG-25.png){ .sietecinco .marco }<br>
-![](./ut6/ASG/ASG-24.png){ .sietecinco .marco }<br>
+- Pasado el periodo de carencia, el ASG lanzará un nueva instancia.
+
+    ![img](./ut6/ASG/ASG-23.png){ .cien .marco .marginbottom20}
+    ![img](./ut6/ASG/ASG-25.png){ .cien .marco .marginbottom20}
+    ![img](./ut6/ASG/ASG-24.png){ .cien .marco .marginbottom20}
 
 #### **2.4.7 - Creación de una AMI a partir de una instancia existente**
 Este apartado no tiene que ver directamente con el ASG pero es importante saber cómo crear una **AMI personalizada** a partir de una instancia **EC2 existente**, ya que en muchos casos necesitaremos lanzar instancias con configuraciones específicas.
