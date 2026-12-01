@@ -575,19 +575,19 @@ En un caso real, será conveniente definir la política de escalamiento.
 
 - Seleccionamos la instancia EC2 que queremos convertir en AMI.
 
-![img](./ut6/ASG/ASG-26.png){ .cien .marco }
+    ![img](./ut6/ASG/ASG-26.png){ .cien .marco .marginbottom20}
 
 - Rellenamos los campos necesarios para la creación de la AMI.
 
-![img](./ut6/ASG/ASG-27.png){ .cien .marco }
+    ![img](./ut6/ASG/ASG-27.png){ .cien .marco .marginbottom20}
 
 - Una vez creada la AMI, podemos verla en el apartado **Imágenes** → **AMIs**.
 
-![img](./ut6/ASG/ASG-28.png){ .cien .marco }
+    ![img](./ut6/ASG/ASG-28.png){ .cien .marco .marginbottom20}
 
 - Si decidimos lanzar una nueva instancia podremos seleccionar la AMI que acabamos de crear. 
 
-![img](./ut6/ASG/ASG-29.png){ .cien .marco }
+    ![img](./ut6/ASG/ASG-29.png){ .cien .marco .marginbottom20}
 
 ## Enlaces de interés
 
