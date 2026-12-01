@@ -1104,15 +1104,14 @@ sudo ss -tlnp | grep ':21'
     ```
     - Resultados esperados:  
     ==Realizar captura de pantalla==  
-    ![img](./img_6/img-6-25.png){.marginbottom20}
-    ![img](./img_6/img-6-26.png){.marginbottom20}
-    ![img](./img_6/img-6-27.png){.marginbottom20}
-
+    ![img](./img_6/img-6-25.png){.marginbottom10}
+    ![img](./img_6/img-6-26.png){.marginbottom10}
+    ![img](./img_6/img-6-27.png)
 
 !!! tip "Conexión con cliente ftp de Linux (opcional)"
-    - Desde otra máquina Linux (instalar con `sudo apt install ftp`):
+    - Desde otra máquina Linux (p.e. Ubuntu_Cliente_FTP), instalar el cliente FTP con `sudo apt install ftp`:
     ```bash
-    $ ftp 3.91.15.145
+    $ ftp 
     ftp> ls
     ftp> get documentos/documento.txt
     ftp> bye
@@ -1121,7 +1120,7 @@ sudo ss -tlnp | grep ':21'
 
 !!! info "Si algo falla"
     - **Registro de vsftpd:** `sudo tail -f /var/log/vsftpd.log`
-    - **Error `500 OOPS: vsftpd: refusing to run with writable root inside chroot()`:** la carpeta raíz (`/home/usuario/ftp`) tiene permiso de escritura. Repetir el apartado 4.3.1.10.
+    - **Error `500 OOPS: vsftpd: refusing to run with writable root inside chroot()`:** la carpeta raíz (`/home/usuario/ftp`) tiene permiso de escritura. Repetir el apartado 4.3.2.6.
     - **Error `530 Login incorrect`:** contraseña errónea o usuario inexistente.
     - **Listado o descarga se cuelgan:** revisar el rango pasivo en el Security Group y en `ufw`, y que `pasv_address` coincida con la IP pública actual.
 
