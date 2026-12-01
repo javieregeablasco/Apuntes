@@ -750,39 +750,6 @@ Get-Service ftpsvc
     - Dependiendo del contenido de la carpeta, veremos un listado de archivos o un mensaje de error si no hay ninguno.
     ![img](./img_6/img-6-19.png){ .cien .margintop10}
 
-
-# HASTA AQUI
-
-<!-- 
-
-<!--
-4. Probar la conexión desde otro equipo:
-
-bash
-ssh Administrator@IP_DEL_SERVIDOR
-
-5. Opcional: usar PowerShell como shell por defecto (si no, entras en cmd):
-
-powershell
-New-ItemProperty -Path "HKLM:\SOFTWARE\OpenSSH" -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force
-
-6. Opcional pero recomendable: autenticación con clave pública
-
-Para usuarios que son administradores, la clave pública va en un archivo especial, no en el .ssh del usuario:
-
-powershell
-# Pega tu clave pública en este archivo
-notepad C:\ProgramData\ssh\administrators_authorized_keys
-
-# Ajusta los permisos (obligatorio, si no SSH ignora el archivo)
-icacls.exe "C:\ProgramData\ssh\administrators_authorized_keys" /inheritance:r /grant "Administrators:F" /grant "SYSTEM:F"
-
-Para usuarios normales, usa C:\Users\usuario\.ssh\authorized_keys.
-
-Una vez que la clave funcione, puedes desactivar la contraseña editando C:\ProgramData\ssh\sshd_config (PasswordAuthentication no) y reiniciando con Restart-Service sshd. Haz esto solo después de confirmar que entras con clave, para no quedarte fuera.
-
--->
-
 ##### 4.3.1.9 Entrega de la tarea
 
 !!! warning "Entrega de la tarea"
