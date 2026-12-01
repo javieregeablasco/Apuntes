@@ -716,7 +716,7 @@ Get-Service ftpsvc
     ```
 
 !!! tip "Conexión con cliente ftp.exe de consola (Windows)"
-    - Abriremos una consola de `PowerShell` y ejecutaremos los siguientes comandos.
+    - Abriremos una consola de `PowerShell` y ejecutaremos los siguientes comandos.  
     ==Realizar captura de pantalla==
     ```bash
     C:\> ftp 3.91.15.145
@@ -742,13 +742,13 @@ Get-Service ftpsvc
     ```
 
 !!! tip "Conexión con curl.exe de consola (Windows)"
-    - Abriremos una consola de `PowerShell` y ejecutaremos los siguientes comandos.
+    - Abriremos una consola de `PowerShell` y ejecutaremos los siguientes comandos.  
     ==Realizar captura de pantalla==
     ```bash
     C:\> curl.exe ftp://3.91.15.145/ --user `<nombre de usuario>`:`<contraseña>`
     ```
     - Dependiendo del contenido de la carpeta, veremos un listado de archivos o un mensaje de error si no hay ninguno.
-    ![img](./img_6/img-6-19.png){ .cien .margintop10 .marginbottom20}
+    ![img](./img_6/img-6-19.png){ .cien .margintop10}
 
 
 # HASTA AQUI
@@ -1310,3 +1310,37 @@ Por defecto, Windows Server concede únicamente permisos de **lectura** al grupo
 *Figura 31: Reinicio del servicio Microsoft FTP Service desde la consola gráfica de Servicios.*
 
 > 📷 **Evidencia 7 (insertar en tu documento Word) — Realizar captura de pantalla** de la regla `FTP Pasivo Datos (50000-50100)` creada en el Firewall de Windows y del servicio `Microsoft FTP Service` en ejecución.
+
+
+
+## 7 - Cierre de la unidad
+
+<!-- NUEVO: resumen, glosario, cuestionario y bibliografía -->
+
+### 7.1 Resumen de la unidad
+
+- **FTP** (RFC 959) usa **dos conexiones TCP**: control (puerto 21) y datos (puerto 20 en activo o puerto efímero en pasivo). Todo viaja **sin cifrar**.
+- En **modo activo** el servidor abre la conexión de datos hacia el cliente (suele ser bloqueada por NAT y cortafuegos). En **modo pasivo** es el cliente quien abre ambas conexiones, y es el modo habitual en Internet.
+- En servidores detrás de NAT o en la nube hay que configurar **la IP pública, un rango acotado de puertos pasivos y todos los cortafuegos**.
+- **FTPS** añade TLS a FTP (explícito con `AUTH TLS` por el puerto 21, implícito en desuso por el 990). **SFTP** es otro protocolo sobre **SSH** y usa solo el puerto 22. **SCP** está desaconsejado como protocolo.
+- La administración de un servidor incluye **usuarios y grupos**, **acceso anónimo** (solo lectura), **enjaulado**, **límites**, **bastionado de SSH** y **auditoría de logs**.
+- Los clientes deben **verificar la identidad del servidor** (huella SSH o certificado) para evitar ataques de intermediario.
+
+### 7.2 Glosario
+
+| Término | Definición |
+|---|---|
+| **ALG** (*Application Layer Gateway*) | Función de un router o cortafuegos que inspecciona un protocolo (por ejemplo, FTP) y modifica los paquetes para que funcione con NAT |
+| **NAT / PAT** | Traducción de direcciones (y puertos) privadas a públicas |
+| **Canal de control / de datos** | Las dos conexiones de FTP: órdenes y respuestas, frente a ficheros y listados |
+| **Modo activo / pasivo** | Quién abre la conexión de datos: el servidor (activo) o el cliente (pasivo) |
+| **TLS** | Protocolo de cifrado que sustituye a SSL. Es la base de HTTPS y FTPS |
+| **Certificado X.509** | Documento digital que une una clave pública con una identidad y está firmado por una autoridad de certificación |
+| **CA** (*Certificate Authority*) | Entidad de confianza que firma certificados |
+| **Handshake** | Negociación inicial en la que cliente y servidor acuerdan algoritmos y claves |
+| **chroot / enjaulado** | Mecanismo que restringe a un usuario a un directorio, que pasa a ser su raíz |
+| **Clave pública / privada** | Pareja de claves asimétricas: la pública se reparte y la privada nunca sale del cliente |
+| **Huella (*fingerprint*)** | Resumen corto de una clave, que sirve para comprobar que es la esperada |
+| **Hardening / bastionado** | Conjunto de ajustes para reducir la superficie de ataque de un servicio |
+| **Elastic IP** | Dirección IP pública fija de AWS que no cambia al reiniciar la instancia |
+| **Security Group** | Cortafuegos virtual de AWS asociado a una instancia (*stateful*) |
