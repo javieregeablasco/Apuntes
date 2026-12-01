@@ -540,18 +540,6 @@ Antes de configurar los servicios en la máquina, debemos configurar el **Securi
     ==Realizar captura de pantalla==  
     ![Instalación completada con éxito de IIS y FTP Server](./img_6/img-6-10.png){.margintop10 .marginbottom20}
 
-
-<!-- 1. Crear el sitio en el Administrador de IIS (`inetmgr`): *Sitios → Agregar sitio FTP...* y definir el nombre, la ruta física (`C:\inetpub\ftproot`), el enlace (IP y puerto 21), el certificado SSL, la autenticación y la autorización.
-1. Abrir el puerto de control y el rango pasivo en el Firewall de Windows:  
-   ```powershell
-   New-NetFirewallRule -DisplayName "FTP control 21" -Direction Inbound -Protocol TCP -LocalPort 21 -Action Allow
-   New-NetFirewallRule -DisplayName "FTP pasivo 50000-50100" -Direction Inbound -Protocol TCP -LocalPort 50000-50100 -Action Allow
-   ```
-1. Fijar el rango de puertos pasivos y la IP externa en *Compatibilidad con firewall FTP* (a nivel de servidor y de sitio) y reiniciar el servicio:
-   ```powershell
-   ```
-   Restart-Service ftpsvc -->
-
 ##### 4.3.1.7 Instalación y activación del Servidor OpenSSH
 
 - En las imágenes oficiales de Windows Server proporcionadas por Amazon Web Services (AWS EC2), la característica de **OpenSSH Server** ya viene preinstalada en el sistema como característica opcional (**Optional feature**), por lo que únicamente es necesario verificar su presencia e iniciar su servicio.
@@ -665,6 +653,8 @@ Set-ItemProperty "IIS:\Sites\MiSitioFTP" -Name ftpServer.security.ssl.dataChanne
 
 ##### 4.3.1.11 Autorización (lectura y escritura para el usuario)
 
+- Configuramos los permisos de acceso al sitio FTP para el usuario creado previamente, permitiendo lectura y escritura.
+
 ```powershell
 Add-WebConfiguration "/system.ftpServer/security/authorization" -Value @{accessType="Allow"; users="usuario"; permissions=3} -PSPath IIS:\ -Location "MiSitioFTP"
 ```
@@ -699,6 +689,8 @@ Restart-Service ftpsvc
 New-NetFirewallRule -DisplayName "FTP 21" -Direction Inbound -Protocol TCP -LocalPort 21 -Action Allow
 # Abrir el rango pasivo en el firewall de Windows
 New-NetFirewallRule -DisplayName "FTP pasivo" -Direction Inbound -Protocol TCP -LocalPort 50000-50100 -Action Allow
+# Reiniciar el servicio FTP para aplicar los cambios
+Restart-Service ftpsvc
 ```
 
 ##### 4.3.1.14 Arrancar y verificar
@@ -712,19 +704,48 @@ Get-Website
 Get-Service ftpsvc
 ```
 
-# HASTA AQUI
+##### 4.3.1.15 Primeras pruebas de conexión
 
-<!-- 
-!!! warning "Este paso se deberá repetir cada vez que la instancia tenga una IP pública nueva"
-
-- Abriremos una consola de `PowerShell` y ejecutaremos los siguientes comandos.
+!!! warning "Este paso deberá repetirse cada vez que la instancia tenga una IP pública nueva"
 
     ```bash
     # IP pública nueva (a nivel de sitio)
-    Set-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Filter "system.applicationHost/sites/site[@name='MiSitioFTP']/ftpServer/firewallSupport" -Name externalIp4Address -Value "203.0.113.10"
-
+    Set-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Filter "system.applicationHost/sites/site[@name='MiSitioFTP']/ftpServer/firewallSupport" -Name externalIp4Address -Value "3.91.15.145"
+    # Reiniciar el servicio FTP para aplicar los cambios
     Restart-Service ftpsvc
-    ``` -->
+    ```
+
+!!! tip "Conexión con cliente ftp.exe de consola (Windows)"
+    - Abriremos una consola de `PowerShell` y ejecutaremos los siguientes comandos.
+    ==Realizar captura de pantalla==
+    ```bash
+    C:\> ftp 3.91.15.145
+    ```
+    - Una vez conectado, veremos el mensaje:
+    ```bash
+    230 User logged in.
+    ftp>
+    ```
+    - Intentaremos listar los archivos con el comando `ls`.
+    ```bash
+    ftp> ls
+    ```
+    - Primero, nos devolverá un mensaje `150 Opening ASCII mode data connection` y luego un **error 501** porque el cliente ftp.exe no soporta el modo pasivo en Windows 10/11.
+    ```bash
+    150 Opening ASCII mode data connection
+    501 PORT command failed.
+    ftp>
+    ```bash
+    - Para salir del cliente ftp.exe, escribiremos el comando `bye`.
+    ```bash
+    ftp> bye
+    ```
+
+
+# HASTA AQUI
+
+<!-- 
+
 <!--
 4. Probar la conexión desde otro equipo:
 
