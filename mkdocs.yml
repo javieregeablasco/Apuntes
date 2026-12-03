@@ -152,6 +152,8 @@ nav:
       - Impacto ambiental y social: SMX/SMX_2/Sostenibilidad/05_RA2_cd.md
     - RA3:
       - Criterios de sostenibilidad en las TIC: SMX/SMX_2/Sostenibilidad/06_RA3_ab.md
+    - RA4:
+      - Modelo de producción actual: SMX/SMX_2/Sostenibilidad/07_RA4_a.md
 
 extra: 
     generator: false #eliminar el made with""
