@@ -1140,7 +1140,231 @@ sudo ss -tlnp | grep ':21'
     - A partir del momento de apertura de la tarea, dispondréis de **2 semanas** para subir vuestros trabajos.
     - Pasado ese tiempo la tarea se cerrará y ya no será posible subir vuestras respuestas.
 
-# HASTA AQUI
+## 5 - Gestión de usuarios, aislamiento y bastionado
+
+### 5.1 Tipologías de usuarios en un servidor de ficheros (Anónimos, Locales y Virtuales)
+
+Un aspecto clave en la administración de un servicio de transferencia de ficheros es determinar cómo se identifican los usuarios y qué alcance de permisos reciben:
+
+1. **Acceso anónimo (`anonymous` o `ftp`):**
+    - **Propósito:** Permitir que cualquier usuario de Internet descargue recursos públicos (manuales, documentación, parches, distribuciones de software) sin necesidad de contar con una cuenta previa en el sistema.
+    - **Credenciales:** Se utiliza convencionalmente el identificador `anonymous` y, como contraseña, cualquier cadena de texto (tradicionalmente la dirección de correo del visitante).
+    - **Regla de seguridad vital:** Los usuarios anónimos deben configurarse con **permisos estrictos de solo lectura (`Read-only`)**. Otorgar permisos de escritura o borrado a usuarios anónimos constituye una negligencia crítica, ya que permitiría a actores maliciosos utilizar el almacenamiento del servidor para alojar contenido ilegal, herramientas de ataque o malware.
+
+2. **Usuarios locales del sistema operativo:**
+    - **Propósito:** Empleados o usuarios autorizados que disponen de una cuenta de usuario creada en la base de datos de seguridad local del sistema operativo anfitrión (la base de datos SAM en Windows Server o los ficheros `/etc/passwd` y `/etc/shadow` en Linux).
+    - **Riesgo:** Si un atacante compromete la contraseña de un usuario local a través de FTP sin cifrar, podría llegar a reutilizar dichas credenciales para acceder a otros servicios locales del servidor (como RDP o SSH).
+
+3. **Usuarios virtuales:**
+    - **Propósito:** Cuentas de usuario que existen únicamente en la configuración interna del servicio FTP o en una base de datos externa (MySQL, MariaDB, ficheros Berkeley DB), sin correspondencia directa con cuentas de inicio de sesión del sistema operativo.
+    - **Beneficio:** Todas las cuentas virtuales se mapean a un único usuario del sistema sin privilegios de ejecución (como el usuario `nobody` o `ftp`), logrando el máximo grado de aislamiento y seguridad frente a posibles brechas de acceso.
+
+### 5.2 RA3-CEc - Creación de usuarios y grupos
+
+Para no asignar permisos usuario por usuario, se crea un **grupo** (por ejemplo, `FTPUsuarios`), se mete en él a las cuentas autorizadas y se asignan los permisos al grupo.
+
+#### 5.2.1 Windows Server (IIS)
+
+1. Para crear un grupo y un usuario local en Windows Server, abriremos una consola de `PowerShell` y ejecutaremos los siguientes comandos:  
+
+       ```powershell
+       New-LocalGroup -Name "FTPUsuarios" -Description "Usuarios del servicio FTP"
+       $pass = Read-Host -AsSecureString "Contraseña"
+       New-LocalUser -Name "alumno_SMX2" -Password $pass -PasswordNeverExpires
+       Add-LocalGroupMember -Group "FTPUsuarios" -Member "alumno_SMX2"
+       ```
+
+    **Donde**:  
+
+    - `FTPUsuarios` es el grupo al que se asignan los permisos:
+    - `alumno_SMX2` es el usuario que se añade al grupo.
+
+    ==Realizar captura de pantalla==
+    ![img](./img_6/img-6-30.png){.marginbottom20}
+
+1. Como ya hemos visto, en IIS, un usuario (grupo) necesita **dos permisos** para poder operar. El acceso efectivo es **la intersección** de ambos, es decir, el más restrictivo:
+
+    | Capa | Dónde se configura | Qué controla |
+    |---|---||
+    | **Reglas de autorización FTP** | Sitio FTP → *Reglas de autorización FTP* | Quién puede entrar al sitio (usuarios, grupos o todos) y con qué permiso: *Lectura* y/o *Escritura* |
+    | **Permisos NTFS** | Propiedades de la carpeta → *Seguridad* | Qué puede hacer la cuenta en el sistema de ficheros: lectura, modificación, etc. |
+
+    !!! example "Ejemplo"
+        - Se crea la regla *Permitir → grupo FTPUsuarios → Lectura y Escritura*, pero la carpeta solo concede a ese grupo permiso NTFS de *Lectura*.
+        - El usuario podrá descargar, pero al subir recibirá `550 Access is denied`.
+
+    !!! note "Restricciones de direcciones IP"
+        - También se puede restringir el acceso por origen con *Restricciones de direcciones IP y dominios de FTP* (permitir o denegar IP o rangos).
+
+1. Una vez creado el grupo, hay que concederle permisos NTFS sobre la carpeta raíz del sitio FTP. Desde `PowerShell`:
+
+       ```powershell
+       # Asignar una carpeta al grupo (C:\FTP_Usuarios_SMX2\documentos) y crearla si no existe
+       New-Item -ItemType Directory -Path C:\FTP_Usuarios_SMX2\documentos -Force
+       # Declarar permisos de lectura y escritura para el grupo FTPUsuarios
+       icacls "C:\FTP_Usuarios_SMX2\documentos" /grant "FTPUsuarios:(OI)(CI)M"
+       ```
+
+    **Donde**:
+
+    - `(OI)(CI)` hace que el permiso se herede a archivos y subcarpetas.
+    - `M` es el permiso de *Modificar* (lectura, escritura y borrado).
+    - Para solo lectura se usaría `R`.
+
+    ==Realizar captura de pantalla==
+    ![img](./img_6/img-6-31.png)
+
+    !!! note "También se puede hacer de forma gráfica:"
+        - Vamos a *Propiedades de la carpeta → Seguridad → Editar → Agregar* → `FTPUsuarios` → marcar *Modificar*.  
+        ![img](./img_6/img-6-32.png){.marco .margintop10 .marginbottom20}
+        - Después, en el *Administrador de IIS*, se crea la regla de autorización FTP:  
+        *Sitio FTP → Reglas de autorización FTP → Agregar regla de permiso* → *Roles o grupos de usuarios especificados* → `FTPUsuarios` → marcar *Lectura* y *Escritura*.  
+        ==Realizar captura de pantalla==
+        ![img](./img_6/img-6-33.png){.marco .margintop10 .marginbottom20}
+
+1. Si todo ha ido bien, el usuario `alumno_SMX2` podrá entrar al sitio FTP y subir/descargar archivos. Comprobaremos que el grupo y el usuario se han creado correctamente con:
+
+       ```powershell
+       Get-LocalGroup -Name "FTPUsuarios"
+       Get-LocalGroupMember -Group "FTPUsuarios"
+       Get-LocalUser -Name "alumno_SMX2"
+       ```
+
+    ==Realizar captura de pantalla==
+    ![img](./img_6/img-6-34.png){.marginbottom20}
+
+#### 5.2.2 Linux (vsftpd)
+
+- Creamos un grupo y un usuario local en Linux con los siguientes comandos:
+
+       ```bash
+       sudo groupadd FTPUsuarios
+       sudo useradd -m -s /usr/sbin/nologin -G FTPUsuarios  alumno_SMX2
+       sudo passwd alumno_SMX2
+       echo "/usr/sbin/nologin" | sudo tee -a /etc/shells
+       ```
+    ==Realizar captura de pantalla==
+    ![img](./img_6/img-6-35.png){.margintop10}
+
+    !!! note "¿Por qué `/etc/shells`?"
+        - Para que el usuario pueda entrar **solo por FTP** y no por consola, se le asigna un shell sin acceso (`nologin`).
+        - El módulo PAM de vsftpd rechaza las cuentas con shells que no estén en `/etc/shells`, por lo que hay que añadirlo.
+
+- vsftpd ofrece dos listas de control complementarias:
+
+    | Directiva | Fichero | Función |
+    |---|---||
+    | `userlist_enable=YES` + `userlist_file=/etc/vsftpd.userlist` + `userlist_deny=NO` | Lista de usuarios | **Lista blanca:** solo pueden entrar los usuarios escritos en el fichero (uno por línea). Con `userlist_deny=YES` es una lista negra |
+    | `chroot_local_user=NO` + `chroot_list_enable=YES` + `chroot_list_file=/etc/vsftpd.chroot_list` | Lista de excepciones del enjaulado | Enjaula **solo** a los usuarios de la lista (o a todos menos a ellos, según `chroot_local_user`) |
+    | `/etc/ftpusers` | Lista del sistema | Usuarios que **nunca** pueden entrar por FTP (por defecto `root` y otras cuentas de sistema) |
+
+- Para terminar crearemos la carpeta del servicio FTP y los permisos de usuario con:
+       ```bash
+       # Raíz de la jaula (sin permiso de escritura) y subcarpeta de trabajo
+       sudo mkdir -p /home/alumno_SMX2/ftp/documentos
+       sudo chown nobody:nogroup /home/alumno_SMX2/ftp
+       sudo chmod a-w /home/alumno_SMX2/ftp
+
+       # Subcarpeta de trabajo: el usuario y el grupo pueden leer y escribir
+       sudo chown alumno_SMX2:FTPUsuarios /home/alumno_SMX2/ftp/documentos
+       sudo chmod 775 /home/alumno_SMX2/ftp/documentos
+       ```
+    ==Realizar captura de pantalla==
+    ![img](./img_6/img-6-36.png)
+
+#### 5.2.3 OpenSSH (Windows + Linux)
+
+![img](../../../../assets/wip.jpg)
+
+### 5.3 RA3-CEd - Configuración del acceso anónimo
+
+- El acceso anónimo está **desactivado por defecto** en la mayoría de servidores. Si se activa, debe ser de **solo lectura**.
+
+#### 5.3.1 En IIS
+
+1. En el sitio FTP, abrir *Autenticación de FTP* y **habilitar** *Autenticación anónima*.  
+==Realizar captura de pantalla==
+![img](./img_6/img-6-37.png){ .marginbottom20 .marco}
+
+1. En *Reglas de autorización FTP*, añadir una regla: *Permitir acceso → Usuarios anónimos →* **solo Lectura**.  
+==Realizar captura de pantalla==
+![img](./img_6/img-6-38.png){.marco .marginbottom20}
+
+1. En la carpeta física, la identidad anónima (por defecto `IUSR`) necesita **solo permiso NTFS de lectura**. Crearemos una carpeta y habilitaremos la regla con:
+
+       ```powershell
+       New-Item -ItemType Directory -Path "C:\FTP_Usuarios_SMX2\LocalUser\Public" -Force
+       icacls "C:\FTP_Usuarios_SMX2\LocalUser\Public" /grant "IUSR:(OI)(CI)R"
+       ```
+
+    ==Realizar captura de pantalla==
+    ![img](./img_6/img-6-39.png){.margintop10 .marginbottom20}
+
+!!! note "Si el sitio usa aislamiento de usuarios por directorio, los anónimos aterrizan en `LocalUser\Public`"
+
+#### 5.3.2 En vsftpd
+
+<!-- https://claude.ai/chat/2acac69c-cf74-49d1-8334-5a3b4c87a811 -->
+
+- Primero se crea la estructura de carpetas:
+
+       ```bash
+       # Crear la carpeta pública para anónimos
+       sudo mkdir -p /srv/FTP_Usuarios_SMX2/LocalUser/Public
+       # Propietario root y sin permiso de escritura para nadie más
+       sudo chown -R root:root /srv/FTP_Usuarios_SMX2
+       sudo chmod -R 755 /srv/FTP_Usuarios_SMX2
+
+       sudo mkdir -p /srv/FTP_Usuarios_SMX2/LocalUser/alumno_SMX2
+       sudo chown root:root /srv/FTP_Usuarios_SMX2 /srv/FTP_Usuarios_SMX2/LocalUser
+       sudo chmod 755 /srv/FTP_Usuarios_SMX2 /srv/FTP_Usuarios_SMX2/LocalUser
+       sudo chown alumno_SMX2:FTPUsuarios /srv/FTP_Usuarios_SMX2/LocalUser/alumno_SMX2
+       sudo chmod 755 /srv/FTP_Usuarios_SMX2/LocalUser/alumno_SMX2
+       ```
+
+- Los parámetros (directrices) se añaden en `/etc/vsftpd.conf`:
+
+```ini
+# Activa el acceso anónimo
+anonymous_enable=YES
+# Carpeta a la que accede el anónimo
+anon_root=/srv/FTP_Usuarios_SMX2/LocalUser/Public
+# No pedir contraseña (opcional)
+no_anon_password=YES
+# NO permitir subir ficheros
+anon_upload_enable=NO
+# NO permitir crear carpetas
+anon_mkdir_write_enable=NO
+# NO permitir borrar ni renombrar
+anon_other_write_enable=NO
+# Límite de 50 KB/s (51200 bytes/s, ver apartado 5.5)
+anon_max_rate=51200
+```
+
+Después, hay que comprobar los permisos y reiniciar el servicio:
+
+```bash
+# El usuario "ftp" (identidad del anónimo) necesita poder atravesar la carpeta personal
+sudo chmod o+x /home/alumno_SMX2
+# Comprobar que la carpeta no es escribible por "otros"
+ls -ld /home/alumno_SMX2/ftp/documentos
+# Aplicar los cambios
+sudo systemctl restart vsftpd
+```
+
+!!! warning "Permisos de la carpeta"
+    La carpeta `anon_root` **no debe ser escribible** por el usuario `ftp`. Con la estructura de la práctica
+    (`alumno_SMX2:FTPUsuarios` y permisos `775`), el usuario `ftp` cuenta como "otros" y solo tiene lectura,
+    por lo que es correcto. Si se concediera escritura a "otros", vsftpd se negaría a arrancar el acceso
+    anónimo, y aunque lo permitiera, un anónimo podría subir contenido ilegal si por error se cambiara
+    otra directiva.
+
+!!! note "Carpeta personal"
+    En Ubuntu y Debian recientes, `/home/<usuario>` tiene permisos `750`. Sin el `chmod o+x` anterior,
+    el anónimo no puede llegar a la carpeta y recibirá `550` o `530` aunque la configuración sea correcta.
+
+**Comprobación:** al conectar con el usuario `anonymous`, el servidor debe responder `230 Login successful`,
+y cualquier intento de `put` debe devolver `550 Permission denied`.
 
 <!--
 
@@ -1160,23 +1384,6 @@ sudo ss -tlnp | grep ':21'
     ```
 
 ## 5 - Gestión de usuarios, aislamiento, bastionado y auditoría
-
-### 5.1 Tipologías de usuarios en un servidor de ficheros (Anónimos, Locales y Virtuales)
-
-Un aspecto clave en la administración de un servicio de transferencia de ficheros es determinar cómo se identifican los usuarios y qué alcance de permisos reciben:
-
-1. **Acceso anónimo (`anonymous` o `ftp`):**
-    - **Propósito:** Permitir que cualquier usuario de Internet descargue recursos públicos (manuales, documentación, parches, distribuciones de software) sin necesidad de contar con una cuenta previa en el sistema.
-    - **Credenciales:** Se utiliza convencionalmente el identificador `anonymous` y, como contraseña, cualquier cadena de texto (tradicionalmente la dirección de correo del visitante).
-    - **Regla de seguridad vital:** Los usuarios anónimos deben configurarse con **permisos estrictos de solo lectura (`Read-only`)**. Otorgar permisos de escritura o borrado a usuarios anónimos constituye una negligencia crítica, ya que permitiría a actores maliciosos utilizar el almacenamiento del servidor para alojar contenido ilegal, herramientas de ataque o malware.
-
-2. **Usuarios locales del sistema operativo:**
-    - **Propósito:** Empleados o usuarios autorizados que disponen de una cuenta de usuario creada en la base de datos de seguridad local del sistema operativo anfitrión (la base de datos SAM en Windows Server o los ficheros `/etc/passwd` y `/etc/shadow` en Linux).
-    - **Riesgo:** Si un atacante compromete la contraseña de un usuario local a través de FTP sin cifrar, podría llegar a reutilizar dichas credenciales para acceder a otros servicios locales del servidor (como RDP o SSH).
-
-3. **Usuarios virtuales:**
-    - **Propósito:** Cuentas de usuario que existen únicamente en la configuración interna del servicio FTP o en una base de datos externa (MySQL, MariaDB, ficheros Berkeley DB), sin correspondencia directa con cuentas de inicio de sesión del sistema operativo.
-    - **Beneficio:** Todas las cuentas virtuales se mapean a un único usuario del sistema sin privilegios de ejecución (como el usuario `nobody` o `ftp`), logrando el máximo grado de aislamiento y seguridad frente a posibles brechas de acceso.
 
 ### 4.2 Mecanismos de enjaulado y aislamiento de usuarios (chroot y LocalUser)
 
@@ -1240,96 +1447,10 @@ Para proteger un servidor expuesto a Internet en la nube frente a intrusiones au
 4. **Cierre de sesiones inactivas (`ClientAliveInterval 300`):**  
    Envía paquetes nulos para desconectar automáticamente a usuarios que olviden cerrar su terminal tras 5 minutos de inactividad.
 
-### 4.4 Auditoría, análisis forense y monitorización de registros (Logs y Wireshark)
-
-La observabilidad y el registro de eventos son requisitos indispensables para garantizar la trazabilidad de accesos, detectar intrusiones y cumplir con normativas de ciberseguridad como el **Esquema Nacional de Seguridad (ENS)** y el **RGPD**:
-
-#### 4.4.1 Registros en formato W3C en Microsoft IIS
-
-El servicio FTP de IIS almacena sus accesos en ficheros de texto estructurados conforme al estándar **W3C Extended Log Format** (ubicados por defecto en `C:\inetpub\logs\LogFiles\FTPSVC1\`):
-
-```text
-#Fields: date time c-ip cs-username s-ip s-port cs-method cs-uri-stem sc-status sc-win32-status
-2026-10-21 10:15:32 198.51.100.25 usuari_ventas 172.31.25.10 21 USER usuari_ventas 331 0
-2026-10-21 10:15:32 198.51.100.25 usuari_ventas 172.31.25.10 21 PASS *** 230 0
-2026-10-21 10:16:05 198.51.100.25 usuari_ventas 172.31.25.10 21 RETR /manual.pdf 226 0
-2026-10-21 10:17:12 198.51.100.25 anonymous 172.31.25.10 21 STOR /subir.exe 550 5
-```
-
-- `date`: Fecha en la que se registra el evento (formato `AAAA-MM-DD`, en hora UTC por defecto en el formato W3C).
-- `time`: Hora exacta del evento (formato `HH:MM:SS`). Junto con `date` permite reconstruir la cronología de una intrusión o un fallo.
-- `c-ip`: Dirección IP pública del cliente que realiza la conexión.
-- `cs-username`: Nombre del usuario que intenta la operación.
-- `s-ip`: Dirección IP del servidor que atiende la conexión (útil cuando el servidor tiene varias interfaces o sitios FTP).
-- `s-port`: Puerto TCP del servidor al que se conecta el cliente (`21` para el canal de control FTP/FTPES).
-- `cs-method`: Comando FTP ejecutado (`USER`, `PASS`, `LIST`, `RETR`, `STOR`, `DELE`).
-- `cs-uri-stem`: Ruta y nombre del fichero afectado en el servidor.
-- `sc-status`: Código de estado numérico devuelto por el servidor (ej. `331` para usuario aceptado a la espera de contraseña, `230` para éxito de login, `226` para transferencia completada, `550` para acceso denegado).
-- `sc-win32-status`: Código de error de Windows asociado a la operación. El valor `0` indica que no hubo error; otros valores indican la causa a nivel de sistema operativo (por ejemplo, `5` equivale a "Acceso denegado", `2` a "Archivo no encontrado").
-
-**Prefijos de los campos:** `c-` = cliente, `s-` = servidor, `cs-` = del cliente al servidor (petición) y `sc-` = del servidor al cliente (respuesta).
-
-**Lectura del ejemplo:**
-
-1. Las dos primeras líneas muestran el inicio de sesión de `usuari_ventas`: el servidor acepta el usuario (`331`) y la contraseña (`230`). IIS enmascara la contraseña con `***`.
-1. La tercera línea muestra una descarga correcta de `/manual.pdf` (`226`, error Win32 `0`).
-1. La cuarta línea es un evento sospechoso: el usuario `anonymous` intenta subir `/subir.exe` y el servidor lo deniega (`550`, error Win32 `5` = acceso denegado). Conviene revisar la IP de origen y valorar si se deshabilita el acceso anónimo.
-
-#### 4.4.2 Registros en servidores Linux
-
-- `/var/log/vsftpd.log`: Registra cada conexión entrante, inicios de sesión y operaciones de subida y descarga con indicación exacta de bytes transferidos.
-- `/var/log/auth.log` (o `/var/log/secure`): Registra todos los intentos de autenticación en el servidor (accesos aceptados por clave pública `Accepted publickey`, intentos fallidos por contraseña `Failed password for invalid user`, y elevaciones mediante `sudo`).
-
-#### 4.4.3 Inspección de paquetes de red con Wireshark
-
-Mediante el uso de analizadores de tráfico en el aula o laboratorio, es posible visualizar la diferencia palpable entre la opacidad del tráfico cifrado y la vulnerabilidad del tráfico plano:
-
-- **En FTP estándar (Puerto 21):** Los paquetes TCP revelan claramente las cabeceras `USER` y `PASS` con las contraseñas legibles en texto ASCII, así como los datos transferidos.
-- **En FTPS (TLS) y SFTP (SSH):** Todos los paquetes TCP aparecen etiquetados como *Application Data* cifrado con *payloads* aleatorios ininteligibles, protegiendo la confidencialidad de la información frente a atacantes en el mismo segmento de red.
-
-### 4.5 Buenas prácticas y control de costes en laboratorios Cloud
-
-Al operar infraestructuras en entornos de nube pública (**AWS Academy / AWS Learner Lab**), el rol del administrador de sistemas incluye la gestión rigurosa de los recursos:
-
-1. **Principio de mínimo privilegio:** Desactivar el acceso directo de cuentas con privilegios de superusuario (`Administrator` o `root`) al servicio FTP.
-1. **Defensa en profundidad en cortafuegos:** Limitar la apertura de puertos pasivos en los grupos de seguridad estrictamente al rango acotado necesario para las transferencias del aula.
-1. **Control y optimización de costes en AWS:** Las instancias virtuales EC2 consumen saldo del laboratorio mientras permanecen en estado `Running`. Al finalizar la sesión lectiva o el trabajo en casa, es **obligatorio detener las instancias (`Stop instance`)** desde la consola web de AWS. Detener la instancia congela el consumo de cómputo preservando íntegros los datos del disco SSD (EBS).
 
 
 # USUARIOS LOCALES
 
-### 6.4 Creación de usuarios locales para el servicio
-
-1. Pulsar clic derecho sobre el botón Inicio de Windows -> **Computer Management** (o ejecutar `compmgmt.msc`).
-2. En el panel izquierdo, desplegar **Local Users and Groups** -> carpeta **Users**.
-3. Clic derecho en el panel central -> **New User...**:
-   * **User name:** `alumne_redes`
-   * **Full name:** `Alumne Redes`
-   * **Description:** `Usuari per a proves de transferència`
-   * **Password:** `Smx2026..@` (y confirmar la contraseña).
-   * Desmarcar **User must change password at next logon**.
-   * Marcar **User cannot change password** y **Password never expires**.
-   * Pulsar en **Create** y luego en **Close**.
-
-![Creación del usuario local alumne_redes](./img6/16_crear_usuario_alumne_redes.png)
-*Figura 15: Ventana de creación del usuario local alumne_redes con las directivas de contraseña configuradas.*
-
-4. Hacer doble clic sobre el usuario `alumne_redes` en la lista -> pestaña **Member Of**:
-   * Pulsar en **Add...** -> escribir `Remote Desktop Users` -> pulsar en **Check Names** y **OK**.
-   * Pulsar de nuevo en **Add...** -> escribir `Administrators` -> pulsar en **Check Names** y **OK** (imprescindible en las instancias Windows Server de AWS para que el servidor **OpenSSH** autorice el inicio de sesión por SSH y SFTP en el puerto `22`).
-   * Comprobar que el usuario pertenece a los tres grupos (`Administrators`, `Remote Desktop Users` y `Users`), y pulsar en **Apply** y **OK**.
-
-![Adición del usuario al grupo Remote Desktop Users](./img6/17_agregar_grupo_remote_desktop.png)
-*Figura 16: Selección y comprobación del grupo Remote Desktop Users para el usuario alumne_redes.*
-
-![Pertenencia de alumne_redes a los grupos Administrators, Remote Desktop Users y Users](./img6/17b_alumne_redes_member_of.png)
-*Figura 16b: Pestaña Member Of mostrando al usuario alumne_redes dentro de Administrators, Remote Desktop Users y Users.*
-
-> 📷 **Evidencia 4 (insertar en tu documento Word) — Realizar captura de pantalla** de la ventana de propiedades (**Properties** -> **Member Of**) del usuario `alumne_redes` mostrando su pertenencia a los grupos `Administrators`, `Remote Desktop Users` y `Users`.
-
----
-
-<a id="actualizar-ip-windows"></a>
 ### 6.5 Configuración de Compatibilidad de Firewall de FTP y Modo Pasivo en IIS (FTP Firewall Support)
 
 > 💡 **Atajo rápido con PowerShell para actualizar la IP pública en IIS (en solo 5 segundos)**
@@ -1375,127 +1496,10 @@ Al operar infraestructuras en entornos de nube pública (**AWS Academy / AWS Lea
 
 ---
 
-### 6.6 Creación del sitio FTP en IIS (Add FTP Site)
-
-1. En el panel izquierdo de IIS (**Connections**), desplegar el servidor, hacer clic derecho sobre la carpeta **Sites** y seleccionar **Add FTP Site...**:
-
-![Acceso a Add FTP Site desde la carpeta Sites de IIS](./img6/20_iis_menu_add_ftp_site.png)
-*Figura 20: Menú contextual sobre la carpeta Sites para añadir un nuevo sitio FTP.*
-
-2. **Site Information:**
-   * **FTP site name:** `FTP-AULA`
-   * **Physical path:** `C:\inetpub\ftproot` -> Pulsar **Next**.
-
-![Configuración del nombre del sitio FTP y ruta física](./img6/21_iis_ftp_site_info.png)
-*Figura 21: Definición del nombre del sitio (FTP-AULA) y su directorio raíz físico (C:\inetpub\ftproot).*
-
-3. **Binding and SSL Settings:**
-   * **IP Address:** **All Unassigned** | **Port:** `21`.
-   * **SSL:** Marcar **No SSL** -> Pulsar **Next**.
-
-![Configuración de enlace IP, puerto 21 y modo sin SSL](./img6/22_iis_ftp_binding_ssl.png)
-*Figura 22: Configuración del puerto de control 21 TCP y desactivación inicial de SSL.*
-
-4. **Authentication and Authorization Information:**
-   * **Authentication:** Marcar **Basic**.
-   * **Authorization:** Seleccionar **Specified users** y escribir debajo `alumne_redes`.
-   * **Permissions:** Marcar **Read** y **Write** -> Pulsar **Finish**.
-
-![Configuración de autenticación básica y permisos para alumne_redes](./img6/23_iis_ftp_auth_permissions.png)
-*Figura 23: Habilitación de autenticación básica y permisos de lectura y escritura para el usuario alumne_redes.*
-
-5. Una vez finalizado el asistente, comprobar que el sitio `FTP-AULA` aparece en la lista de **Sites** en estado **Started (ftp)** escuchando por el puerto `21`:
-
-![Sitio FTP-AULA creado e iniciado en IIS Manager](./img6/24_iis_sitio_ftp_creado.png)
-*Figura 24: Sitio FTP-AULA activo y en estado iniciado (Started) en el Administrador de IIS.*
-
-> 📷 **Evidencia 6 (insertar en tu documento Word) — Realizar captura de pantalla** de IIS Manager mostrando el sitio `FTP-AULA` creado y en estado iniciado (**Started**).
 
 ---
 
-### 6.6.1 Asignación de permisos NTFS de escritura sobre C:\inetpub\ftproot
 
-Por defecto, Windows Server concede únicamente permisos de **lectura** al grupo de usuarios estándar sobre el directorio físico `C:\inetpub\ftproot`. Aunque en IIS hayamos autorizado **Read** y **Write** para `alumne_redes`, cuando un usuario intenta subir un fichero, Windows comprueba **tanto los permisos FTP de IIS como los permisos NTFS del sistema de archivos** (aplicando siempre el más restrictivo). Por ello, debemos otorgar el permiso **Modify** (**Modificar**) al usuario `alumne_redes` en la carpeta:
-
-1. Abrir el **Explorador de archivos** de Windows, navegar hasta `C:\inetpub`, hacer **clic derecho** sobre la carpeta **`ftproot`** y seleccionar **Properties** (**Propiedades**):
-
-![Menú contextual sobre la carpeta ftproot seleccionando Properties](./img6/24b_ftproot_menu_properties.png)
-*Figura 24b: Acceso a las propiedades de la carpeta física C:\inetpub\ftproot desde el Explorador de archivos.*
-
-2. En la ventana **ftproot Properties**, abrir la pestaña superior **Security** (**Seguridad**) y pulsar en el botón **Edit...** (**Editar...**):
-
-![Pestaña Security de ftproot Properties y botón Edit](./img6/24c_ftproot_security_edit.png)
-*Figura 24c: Pestaña Security de las propiedades de ftproot y acceso a la edición de permisos NTFS.*
-
-3. En la ventana de permisos, hacer clic en el botón **Add...**, escribir `alumne_redes`, pulsar en **Check Names** para resolver el nombre local completo y hacer clic en **OK**:
-
-![Selección y comprobación del usuario alumne_redes en permisos NTFS](./img6/24d_ftproot_add_user.png)
-*Figura 24d: Adición del usuario local alumne_redes a la lista de control de acceso (ACL) de la carpeta.*
-
-4. Con el usuario **Alumne Redes (`alumne_redes`)** seleccionado en la lista superior, marcar la casilla **Modify** (**Modificar**) en la columna **Allow** (lo cual activará automáticamente también el permiso **Write**). Finalmente, pulsar en **Apply** y en **OK**:
-
-![Asignación del permiso Modify para alumne_redes sobre ftproot](./img6/24e_ftproot_permissions_modify.png)
-*Figura 24e: Concesión del permiso NTFS Modify (lectura, escritura y modificación) al usuario alumne_redes sobre C:\inetpub\ftproot.*
-
-> 💡 **Permisos válidos tanto para FTP (puerto 21) como para SFTP/SSH (puerto 22)**
->
-> Al asignar estos permisos NTFS directamente a la cuenta local `alumne_redes` sobre `C:\inetpub\ftproot`, el usuario no solo podrá subir y borrar archivos conectándose por **FTP tradicional o FTPS (puerto 21)**, sino que también tendrá acceso completo a dicho directorio cuando se conecte mediante **SSH o SFTP (puerto 22)**.
->
-
----
-
-### 6.7 Regla en el Firewall de Windows Defender
-
-1. En el **Administrador del Servidor** (**Server Manager**), desplegar el menú superior **Tools** y seleccionar **Windows Defender Firewall with Advanced Security** (o pulsar `Windows + R` y ejecutar `wf.msc`):
-
-![Acceso a Windows Defender Firewall desde el menú Tools](./img6/25_server_manager_tools_firewall.png)
-*Figura 25: Apertura de Windows Defender Firewall with Advanced Security desde el menú Tools de Server Manager.*
-
-2. En el árbol izquierdo, seleccionar **Inbound Rules** (**Reglas de entrada**) y en la columna derecha (**Actions**) hacer clic en **New Rule...**:
-
-![Selección de Inbound Rules y botón New Rule](./img6/26_firewall_inbound_new_rule.png)
-*Figura 26: Selección de Inbound Rules y creación de una nueva regla de entrada.*
-
-3. Configurar los pasos del asistente **New Inbound Rule Wizard**:
-   * **Rule Type:** Marcar **Port** y pulsar **Next**.
-
-![Selección del tipo de regla Port](./img6/27_firewall_rule_type_port.png)
-*Figura 27: Selección de regla basada en puerto (Port).*
-
-   * **Protocol and Ports:** Marcar **TCP**, seleccionar **Specific local ports** e introducir el rango `50000-50100` (o escribir directamente `22, 50000-50100` para dejar abierto a la vez el puerto `22` de **OpenSSH Server / SFTP** en el Firewall de Windows). Pulsar **Next**.
-
-![Configuración del protocolo TCP y rango de puertos pasivos 50000-50100](./img6/28_firewall_protocol_ports.png)
-*Figura 28: Apertura del rango de puertos TCP 50000-50100 para el canal de datos pasivo.*
-
-> 💡 **Añadir el puerto 22 (SSH/SFTP) a la regla del Firewall de Windows**
->
-> En las imágenes de Windows Server de AWS, aunque **OpenSSH Server** viene preinstalado, el Firewall de Windows Defender trae cerrado el puerto `22` TCP. Si ya habías creado la regla solo con `50000-50100`, puedes hacer **doble clic** sobre la regla creada (`FTP Pasivo Datos (50000-50100)`), ir a la pestaña **Protocols and Ports**, cambiar **Local port** a **`22, 50000-50100`** y pulsar **Apply** y **OK**:
->
-
-![Inclusión del puerto 22 junto al rango pasivo 50000-50100 en las propiedades de la regla](./img6/28b_firewall_puerto_22_y_pasivo.png)
-*Figura 28b: Pestaña Protocols and Ports permitiendo simultáneamente el puerto 22 (SSH/SFTP) y el rango 50000-50100 (FTP Pasivo).*
-
-   * **Action:** Marcar **Allow the connection** y pulsar **Next**.
-
-![Configuración de la acción Allow the connection](./img6/29_firewall_action_allow.png)
-*Figura 29: Autorización de las conexiones entrantes (Allow the connection).*
-
-   * **Profile:** Mantener marcados los tres perfiles (**Domain**, **Private** y **Public**) y pulsar **Next**.
-   * **Name:** Escribir `FTP Pasivo Datos (50000-50100)` y pulsar **Finish**.
-
-![Asignación del nombre a la regla del Firewall](./img6/30_firewall_rule_name.png)
-*Figura 30: Nombre descriptivo de la regla para identificar los puertos pasivos de FTP.*
-
-4. **Reiniciar el servicio FTP** para aplicar todos los cambios:
-   * Abrir la consola gráfica de **Services** (`services.msc` o desde **Server Manager** -> **Tools** -> **Services**).
-   * Localizar **Microsoft FTP Service**, hacer clic derecho sobre él y pulsar en **Restart**.
-
-![Reinicio gráfico del servicio Microsoft FTP Service](./img6/31_reiniciar_servicio_ftp.png)
-*Figura 31: Reinicio del servicio Microsoft FTP Service desde la consola gráfica de Servicios.*
-
-> 📷 **Evidencia 7 (insertar en tu documento Word) — Realizar captura de pantalla** de la regla `FTP Pasivo Datos (50000-50100)` creada en el Firewall de Windows y del servicio `Microsoft FTP Service` en ejecución.
-
--->
 
 ## 7 - Cierre de la unidad
 
