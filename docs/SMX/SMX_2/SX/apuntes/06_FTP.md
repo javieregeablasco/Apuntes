@@ -1551,7 +1551,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 ## HASTA AQUI 
 ## HASTA AQUI 
 ## HASTA AQUI
- 
+
 ### 5.3 RA3-CEd - Configuración del acceso anónimo
 
 - El acceso anónimo está **desactivado por defecto** en la mayoría de servidores. Si se activa, debe ser de **solo lectura**.
@@ -1641,6 +1641,10 @@ sudo systemctl restart vsftpd
 
 **Comprobación:** al conectar con el usuario `anonymous`, el servidor debe responder `230 Login successful`,
 y cualquier intento de `put` debe devolver `550 Permission denied`.
+
+### 5.4 RA3-CEe - Enjaulado de usuarios
+
+### 5.4 RA3-CEfg - Pruebas de conexión con clientes (CLI y GUI)
 
 <!--
 
