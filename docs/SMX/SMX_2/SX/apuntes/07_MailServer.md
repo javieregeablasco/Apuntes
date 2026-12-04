@@ -2,7 +2,7 @@
 ciclo: CFGM - Técnico en Sistemas Microinformáticos y Redes
 title: Servicios en red
 module number: 0227
-lesson: UD. 6.0 - Servicio de transferencia de archivos
+lesson: UD. 7.0 - Servicio de correo electrónico
 author: Javier Egea Blasco  
 layout: default  
 year: 26-27  
@@ -16,17 +16,18 @@ schedule: 233h - 7h/w
 
 | **Resultados de aprendizaje de la unidad didáctica:**|
 ||
-| **RA3. Gestiona servicios de transferencia de ficheros describiendo sus características e instalando los servidores y clientes correspondientes.**|
+| **RA4. Gestiona servidores de correo electrónico identificando requerimientos de utilización y aplicando criterios de configuración.**|
 
 |**Criterios de evaluación de la unidad didáctica:**|
 ||
-|**a) Se ha establecido la utilidad y modo de operación del servicio de transferencia de ficheros.**|
-|**b)** Se ha instalado un servicio de transferencia de ficheros. |
-|**c)** Se han creado usuarios y grupos para acceso remoto al servidor.|
-|**d)** Se ha configurado el acceso anónimo.|
-|**e)** Se han establecido límites en los distintos modos de acceso.|
-|**f)** Se ha comprobado el acceso al servidor, tanto en modo activo como en modo pasivo.|
-|**g)** Se han realizado pruebas con clientes en línea de comandos y en modo gráfico.|
+|a) Se han descrito los diferentes protocolos que intervienen en el envío y recogida del correo electrónico.|
+|**b) Se ha instalado un servidor de correo electrónico.**|
+|**c) Se han creado cuentas de usuario y verificado el acceso de las mismas.**|
+|**d) Se han definido alias para las cuentas de correo.**|
+|e) Se han aplicado métodos para impedir usos indebidos del servidor de correo electrónico.|
+|f) Se han instalado servicios para permitir la recogida remota del correo existente en los buzones de usuario.|
+|g) Se han usado clientes de correo electrónico para enviar y recibir correo.|
+
 
 !!! warning "Nota:"
     Los criterios de evaluación en negrita será evaluados durante la FCT.
