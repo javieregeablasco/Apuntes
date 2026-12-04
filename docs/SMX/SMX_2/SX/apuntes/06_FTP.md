@@ -941,7 +941,7 @@ Get-Service ftpsvc
 
     # Archivo de prueba para verificar la descarga
     echo "Hola FTP" | sudo tee /home/usuario/ftp/documentos/documento.txt
-    sudo ls s/home/usuario/ftp/documentos/
+    sudo ls /home/usuario/ftp/documentos/
     ```
 
 !!! info "Explicación de los comandos"
