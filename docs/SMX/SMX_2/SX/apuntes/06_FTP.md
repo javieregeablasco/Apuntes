@@ -1161,26 +1161,34 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 
 ### 5.2 RA3-CEc - Creación de usuarios y grupos
 
-Para no asignar permisos usuario por usuario, se crea un **grupo** (por ejemplo, `FTPUsuarios`), se mete en él a las cuentas autorizadas y se asignan los permisos al grupo.
+- Para no asignar permisos usuario por usuario, se crea un **grupo** (por ejemplo, `FTPUsuarios`), se mete en él a las cuentas autorizadas y se asignan los permisos al grupo.
+- También crearemos un sitio FTP nuevo, centrando la práctica en la creación de grupos y usuarios.
 
 #### 5.2.1 Windows Server (IIS)
 
-1. Primero eliminaremos el sitio FTP creado para pruebas en la práctica anterior.
+1. Primero eliminaremos el sitio FTP creado para pruebas en prácticas anteriores.
 
        ```powershell
        Import-Module WebAdministration
+       # Si Stop-Website falla ir directamente a Remove-WebSite
        Stop-WebSite -Name "MiSitioFTP"
        Remove-WebSite -Name "MiSitioFTP"
        ```
 
-1. Creamos un nuevo sitio FTP `FTP-SMX2` y una carpeta raíz `C:\FTP_Usuarios_SMX2\documentos`.
+1. Creamos la carpeta raíz del nuevo sitio. Debe existir **antes** de crear el sitio.
+
+       ```powershell
+       New-Item -ItemType Directory -Path "C:\FTP_Usuarios_SMX2\documentos" -Force
+       ```
+
+1. Creamos el nuevo sitio FTP `FTP-SMX2` apuntando a esa carpeta.
 
        ```powershell
        Import-Module WebAdministration
-       New-WebFtpSite -Name "FTP-SMX2" -Port 21 -PhysicalPath "C:\FTP_Usuarios_SMX2\documentos" -Force    
-       ```   
+       New-WebFtpSite -Name "FTP-SMX2" -Port 21 -PhysicalPath "C:\FTP_Usuarios_SMX2\documentos" -Force
+       ```
 
-1. Para crear un grupo y un usuario local en Windows Server, ejecutaremos los siguientes comandos:  
+1. Para crear un grupo y un usuario local en Windows Server, ejecutaremos los siguientes comandos:
 
        ```powershell
        New-LocalGroup -Name "FTPUsuarios" -Description "Usuarios del servicio FTP"
@@ -1189,18 +1197,26 @@ Para no asignar permisos usuario por usuario, se crea un **grupo** (por ejemplo,
        Add-LocalGroupMember -Group "FTPUsuarios" -Member "alumno_SMX2"
        ```
 
-    **Donde**:  
+    **Donde**:
 
-    - `FTPUsuarios` es el grupo al que se asignan los permisos:
+    - `FTPUsuarios` es el grupo al que se asignan los permisos.
     - `alumno_SMX2` es el usuario que se añade al grupo.
+
+    Comprobamos que el grupo y el usuario se han creado correctamente:
+
+       ```powershell
+       Get-LocalGroup -Name "FTPUsuarios"
+       Get-LocalGroupMember -Group "FTPUsuarios"
+       Get-LocalUser -Name "alumno_SMX2"
+       ```
 
     ==Realizar captura de pantalla==
     ![img](./img_6/img-6-30.png){.marginbottom20}
 
-1. Como ya hemos visto, en IIS, un usuario (grupo) necesita **dos permisos** para poder operar. El acceso efectivo es **la intersección** de ambos, es decir, el más restrictivo:
+1. Como ya hemos visto, en IIS un usuario (o grupo) necesita **dos permisos** para poder operar. El acceso efectivo es **la intersección** de ambos, es decir, el más restrictivo:
 
     | Capa | Dónde se configura | Qué controla |
-    |---|---||
+    |---|---| |
     | **Reglas de autorización FTP** | Sitio FTP → *Reglas de autorización FTP* | Quién puede entrar al sitio (usuarios, grupos o todos) y con qué permiso: *Lectura* y/o *Escritura* |
     | **Permisos NTFS** | Propiedades de la carpeta → *Seguridad* | Qué puede hacer la cuenta en el sistema de ficheros: lectura, modificación, etc. |
 
@@ -1211,11 +1227,9 @@ Para no asignar permisos usuario por usuario, se crea un **grupo** (por ejemplo,
     !!! note "Restricciones de direcciones IP"
         - También se puede restringir el acceso por origen con *Restricciones de direcciones IP y dominios de FTP* (permitir o denegar IP o rangos).
 
-1. Una vez creado el grupo, concederemos permisos NTFS sobre la carpeta raíz del sitio FTP.
+1. Empezamos por la **capa NTFS**: concedemos permisos al grupo sobre la carpeta raíz del sitio FTP.
 
        ```powershell
-       # Asignar una carpeta al grupo (C:\FTP_Usuarios_SMX2\documentos) y crearla si no existe
-       New-Item -ItemType Directory -Path C:\FTP_Usuarios_SMX2\documentos -Force
        # Declarar permisos de lectura y escritura para el grupo FTPUsuarios
        icacls "C:\FTP_Usuarios_SMX2\documentos" /grant "FTPUsuarios:(OI)(CI)M"
        ```
@@ -1230,51 +1244,177 @@ Para no asignar permisos usuario por usuario, se crea un **grupo** (por ejemplo,
     ![img](./img_6/img-6-31.png)
 
     !!! note "También se puede hacer de forma gráfica:"
-        - Vamos a *Propiedades de la carpeta → Seguridad → Editar → Agregar* → `FTPUsuarios` → marcar *Modificar*.  
+        - Vamos a *Propiedades de la carpeta → Seguridad → Editar → Agregar* → `FTPUsuarios` → marcar *Modificar*.
         ![img](./img_6/img-6-32.png){.marco .margintop10 .marginbottom20}
-        - Después, en el *Administrador de IIS*, se crea la regla de autorización FTP:  
-        *Sitio FTP → Reglas de autorización FTP → Agregar regla de permiso* → *Roles o grupos de usuarios especificados* → `FTPUsuarios` → marcar *Lectura* y *Escritura*.  
-        ==Realizar captura de pantalla==
-        ![img](./img_6/img-6-33.png){.marco .margintop10 .marginbottom20}
 
-1. Si todo ha ido bien, el usuario `alumno_SMX2` podrá entrar al sitio FTP y subir/descargar archivos. Comprobaremos que el grupo y el usuario se han creado correctamente con:
+1. Configuramos la **autenticación** del sitio. `New-WebFtpSite` crea el sitio pero no activa ningún método de acceso, así que sin este paso nadie podría iniciar sesión.
 
        ```powershell
-       Get-LocalGroup -Name "FTPUsuarios"
-       Get-LocalGroupMember -Group "FTPUsuarios"
-       Get-LocalUser -Name "alumno_SMX2"
+       # Activar autenticación básica (usuario y contraseña)
+       Set-ItemProperty "IIS:\Sites\FTP-SMX2" -Name ftpServer.security.authentication.basicAuthentication.enabled -Value $true
+       # Desactivar autenticación anónima
+       Set-ItemProperty "IIS:\Sites\FTP-SMX2" -Name ftpServer.security.authentication.anonymousAuthentication.enabled -Value $false
        ```
 
-    ![img](./img_6/img-6-40.png){.marginbottom20}
+    !!! warning "Anónima"
+        - Si se deja activada la autenticación anónima, cualquiera podría entrar sin usuario.
+
+1. Como no tenemos certificado, permitimos conexiones **sin SSL**. Si no, el cliente fallará al conectar.
+
+       ```powershell
+       Set-ItemProperty "IIS:\Sites\FTP-SMX2" -Name ftpServer.security.ssl.controlChannelPolicy -Value 0
+       Set-ItemProperty "IIS:\Sites\FTP-SMX2" -Name ftpServer.security.ssl.dataChannelPolicy -Value 0
+       ```
+
+1. Ahora la **capa FTP**: creamos la regla de autorización que permite al grupo leer y escribir en el sitio.
+
+       ```powershell
+       Add-WebConfiguration "/system.ftpServer/security/authorization" -Value @{
+           accessType  = "Allow"
+           roles       = "FTPUsuarios"
+           permissions = "Read,Write"
+       } -PSPath IIS:\ -Location "FTP-SMX2"
+       ```
+
+    !!! note "También se puede hacer de forma gráfica:"
+        - En el *Administrador de IIS*: *Sitio FTP → Reglas de autorización FTP → Agregar regla de permiso* → *Roles o grupos de usuarios especificados* → `FTPUsuarios` → marcar *Lectura* y *Escritura*.
+        ==Realizar captura de pantalla==  
+        ![img](./img_6/img-6-33.png){.marco .margintop10 .marginbottom20}
+
+1. Abrimos el **firewall** para el nuevo sitio. Es necesario el puerto 21 (canal de control).
+
+       ```powershell
+       New-NetFirewallRule -DisplayName "FTP-SMX2 (21)" -Direction Inbound -Protocol TCP -LocalPort 21 -Action Allow
+       ```
+
+    !!! note "Modo pasivo"
+        - Si los clientes usan modo pasivo, también hay que abrir el rango de puertos de datos configurado en IIS (*Compatibilidad con firewall de FTP*).
+        - Al instalar el rol FTP suele crearse una regla predefinida ("Servidor FTP"), pero conviene comprobarla y no darla por hecha.
+
+    ![img](./img_6/img-6-41.png){.marginbottom20}
+
+1. Configuramos el **modo pasivo**. El cliente abre una segunda conexión para los datos, y para ello hay que definir el rango de puertos en IIS, abrirlo en el firewall y anunciar la IP pública de la instancia.
+
+       ```powershell
+       # Rango de puertos de datos en IIS (configuración a nivel de servidor)
+       Set-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Filter "system.ftpServer/firewallSupport" -Name "lowDataChannelPort" -Value 50000
+       Set-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Filter "system.ftpServer/firewallSupport" -Name "highDataChannelPort" -Value 50100
+
+       # Regla del firewall de Windows para ese rango
+       New-NetFirewallRule -DisplayName "FTP pasivo" -Direction Inbound -Protocol TCP -LocalPort 50000-50100 -Action Allow
+       ```
+
+    !!! warning "IP pública cambiante (AWS)"
+        - La IP pública cambia cada vez que se lanza el laboratorio, así que este paso hay que **repetirlo en cada arranque**.
+        - La IP se obtiene de los metadatos de la instancia y se configura como IP externa del sitio FTP:
+
+       ```powershell
+       # Obtener la IP pública de la instancia (IMDSv2)
+       $token = Invoke-RestMethod -Method PUT -Uri "http://169.254.169.254/latest/api/token" -Headers @{"X-aws-ec2-metadata-token-ttl-seconds"="21600"}
+       $ip = Invoke-RestMethod -Uri "http://169.254.169.254/latest/meta-data/public-ipv4" -Headers @{"X-aws-ec2-metadata-token"=$token}
+       Write-Host "IP pública: $ip"
+
+       # Anunciarla como IP externa del sitio FTP
+       Set-ItemProperty "IIS:\Sites\FTP-SMX2" -Name ftpServer.firewallSupport.externalIp4Address -Value $ip
+
+       # Reiniciar el servicio FTP para aplicar los cambios
+       Restart-Service ftpsvc
+       ```
+
+    !!! warning "Security Group de AWS"
+        - Esos pasos se han hecho en una práctica anterior pero es importante recordarlos.
+        - En la consola de AWS, *EC2 → Instancia → Seguridad → Security Group → Reglas de entrada*, hay que permitir **TCP 21** y **TCP 50000-50100**.
+        - Sin estas reglas, el firewall de Windows puede estar bien y el FTP seguir sin funcionar desde fuera.
+
+1. Arrancaremos el servicio y comprobaremos si está operativo.
+
+       ```powershell
+       Restart-Service ftpsvc
+       Get-Website
+       Get-Service ftpsvc
+       ```
+
     ==Realizar captura de pantalla==
-    ![img](./img_6/img-6-34.png){.marginbottom20}
+        ![img](./img_6/img-6-42.png){.marginbottom20}
+
+1. Por último, **probamos el servicio**. Si todo ha ido bien, el usuario `alumno_SMX2` podrá entrar al sitio FTP y subir y descargar archivos.
+
+    !!! tip "ftp.exe"
+        - En nuestro ordenador introduciendo la IP pública de vuestra instancia:
+        ```powershell
+        ftp <IP pública>
+        ```
+        - Usuario: `alumno_SMX2` y su contraseña.
+        - Comprobamos que podemos listar (`dir`), subir (`put`) y descargar (`get`) un archivo. Esos comandos no fucionaran porque el cliente `ftp.exe` de Windows no soporta el modo pasivo.
+
+        ==Realizar captura de pantalla==  
+        ![img](./img_6/img-6-43.png)
+
+    !!! tip "curl.exe"
+        - Crear archivos de texto dentro de la carpeta `/FTP_Usuarios_SMX2/documentos` para ilustrar la ejecución del comando que haremos a continuación.
+        - En nuestro ordenador ejecutaremos el siguiente comando para listar la carpeta de usuarios pertenecientes al grupo `FTPUsuarios`:
+        ```powershell
+        curl.exe ftp://<IP instancia>/ --user <nombre de usuario>
+        ```
+
+        ==Realizar captura de pantalla==
+        ![img](./img_6/img-6-44.png)
 
 #### 5.2.2 Linux (vsftpd)
 
-- Creamos un grupo y un usuario local en Linux con los siguientes comandos:
+1. Primero dejamos limpia la configuración de prácticas anteriores. Guardamos una copia de la configuración actual de vsftpd, que reescribiremos más adelante.
+
+       ```bash
+       sudo cp /etc/vsftpd.conf /etc/vsftpd.conf.bak
+       ```
+
+1. Creamos un grupo y un usuario local en Linux con los siguientes comandos:
 
        ```bash
        sudo groupadd FTPUsuarios
-       sudo useradd -m -s /usr/sbin/nologin -G FTPUsuarios  alumno_SMX2
+       sudo useradd -m -s /usr/sbin/nologin -G FTPUsuarios alumno_SMX2
        sudo passwd alumno_SMX2
        echo "/usr/sbin/nologin" | sudo tee -a /etc/shells
        ```
-    ==Realizar captura de pantalla==
-    ![img](./img_6/img-6-35.png){.margintop10}
+
+    **Donde**:
+
+    - `FTPUsuarios` es el grupo al que se asignan los permisos.
+    - `alumno_SMX2` es el usuario que se añade al grupo.
+    - `-s /usr/sbin/nologin` le asigna un shell sin acceso a consola.
 
     !!! note "¿Por qué `/etc/shells`?"
         - Para que el usuario pueda entrar **solo por FTP** y no por consola, se le asigna un shell sin acceso (`nologin`).
         - El módulo PAM de vsftpd rechaza las cuentas con shells que no estén en `/etc/shells`, por lo que hay que añadirlo.
 
-- vsftpd ofrece dos listas de control complementarias:
+    Comprobamos que el grupo y el usuario se han creado correctamente:
 
-    | Directiva | Fichero | Función |
-    |---|---||
-    | `userlist_enable=YES` + `userlist_file=/etc/vsftpd.userlist` + `userlist_deny=NO` | Lista de usuarios | **Lista blanca:** solo pueden entrar los usuarios escritos en el fichero (uno por línea). Con `userlist_deny=YES` es una lista negra |
-    | `chroot_local_user=NO` + `chroot_list_enable=YES` + `chroot_list_file=/etc/vsftpd.chroot_list` | Lista de excepciones del enjaulado | Enjaula **solo** a los usuarios de la lista (o a todos menos a ellos, según `chroot_local_user`) |
-    | `/etc/ftpusers` | Lista del sistema | Usuarios que **nunca** pueden entrar por FTP (por defecto `root` y otras cuentas de sistema) |
+       ```bash
+       getent group FTPUsuarios
+       id alumno_SMX2
+       ```
 
-- Para terminar crearemos la carpeta del servicio FTP y los permisos de usuario con:
+    ==Realizar captura de pantalla==
+    ![img](./img_6/img-6-45.png){.marginbottom20}
+
+1. Como en IIS, en vsftpd un usuario necesita **dos permisos** para poder operar. El acceso efectivo es **la intersección** de ambos, es decir, el más restrictivo:
+
+    | Capa | Dónde se configura | Qué controla |
+    |---|---|---|
+    | **Configuración de vsftpd** | `/etc/vsftpd.conf` y `/etc/vsftpd.userlist` | Quién puede entrar al sitio (lista de usuarios) y si se permite escribir (`write_enable`) |
+    | **Permisos del sistema de ficheros** | `chown` y `chmod` sobre la carpeta | Qué puede hacer la cuenta en las carpetas: lectura, escritura, etc. |
+
+    !!! example "Ejemplo"
+        - Con `write_enable=YES` en vsftpd, pero la carpeta sin permiso de escritura para el grupo `FTPUsuarios`.
+        - El usuario podrá descargar, pero al subir recibirá `553 Could not create file`.
+
+    !!! note "Listas de control de vsftpd"
+        - `/etc/vsftpd.userlist` con `userlist_deny=NO` es una **lista blanca**: solo entran los usuarios escritos en el fichero (uno por línea). Con `userlist_deny=YES` sería una lista negra.
+        - `chroot_list_enable=YES` + `chroot_list_file=/etc/vsftpd.chroot_list` define excepciones del enjaulado. Se combina con `chroot_local_user` para enjaular solo a los usuarios de la lista o a todos menos a ellos.
+        - `/etc/ftpusers` es la lista del sistema: usuarios que **nunca** pueden entrar por FTP (por defecto `root` y otras cuentas de sistema).
+
+1. Empezamos por la **capa del sistema de ficheros**: creamos la carpeta del servicio y concedemos permisos al grupo.
+
        ```bash
        # Raíz de la jaula (sin permiso de escritura) y subcarpeta de trabajo
        sudo mkdir -p /home/alumno_SMX2/ftp/documentos
@@ -1285,13 +1425,133 @@ Para no asignar permisos usuario por usuario, se crea un **grupo** (por ejemplo,
        sudo chown alumno_SMX2:FTPUsuarios /home/alumno_SMX2/ftp/documentos
        sudo chmod 775 /home/alumno_SMX2/ftp/documentos
        ```
+
+    **Donde**:
+
+    - La raíz de la jaula (`ftp`) no puede tener permiso de escritura, o vsftpd rechaza el acceso.
+    - `775` da lectura y escritura al propietario y al grupo, y solo lectura al resto.
+    - Para solo lectura al grupo se usaría `755`.
+
+1. Configuramos el **servicio vsftpd**. Escribimos un fichero de configuración nuevo con la autenticación, el enjaulado y la lista de usuarios.
+
+       ```bash
+       sudo tee /etc/vsftpd.conf > /dev/null <<'EOF'
+       listen=YES
+       listen_ipv6=NO
+       anonymous_enable=NO
+       local_enable=YES
+       write_enable=YES
+       local_umask=022
+       chroot_local_user=YES
+       user_sub_token=$USER
+       local_root=/home/$USER/ftp
+       secure_chroot_dir=/var/run/vsftpd/empty
+       pam_service_name=vsftpd
+       userlist_enable=YES
+       userlist_file=/etc/vsftpd.userlist
+       userlist_deny=NO
+       pasv_enable=YES
+       pasv_min_port=50000
+       pasv_max_port=50100
+       EOF
+       ```
+
+    **Donde**:
+
+    - `anonymous_enable=NO` desactiva el acceso anónimo y `local_enable=YES` permite entrar con cuentas locales.
+    - `write_enable=YES` permite escribir (subir, borrar, crear carpetas).
+    - `chroot_local_user=YES` enjaula al usuario en `local_root`, para que no vea el resto del sistema.
+    - `userlist_*` activa la lista blanca de usuarios.
+
+    !!! warning "Anónima"
+        - Si se deja activada la autenticación anónima, cualquiera podría entrar sin usuario.
+
+1. Ahora la **lista de acceso** (el equivalente a la regla de autorización de IIS). vsftpd no trabaja con grupos en la lista, así que la generamos con los miembros del grupo `FTPUsuarios`:
+
+       ```bash
+       getent group FTPUsuarios | cut -d: -f4 | tr ',' '\n' | sudo tee /etc/vsftpd.userlist
+       sudo systemctl restart vsftpd
+       sudo systemctl status vsftpd
+       ```
+
+    !!! note "Nuevos usuarios"
+        - Si se añade otro usuario al grupo, hay que volver a ejecutar la primera línea para que entre en la lista.
+
     ==Realizar captura de pantalla==
-    ![img](./img_6/img-6-36.png)
+    ![img](./img_6/img-6-46.png){.marginbottom20}
+
+1. Abrimos el **firewall** para el nuevo servicio. Es necesario el puerto 21 (canal de control) y el rango de puertos de datos del modo pasivo.
+
+       ```bash
+       sudo ufw allow 21/tcp
+       sudo ufw allow 50000:50100/tcp
+       sudo ufw status
+       ```
+
+    !!! warning "UFW inactivo"
+        - En muchas instancias de AWS `ufw` viene desactivado (`Status: inactive`). En ese caso las reglas no aplican y no hace falta activarlo.
+        - Si lo activamos, también deberemos permitir el puerto 22 (`sudo ufw allow 22/tcp`) o perderemos el acceso SSH.
+
+    !!! note "Security Group de AWS"
+        - En la consola de AWS, *EC2 → Instancia → Seguridad → Security Group → Reglas de entrada*, hay que permitir **TCP 21** y **TCP 50000-50100**.
+        - Es un firewall aparte del de la máquina y también bloquea.
+
+1. Configuramos el **modo pasivo**. El cliente abre una segunda conexión para los datos, y para ello hay que definir el rango de puertos y anunciar la IP pública de la instancia.
+
+       ```bash
+       # Rango de puertos de datos (se hace una sola vez)
+       echo "pasv_enable=YES" | sudo tee -a /etc/vsftpd.conf
+       echo "pasv_min_port=50000" | sudo tee -a /etc/vsftpd.conf
+       echo "pasv_max_port=50100" | sudo tee -a /etc/vsftpd.conf
+       ```
+
+    !!! warning "IP pública cambiante (AWS)"
+        - La IP pública cambia cada vez que se lanza el laboratorio, así que este paso hay que **repetirlo en cada arranque**.
+        - La IP se obtiene de los metadatos de la instancia y se configura como `pasv_address`:
+
+        ```bash
+        # Obtener la IP pública de la instancia (IMDSv2)
+        TOKEN=$(curl -s -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 21600")
+        IP=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/public-ipv4)
+        echo "IP pública: $IP"
+
+        # Anunciarla como dirección pasiva (sustituyendo la anterior si existe)
+        sudo sed -i '/^pasv_address=/d' /etc/vsftpd.conf
+        echo "pasv_address=$IP" | sudo tee -a /etc/vsftpd.conf
+
+        # Reiniciar el servicio para aplicar los cambios
+        sudo systemctl restart vsftpd
+        ```
+
+1. Por último, **probamos el servicio**. Si todo ha ido bien, el usuario `alumno_SMX2` podrá entrar y subir y descargar archivos en la carpeta `documentos`. Desde otro equipo (con modo pasivo):
+
+       ```powershell
+       curl.exe ftp://IP_PUBLICA/documentos/ --user alumno_SMX2
+       ```
+
+    ==Realizar captura de pantalla==
+        ![img](./img_6/img-6-46.png){.marginbottom20}
 
 #### 5.2.3 OpenSSH (Windows + Linux)
 
 ![img](../../../../assets/wip.jpg)
 
+#### 5.2.4 Entrega de la tarea
+
+!!! warning "Entrega de la tarea"
+
+    - Subir vuestra tarea guardando el archivo como RA3-CEc a la tarea correspondiente de aules.
+    - La estrutura de vuestra tarea deberá seguir las [**Normas para la Presentación de Trabajos Escritos**](./0_RedaccionTareas.md). 
+    - Realizar las capturas de pantalla mínimas exigidas en los apuntes.
+    - Comentar las capturas de pantalla explicando el trabajo realizado para llegar a ese punto y el resultado obtenido.
+    - A partir del momento de apertura de la tarea, dispondréis de **2 semanas** para subir vuestros trabajos.
+    - Pasado ese tiempo la tarea se cerrará y ya no será posible subir vuestras respuestas.
+
+## HASTA AQUI 
+## HASTA AQUI 
+## HASTA AQUI 
+## HASTA AQUI
+ 
 ### 5.3 RA3-CEd - Configuración del acceso anónimo
 
 - El acceso anónimo está **desactivado por defecto** en la mayoría de servidores. Si se activa, debe ser de **solo lectura**.
