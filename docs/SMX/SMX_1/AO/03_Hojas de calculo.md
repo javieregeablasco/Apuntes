@@ -719,7 +719,7 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
 - Permiten identificar patrones, tendencias y relaciones entre diferentes conjuntos de datos de manera más intuitiva que con tablas de datos.  
 
 !!! note "Tarea RA3-CEd-1 - Trabajando con gráficos"
-    !!! tip "Tarea parte 1. Descargar el archivo"  
+    !!! tip "Tarea parte 1"  
 
         - Descargar y abrir el archivo 'RA3-CEd-1' pinchando en el enlace siguiente: [Descargar archivo](./03_hojas_de_calculo/tareas/RA3-CEd-1%20nombreapellidos.ods).  
         - La hoja de cálculo se compone de **6 hojas**.
@@ -730,7 +730,7 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
 
             - Conjunto de la hoja de cálculo: Dar formatos, anchos altos de columnas, colores, fondos, bordes a las tablas para que el documento sea legible. **Tenéis libertad total en este apartado**.
             - Rellenar las celdas vacías de la tabla (Total, Media, Mínimo, Máximo) con la fórmula correspondiente.
-            - Crea un gráfico de columna (tipo Normal, vista 3D).
+            - Crea un gráfico de columna (tipo Normal, tipo Normal + vista 3D,...).
                 1. Selecciona el rango de celdas A2:C14.
                 1. Ir a **Insertar** → **Gráfico** → Seleccionar **Columna**.
                 1. Pulsar **Siguiente** y comprobar que el **intervalo de datos es correcto**, así como el resto de opciones.

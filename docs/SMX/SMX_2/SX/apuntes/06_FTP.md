@@ -1111,7 +1111,7 @@ sudo ss -tlnp | grep ':21'
 !!! tip "Conexión con cliente ftp de Linux"
     - Desde otra máquina Linux (p.e. `Ubuntu_Cliente_FTP`, `t3.micro`, `SG-WindowsServer-FTP`), instalar el cliente FTP con `sudo apt install ftp`:
     ```bash
-    $ ftp 
+    $ ftp 3.93.1.149
     ftp> ls
     ftp> get documentos/documento.txt
     ftp> bye
@@ -1165,7 +1165,22 @@ Para no asignar permisos usuario por usuario, se crea un **grupo** (por ejemplo,
 
 #### 5.2.1 Windows Server (IIS)
 
-1. Para crear un grupo y un usuario local en Windows Server, abriremos una consola de `PowerShell` y ejecutaremos los siguientes comandos:  
+1. Primero eliminaremos el sitio FTP creado para pruebas en la práctica anterior.
+
+       ```powershell
+       Import-Module WebAdministration
+       Stop-WebSite -Name "MiSitioFTP"
+       Remove-WebSite -Name "MiSitioFTP"
+       ```
+
+1. Creamos un nuevo sitio FTP `FTP-SMX2` y una carpeta raíz `C:\FTP_Usuarios_SMX2\documentos`.
+
+       ```powershell
+       Import-Module WebAdministration
+       New-WebFtpSite -Name "FTP-SMX2" -Port 21 -PhysicalPath "C:\FTP_Usuarios_SMX2\documentos" -Force    
+       ```   
+
+1. Para crear un grupo y un usuario local en Windows Server, ejecutaremos los siguientes comandos:  
 
        ```powershell
        New-LocalGroup -Name "FTPUsuarios" -Description "Usuarios del servicio FTP"
@@ -1196,7 +1211,7 @@ Para no asignar permisos usuario por usuario, se crea un **grupo** (por ejemplo,
     !!! note "Restricciones de direcciones IP"
         - También se puede restringir el acceso por origen con *Restricciones de direcciones IP y dominios de FTP* (permitir o denegar IP o rangos).
 
-1. Una vez creado el grupo, hay que concederle permisos NTFS sobre la carpeta raíz del sitio FTP. Desde `PowerShell`:
+1. Una vez creado el grupo, concederemos permisos NTFS sobre la carpeta raíz del sitio FTP.
 
        ```powershell
        # Asignar una carpeta al grupo (C:\FTP_Usuarios_SMX2\documentos) y crearla si no existe
@@ -1230,6 +1245,7 @@ Para no asignar permisos usuario por usuario, se crea un **grupo** (por ejemplo,
        Get-LocalUser -Name "alumno_SMX2"
        ```
 
+    ![img](./img_6/img-6-40.png){.marginbottom20}
     ==Realizar captura de pantalla==
     ![img](./img_6/img-6-34.png){.marginbottom20}
 
