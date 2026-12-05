@@ -1416,23 +1416,23 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 1. Empezamos por la **capa del sistema de ficheros**: creamos la carpeta del servicio y concedemos permisos al grupo.
 
        ```bash
-       # Raíz de la jaula (sin permiso de escritura) y subcarpeta de trabajo
-       sudo mkdir -p /home/alumno_SMX2/documentos
-       sudo chown nobody:nogroup /home/alumno_SMX2
-       sudo chmod a-w /home/alumno_SMX2
+       # Carpeta contenedora (equivale a C:\FTP_Usuarios_SMX2): propiedad de root
+       sudo mkdir -p /srv/FTP_Usuarios_SMX2/documentos
+       sudo chown root:root /srv/FTP_Usuarios_SMX2
+       sudo chmod 755 /srv/FTP_Usuarios_SMX2
 
-       # Subcarpeta de trabajo: el usuario y el grupo pueden leer y escribir
-       sudo chown alumno_SMX2:FTPUsuarios /home/alumno_SMX2/documentos
-       sudo chmod 775 /home/alumno_SMX2/documentos
+       # Raíz del sitio FTP: el grupo FTPUsuarios puede leer y escribir
+       sudo chown root:FTPUsuarios /srv/FTP_Usuarios_SMX2/documentos
+       sudo chmod 775 /srv/FTP_Usuarios_SMX2/documentos
        ```
 
-    **Donde**:
+    !!! NOTE "Eplicación de los comandos"
+        - `/srv/FTP_Usuarios_SMX2/documentos` es la raíz del servicio (equivale a `C:\FTP_Usuarios_SMX2\documentos`).
+        - `root:FTPUsuarios` hace que el grupo `FTPUsuarios` sea el propietario de grupo de la carpeta.
+        - `775` da lectura y escritura al propietario y al grupo, y solo lectura al resto.
+        - Para solo lectura al grupo se usaría `755`.
 
-    - La raíz de la jaula (`ftp`) no puede tener permiso de escritura, o vsftpd rechaza el acceso.
-    - `775` da lectura y escritura al propietario y al grupo, y solo lectura al resto.
-    - Para solo lectura al grupo se usaría `755`.
-
-1. Configuramos el **servicio vsftpd**. Escribimos un fichero de configuración nuevo con la autenticación, el enjaulado y la lista de usuarios.
+1. Configuramos el **servicio vsftpd**. Escribimos un fichero de configuración nuevo con la autenticación y la lista de usuarios.
 
        ```bash
        sudo tee /etc/vsftpd.conf > /dev/null <<'EOF'
