@@ -1762,15 +1762,15 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
         - `Public` debe aparecer como `drwxr-xr-x root root`.
         ![img](./img_6/img-6-52.png){.margintop10}
 
-!!! warning "Permisos de la carpeta"
-    - La carpeta `anon_root` **no debe ser escribible** por el usuario `ftp`.
-    - Con la estructura de la práctica (`root:root` y permisos `755`), el usuario `ftp` cuenta como "otros" y solo tiene lectura, por lo que es correcto.
-    - vsftpd enjaula siempre a los anónimos en `anon_root`. Si esa carpeta fuera escribible por `ftp`, se negaría a atender la conexión con `500 OOPS: refusing to run with writable root inside chroot()`.
-    - Aunque lo permitiera, un anónimo podría subir contenido ilegal si por error se cambiara otra directiva.
+    !!! warning "Permisos de la carpeta"
+        - La carpeta `anon_root` **no debe ser escribible** por el usuario `ftp`.
+        - Con la estructura de la práctica (`root:root` y permisos `755`), el usuario `ftp` cuenta como "otros" y solo tiene lectura, por lo que es correcto.
+        - vsftpd enjaula siempre a los anónimos en `anon_root`. Si esa carpeta fuera escribible por `ftp`, se negaría a atender la conexión con `500 OOPS: refusing to run with writable root inside chroot()`.
+        - Aunque lo permitiera, un anónimo podría subir contenido ilegal si por error se cambiara otra directiva.
 
-!!! note "Lista blanca"
-    - `anonymous` y `ftp` son los dos nombres con los que vsftpd reconoce al usuario anónimo.
-    - Con `userlist_deny=NO`, solo entra quien esté en la lista, y eso incluye al anónimo.
+    !!! note "Lista blanca"
+        - `anonymous` y `ftp` son los dos nombres con los que vsftpd reconoce al usuario anónimo.
+        - Con `userlist_deny=NO`, solo entra quien esté en la lista, y eso incluye al anónimo.
 
 - **Comprobación:** desde otro equipo, el usuario `anonymous` debe poder listar y descargar, y cualquier subida debe fallar. Antes de hacer las pruebas, crear archivos dentro de la carpeta `/srv/FTP_Usuarios_SMX"/Anonimous/Public`.
 
