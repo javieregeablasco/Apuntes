@@ -1277,7 +1277,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
        ```
 
     !!! note "También se puede hacer de forma gráfica:"
-        - En el *Administrador de IIS*: *Sitio FTP → Reglas de autorización FTP → Agregar regla de permiso* → *Roles o grupos de usuarios especificados* → `FTPUsuarios` → marcar *Lectura* y *Escritura*.
+        - En el *Administrador de IIS*: *Sitio FTP → Reglas de autorización FTP → Agregar regla de permiso* → *Roles o grupos de usuarios especificados* → `FTPUsuarios` → marcar *Lectura* y *Escritura*.  
         ==Realizar captura de pantalla==  
         ![img](./img_6/img-6-33.png){.marco .margintop10 .marginbottom20}
 
@@ -1530,7 +1530,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
        ```
 
     ==Realizar captura de pantalla==
-        ![img](./img_6/img-6-46.png){.marginbottom20}
+        ![img](./img_6/img-6-47.png){.marginbottom20}
 
 #### 5.2.3 OpenSSH (Windows + Linux)
 
