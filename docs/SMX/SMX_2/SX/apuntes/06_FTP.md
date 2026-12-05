@@ -1558,13 +1558,14 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 
 #### 5.3.1 En IIS
 
-1. En el sitio FTP, abrir *Autenticación de FTP* y **habilitar** *Autenticación anónima*.  
+1. Ir a **IIs manager**, en el sitio FTP, abrir *Autenticación de FTP* y **habilitar** *Autenticación anónima*.  
 ==Realizar captura de pantalla==
 ![img](./img_6/img-6-37.png){ .marginbottom20 .marco}
 
 1. En *Reglas de autorización FTP*, añadir una regla: *Permitir acceso → Usuarios anónimos →* **solo Lectura**.  
-==Realizar captura de pantalla==
 ![img](./img_6/img-6-38.png){.marco .marginbottom20}
+==Realizar captura de pantalla==
+![img](./img_6/img-6-48.png){.marco .marginbottom20}
 
 1. En la carpeta física, la identidad anónima (por defecto `IUSR`) necesita **solo permiso NTFS de lectura**. Crearemos una carpeta y habilitaremos la regla con:
 
