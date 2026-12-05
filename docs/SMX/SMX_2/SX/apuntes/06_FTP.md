@@ -1609,20 +1609,24 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 
 1. Por último, **probamos el servicio** desde otro equipo (crear antes un archivo en `Anonimous\Public` para tener algo que descargar):
 
+    - Obtener listado de archivos de la carpeta `Public`
        ```powershell
-       # Anónimo: debe listar y descargar, pero no subir
-       curl.exe ftp://IP_PUBLICA/Public/ --user anonymous:
-       curl.exe -T C:\Temp\prueba.txt ftp://IP_PUBLICA/Public/ --user anonymous:
+       # Anónimo: puede listar y descargar
+       curl.exe ftp://13.217.25.109/Public/ --user anonymous:
+       curl.exe -o "C:\Users\titan\Desktop\Mi carpeta\documento-descargado.txt" ftp://13.217.25.109/Public/documento-publico.txt --user anonymous:       
 
-       # Usuario normal: sigue pudiendo subir
        curl.exe -T C:\Temp\prueba.txt ftp://IP_PUBLICA/documentos/ --user alumno_SMX2
        ```
 
-    - La subida anónima debe fallar con `550 Access is denied`: la capa FTP y la NTFS están en solo lectura.
+       ==Realizar captura de pantalla==
+       ![img](./img_6/img-6-50.png){ .marginbottom20}
 
-    ==Realizar captura de pantalla==
-    ![img](./img_6/img-6-49.png){ .marginbottom20}
 ---
+
+    - La subida anónima debe fallar con `550 Access is denied`: la capa FTP y la NTFS están en solo lectura.
+       # Usuario normal: sigue pudiendo subir
+       curl.exe -T "C:\Users\titan\Desktop\Mi carpeta\documento_subir.txt" ftp://13.217.25.109/Public/ --user anonymous:
+
 
 #### 5.3.2 En vsftpd
 
