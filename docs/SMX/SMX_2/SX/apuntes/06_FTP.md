@@ -1556,26 +1556,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 
 - El acceso anónimo está **desactivado por defecto** en la mayoría de servidores. Si se activa, debe ser de **solo lectura**.
 
-#### 5.3.1 En IIS
 
-1. Ir a **IIs manager**, en el sitio FTP, abrir *Autenticación de FTP* y **habilitar** *Autenticación anónima*.  
-==Realizar captura de pantalla==
-![img](./img_6/img-6-37.png){ .marginbottom20 .marco}
-
-1. En *Reglas de autorización FTP*, añadir una regla: *Permitir acceso → Usuarios anónimos →* **solo Lectura**.  
-![img](./img_6/img-6-38.png){.marco .marginbottom20}
-==Realizar captura de pantalla==
-![img](./img_6/img-6-48.png){.marco .marginbottom20}
-
-1. En la carpeta física, la identidad anónima (por defecto `IUSR`) necesita **solo permiso NTFS de lectura**. Crearemos una carpeta y habilitaremos la regla con:
-
-       ```powershell
-       New-Item -ItemType Directory -Path "C:\FTP_Usuarios_SMX2\Anonimous\Public" -Force
-       icacls "C:\FTP_Usuarios_SMX2\Anonimous\Public" /grant "IUSR:(OI)(CI)R"
-       ```
-
-    ==Realizar captura de pantalla==
-    ![img](./img_6/img-6-39.png){ .marginbottom20}
 
 !!! note "Si el sitio usa aislamiento de usuarios por directorio, los anónimos aterrizan en `Anonimous\Public`"
 
@@ -1590,7 +1571,6 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
     ==Realizar captura de pantalla==
     ![img](./img_6/img-6-37.png){ .marginbottom20 .marco}
 
-
 1. En *Reglas de autorización FTP*, añadir una regla: *Permitir acceso → Usuarios anónimos →* **solo Lectura**.
 
        ```powershell
@@ -1601,7 +1581,6 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
        } -PSPath IIS:\ -Location "FTP-SMX2"
        ```
 
-    ![img](./img_6/img-6-38.png){.marco .marginbottom20}
     ==Realizar captura de pantalla==
     ![img](./img_6/img-6-48.png){.marco .marginbottom20}
 
@@ -1633,7 +1612,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
        ```
 
     ==Realizar captura de pantalla==
-    ![img](./img_6/img-6-47.png){ .marginbottom20}
+    ![img](./img_6/img-6-49.png){ .marginbottom20}
 
 1. Por último, **probamos el servicio** desde otro equipo (crea antes un archivo en `Anonimous\Public` para tener algo que descargar):
 
