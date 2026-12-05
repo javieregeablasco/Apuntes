@@ -1757,8 +1757,10 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
        sudo systemctl restart vsftpd
        ```
 
-    - En `namei`, todas las carpetas del camino deben tener `x` para "otros" (`drwxr-xr-x`).
-    - `Public` debe aparecer como `drwxr-xr-x root root`.
+    !!! note "Nota"
+        - En `namei`, todas las carpetas del camino deben tener `x` para "otros" (`drwxr-xr-x`).
+        - `Public` debe aparecer como `drwxr-xr-x root root`.
+        ![img](./img_6/img-6-52.png){.margintop10}
 
 !!! warning "Permisos de la carpeta"
     - La carpeta `anon_root` **no debe ser escribible** por el usuario `ftp`.
