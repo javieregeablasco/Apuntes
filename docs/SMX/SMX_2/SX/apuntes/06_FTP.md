@@ -1397,6 +1397,49 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
     ==Realizar captura de pantalla==
     ![img](./img_6/img-6-45.png){.marginbottom20}
 
+1. Creamos un grupo y un usuario local en Linux con los siguientes comandos:
+
+       ```bash
+       sudo groupadd FTPUsuarios
+       sudo useradd -m -s /usr/sbin/nologin -G FTPUsuarios alumno_SMX2
+       sudo passwd alumno_SMX2
+       echo "/usr/sbin/nologin" | sudo tee -a /etc/shells
+       ```
+
+    **Donde**:
+
+    - `FTPUsuarios` es el grupo al que se asignan los permisos.
+    - `alumno_SMX2` es el usuario que se añade al grupo.
+    - `-s /usr/sbin/nologin` le asigna un shell sin acceso a consola.
+
+    !!! note "¿Por qué `/etc/shells`?"
+        - Para que el usuario pueda entrar **solo por FTP** y no por consola, se le asigna un shell sin acceso (`nologin`).
+        - El módulo PAM de vsftpd rechaza las cuentas con shells que no estén en `/etc/shells`, por lo que hay que añadirlo.
+
+    Redirigimos el directorio personal del usuario a la carpeta del servicio FTP (la que crearemos en el paso siguiente):
+
+       ```bash
+       sudo usermod -d /srv/FTP_Usuarios_SMX2/documentos alumno_SMX2
+       ```
+
+    !!! note "¿Por qué `usermod -d`?"
+        - vsftpd entra primero en el directorio personal del usuario (el de `/etc/passwd`) y después aplica `local_root`.
+        - Si ese directorio no existe, el login falla con `500 OOPS: cannot change directory`.
+        - Con `usermod -d` el directorio personal de `alumno_SMX2` pasa a ser la carpeta del servicio, y todos los miembros de `FTPUsuarios` trabajan en ella: el usuario entra por su directorio personal y el grupo tiene permisos sobre ella (se conceden en el paso siguiente).
+
+    Comprobamos que el grupo y el usuario se han creado correctamente:
+
+       ```bash
+       getent group FTPUsuarios
+       id alumno_SMX2
+       getent passwd alumno_SMX2
+       ```
+
+    - `getent passwd` debe mostrar `/srv/FTP_Usuarios_SMX2/documentos` como directorio personal.
+
+    ==Realizar captura de pantalla==
+    ![img](./img_6/img-6-45.png){.marginbottom20}
+
 1. Como en IIS, en vsftpd un usuario necesita **dos permisos** para poder operar. El acceso efectivo es **la intersección** de ambos, es decir, el más restrictivo:
 
     | Capa | Dónde se configura | Qué controla |
