@@ -1615,17 +1615,19 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
             # Anónimo: puede listar y descargar
             curl.exe ftp://13.217.25.109/Public/ --user anonymous:
             curl.exe -o "C:\Users\titan\Desktop\Mi carpeta\documento-descargado.txt" ftp://13.217.25.109/Public/documento-publico.txt --user anonymous:       
-
             ```
 
         ==Realizar captura de pantalla==
         ![img](./img_6/img-6-50.png){ .marginbottom20}
 
     - Subir contenido a la carpeta `Public`: La subida anónima debe fallar con `550 Access is denied`: la capa FTP y la NTFS están en solo lectura.
-       ```powershell
-       # Usuario normal: sigue pudiendo subir
-       curl.exe -T "C:\Users\titan\Desktop\Mi carpeta\documento_subir.txt" ftp://13.217.25.109/Public/ --user anonymous:
+           ```powershell
+           # Usuario normal: sigue pudiendo subir
+           curl.exe -T "C:\Users\titan\Desktop\Mi carpeta\documento_subir.txt" ftp://13.217.25.109/Public/ --user anonymous:
+           ```
 
+        ==Realizar captura de pantalla==
+        ![img](./img_6/img-6-51.png){ .marginbottom20}
 
 #### 5.3.2 En vsftpd
 
