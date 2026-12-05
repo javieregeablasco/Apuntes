@@ -1772,27 +1772,22 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
     - `anonymous` y `ftp` son los dos nombres con los que vsftpd reconoce al usuario anónimo.
     - Con `userlist_deny=NO`, solo entra quien esté en la lista, y eso incluye al anónimo.
 
-- **Comprobación:** desde otro equipo, el usuario `anonymous` debe poder listar y descargar, y cualquier subida debe fallar.
+- **Comprobación:** desde otro equipo, el usuario `anonymous` debe poder listar y descargar, y cualquier subida debe fallar. Antes de hacer las pruebas, crear archivos dentro de la carpeta `/srv/FTP_Usuarios_SMX"/Anonimous/Public`.
 
-```powershell
-# Listar y descargar (debe funcionar)
-curl.exe ftp://35.153.200.124/ --user anonymous:
-curl.exe -O ftp://35.153.200.124/leeme.txt --user anonymous:
+       ```powershell
+       # Listar y descargar (debe funcionar)
+       curl.exe ftp://35.153.200.124/ --user anonymous:
+       curl.exe -O ftp://35.153.200.124/leeme.txt --user anonymous:
+       ```
+    ![img](./img_6/img-6-53.png)
 
-# Subir (debe fallar con 550 Permission denied)
-curl.exe -T C:\Temp\prueba.txt ftp://IP_PUBLICA/ --user anonymous:
-```
-
-Al conectar, el servidor debe responder `230 Login successful`, y el `put` debe devolver `550 Permission denied`. Para tener algo que descargar, crea antes un archivo en el servidor:
-
-```bash
-echo "prueba" | sudo tee /srv/FTP_Usuarios_SMX2/Anonimous/Public/leeme.txt
-```
+       ```powershell
+       # Subir (debe fallar con 550 Permission denied)
+       curl.exe -T C:\Users\titan\anonimo-subir.txt ftp://35.153.200.124 --user anonymous:
+       ```
+    ![img](./img_6/img-6-54.png)
 
 
-## HASTA AQUI 
-## HASTA AQUI 
-## HASTA AQUI 
 ## HASTA AQUI
 
 ### 5.4 RA3-CEe - Enjaulado de usuarios
