@@ -1610,10 +1610,6 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
     - A partir del momento de apertura de la tarea, dispondréis de **2 semanas** para subir vuestros trabajos.
     - Pasado ese tiempo la tarea se cerrará y ya no será posible subir vuestras respuestas.
 
-## HASTA AQUI 
-## HASTA AQUI 
-## HASTA AQUI 
-## HASTA AQUI
 
 ### 5.3 RA3-CEd - Configuración del acceso anónimo
 
@@ -1699,18 +1695,6 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 - Primero se crea la estructura de carpetas:
 
        ```bash
-       # Crear la carpeta pública para anónimos
-       sudo mkdir -p /srv/FTP_Usuarios_SMX2/LocalUser/Public
-       # Propietario root y sin permiso de escritura para nadie más
-       sudo chown -R root:root /srv/FTP_Usuarios_SMX2
-       sudo chmod -R 755 /srv/FTP_Usuarios_SMX2
-
-       sudo mkdir -p /srv/FTP_Usuarios_SMX2/LocalUser/alumno_SMX2
-       sudo chown root:root /srv/FTP_Usuarios_SMX2 /srv/FTP_Usuarios_SMX2/LocalUser
-       sudo chmod 755 /srv/FTP_Usuarios_SMX2 /srv/FTP_Usuarios_SMX2/LocalUser
-       sudo chown alumno_SMX2:FTPUsuarios /srv/FTP_Usuarios_SMX2/LocalUser/alumno_SMX2
-       sudo chmod 755 /srv/FTP_Usuarios_SMX2/LocalUser/alumno_SMX2
-       ```
        # Carpeta pública (equivale a C:\FTP_Usuarios_SMX2\Anonimous\Public)
        sudo mkdir -p /srv/FTP_Usuarios_SMX2/Anonimous/Public
 
@@ -1720,14 +1704,12 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 
        # documentos: el grupo FTPUsuarios lee y escribe
        # el resto solo lee 
-sudo chown root:FTPUsuarios /srv/FTP_Usuarios_SMX2/documentos
-sudo chmod 775 /srv/FTP_Usuarios_SMX2/documentos
+       sudo chown root:FTPUsuarios /srv/FTP_Usuarios_SMX2/documentos
+       sudo chmod 775 /srv/FTP_Usuarios_SMX2/documentos
 
-# Public: solo lectura para el anónimo (equivale a IUSR con R)
-sudo chown root:root /srv/FTP_Usuarios_SMX2/Anonimous/Public
-sudo chmod 755 /srv/FTP_Usuarios_SMX2/Anonimous/Public
-
-
+       # Public: solo lectura para el anónimo (equivale a IUSR con R)
+       sudo chown root:root /srv/FTP_Usuarios_SMX2/Anonimous/Public
+       sudo chmod 755 /srv/FTP_Usuarios_SMX2/Anonimous/Public
 
 - Los parámetros (directrices) se añaden en `/etc/vsftpd.conf`:
 
@@ -1772,6 +1754,11 @@ sudo systemctl restart vsftpd
 
 **Comprobación:** al conectar con el usuario `anonymous`, el servidor debe responder `230 Login successful`,
 y cualquier intento de `put` debe devolver `550 Permission denied`.
+
+## HASTA AQUI 
+## HASTA AQUI 
+## HASTA AQUI 
+## HASTA AQUI
 
 ### 5.4 RA3-CEe - Enjaulado de usuarios
 La debilidad es que **todos los usuarios aterrizan en la misma raíz** (`C:\FTP_Usuarios_SMX2\documentos`), sin una carpeta propia. Se ve así:
