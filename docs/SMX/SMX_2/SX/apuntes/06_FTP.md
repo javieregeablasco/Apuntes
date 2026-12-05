@@ -1772,12 +1772,12 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
     - `anonymous` y `ftp` son los dos nombres con los que vsftpd reconoce al usuario anónimo.
     - Con `userlist_deny=NO`, solo entra quien esté en la lista, y eso incluye al anónimo.
 
-**Comprobación:** desde otro equipo, el usuario `anonymous` debe poder listar y descargar, y cualquier subida debe fallar.
+- **Comprobación:** desde otro equipo, el usuario `anonymous` debe poder listar y descargar, y cualquier subida debe fallar.
 
 ```powershell
 # Listar y descargar (debe funcionar)
-curl.exe ftp://IP_PUBLICA/ --user anonymous:
-curl.exe -O ftp://IP_PUBLICA/leeme.txt --user anonymous:
+curl.exe ftp://35.153.200.124/ --user anonymous:
+curl.exe -O ftp://35.153.200.124/leeme.txt --user anonymous:
 
 # Subir (debe fallar con 550 Permission denied)
 curl.exe -T C:\Temp\prueba.txt ftp://IP_PUBLICA/ --user anonymous:
