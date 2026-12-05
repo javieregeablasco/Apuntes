@@ -1779,12 +1779,16 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
        curl.exe ftp://35.153.200.124/ --user anonymous:
        curl.exe -O ftp://35.153.200.124/leeme.txt --user anonymous:
        ```
+       
+    ==Realizar captura de pantalla==
     ![img](./img_6/img-6-53.png)
 
        ```powershell
        # Subir (debe fallar con 550 Permission denied)
        curl.exe -T C:\Users\titan\anonimo-subir.txt ftp://35.153.200.124 --user anonymous:
        ```
+
+    ==Realizar captura de pantalla==
     ![img](./img_6/img-6-54.png)
 
 
