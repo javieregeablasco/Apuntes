@@ -1741,14 +1741,16 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
        ```
 
 !!! warning "Permisos de la carpeta"
-    La carpeta `anon_root` **no debe ser escribible** por el usuario `ftp`. Con la estructura de la práctica
+    - La carpeta `anon_root` **no debe ser escribible** por el usuario `ftp`.
+    - Con la estructura de la práctica
     (`alumno_SMX2:FTPUsuarios` y permisos `775`), el usuario `ftp` cuenta como "otros" y solo tiene lectura,
-    por lo que es correcto. Si se concediera escritura a "otros", vsftpd se negaría a arrancar el acceso
+    por lo que es correcto.
+    - Si se concediera escritura a "otros", vsftpd se negaría a arrancar el acceso
     anónimo, y aunque lo permitiera, un anónimo podría subir contenido ilegal si por error se cambiara
     otra directiva.
 
 !!! note "Carpeta personal"
-    En Ubuntu y Debian recientes, `/home/<usuario>` tiene permisos `750`. Sin el `chmod o+x` anterior,
+    - En Ubuntu y Debian recientes, `/home/<usuario>` tiene permisos `750`. Sin el `chmod o+x` anterior,
     el anónimo no puede llegar a la carpeta y recibirá `550` o `530` aunque la configuración sea correcta.
 
 **Comprobación:** al conectar con el usuario `anonymous`, el servidor debe responder `230 Login successful`,
