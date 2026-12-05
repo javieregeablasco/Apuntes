@@ -1713,7 +1713,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 - Los parámetros (directrices) se añaden en `/etc/vsftpd.conf`:
 
        ```ini
-       # Activa el acceso anónimo
+       # Activa el acceso anónimo !!!BORRAR DIRECTRIZ ANTERIOR!!!
        anonymous_enable=YES
        # Carpeta a la que accede el anónimo
        anon_root=/srv/FTP_Usuarios_SMX2/LocalUser/Public
@@ -1729,16 +1729,16 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
        anon_max_rate=51200
        ```
 
-- Después, hay que comprobar los permisos y reiniciar el servicio:
+- Después, comprobaremos los permisos y reiniciaremos el servicio:
 
-```bash
-# El usuario "ftp" (identidad del anónimo) necesita poder atravesar la carpeta personal
-sudo chmod o+x /home/alumno_SMX2
-# Comprobar que la carpeta no es escribible por "otros"
-ls -ld /home/alumno_SMX2/ftp/documentos
-# Aplicar los cambios
-sudo systemctl restart vsftpd
-```
+       ```bash
+       # El usuario "ftp" (identidad del anónimo) necesita poder atravesar la carpeta personal
+       sudo chmod o+x /home/alumno_SMX2
+       # Comprobar que la carpeta no es escribible por "otros"
+       ls -ld /home/alumno_SMX2/ftp/documentos
+       # Aplicar los cambios
+       sudo systemctl restart vsftpd
+       ```
 
 !!! warning "Permisos de la carpeta"
     La carpeta `anon_root` **no debe ser escribible** por el usuario `ftp`. Con la estructura de la práctica
