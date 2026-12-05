@@ -1710,13 +1710,17 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
        sudo chmod 755 /srv/FTP_Usuarios_SMX2/Anonimous/Public
        ```
 
-- Los parámetros (directrices) se añaden en `/etc/vsftpd.conf`:
+- Los parámetros (directrices) se añaden en `/etc/vsftpd.conf`. Primero borramos la directriz anterior para no duplicarla:
+
+       ```bash
+       sudo sed -i '/^anonymous_enable=/d' /etc/vsftpd.conf
+       ```
 
        ```ini
-       # Activa el acceso anónimo !!!BORRAR DIRECTRIZ ANTERIOR!!!
+       # Activa el acceso anónimo
        anonymous_enable=YES
        # Carpeta a la que accede el anónimo
-       anon_root=/srv/FTP_Usuarios_SMX2/LocalUser/Public
+       anon_root=/srv/FTP_Usuarios_SMX2/Anonimous/Public
        # No pedir contraseña (opcional)
        no_anon_password=YES
        # NO permitir subir ficheros
@@ -1729,32 +1733,60 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
        anon_max_rate=51200
        ```
 
+- Como usamos lista blanca de usuarios (`userlist_deny=NO`), hay que añadir las identidades del anónimo a `/etc/vsftpd.userlist`. Sin esto, vsftpd rechaza el login anónimo:
+
+       ```bash
+       echo -e "anonymous\nftp" | sudo tee -a /etc/vsftpd.userlist
+       cat /etc/vsftpd.userlist
+       ```
+
+    !!! warning "Regenerar la lista"
+        - Si se vuelve a generar la lista a partir del grupo (`getent group FTPUsuarios | ... | tee /etc/vsftpd.userlist`), se sobrescribe el fichero y desaparecen `anonymous` y `ftp`.
+        - Hay que volver a añadirlos.
+
 - Después, comprobaremos los permisos y reiniciaremos el servicio:
 
        ```bash
-       # El usuario "ftp" (identidad del anónimo) necesita poder atravesar la carpeta personal
-       sudo chmod o+x /home/alumno_SMX2
-       # Comprobar que la carpeta no es escribible por "otros"
-       ls -ld /home/alumno_SMX2/ftp/documentos
+       # El usuario "ftp" (identidad del anónimo) debe poder atravesar todas las carpetas del camino
+       namei -l /srv/FTP_Usuarios_SMX2/Anonimous/Public
+       # Comprobar que Public no es escribible por "otros"
+       ls -ld /srv/FTP_Usuarios_SMX2/Anonimous/Public
+       # Comprobar que el usuario "ftp" existe
+       getent passwd ftp
        # Aplicar los cambios
        sudo systemctl restart vsftpd
        ```
 
+    - En `namei`, todas las carpetas del camino deben tener `x` para "otros" (`drwxr-xr-x`).
+    - `Public` debe aparecer como `drwxr-xr-x root root`.
+
 !!! warning "Permisos de la carpeta"
     - La carpeta `anon_root` **no debe ser escribible** por el usuario `ftp`.
-    - Con la estructura de la práctica
-    (`alumno_SMX2:FTPUsuarios` y permisos `775`), el usuario `ftp` cuenta como "otros" y solo tiene lectura,
-    por lo que es correcto.
-    - Si se concediera escritura a "otros", vsftpd se negaría a arrancar el acceso
-    anónimo, y aunque lo permitiera, un anónimo podría subir contenido ilegal si por error se cambiara
-    otra directiva.
+    - Con la estructura de la práctica (`root:root` y permisos `755`), el usuario `ftp` cuenta como "otros" y solo tiene lectura, por lo que es correcto.
+    - vsftpd enjaula siempre a los anónimos en `anon_root`. Si esa carpeta fuera escribible por `ftp`, se negaría a atender la conexión con `500 OOPS: refusing to run with writable root inside chroot()`.
+    - Aunque lo permitiera, un anónimo podría subir contenido ilegal si por error se cambiara otra directiva.
 
-!!! note "Carpeta personal"
-    - En Ubuntu y Debian recientes, `/home/<usuario>` tiene permisos `750`. Sin el `chmod o+x` anterior,
-    el anónimo no puede llegar a la carpeta y recibirá `550` o `530` aunque la configuración sea correcta.
+!!! note "Lista blanca"
+    - `anonymous` y `ftp` son los dos nombres con los que vsftpd reconoce al usuario anónimo.
+    - Con `userlist_deny=NO`, solo entra quien esté en la lista, y eso incluye al anónimo.
 
-**Comprobación:** al conectar con el usuario `anonymous`, el servidor debe responder `230 Login successful`,
-y cualquier intento de `put` debe devolver `550 Permission denied`.
+**Comprobación:** desde otro equipo, el usuario `anonymous` debe poder listar y descargar, y cualquier subida debe fallar.
+
+```powershell
+# Listar y descargar (debe funcionar)
+curl.exe ftp://IP_PUBLICA/ --user anonymous:
+curl.exe -O ftp://IP_PUBLICA/leeme.txt --user anonymous:
+
+# Subir (debe fallar con 550 Permission denied)
+curl.exe -T C:\Temp\prueba.txt ftp://IP_PUBLICA/ --user anonymous:
+```
+
+Al conectar, el servidor debe responder `230 Login successful`, y el `put` debe devolver `550 Permission denied`. Para tener algo que descargar, crea antes un archivo en el servidor:
+
+```bash
+echo "prueba" | sudo tee /srv/FTP_Usuarios_SMX2/Anonimous/Public/leeme.txt
+```
+
 
 ## HASTA AQUI 
 ## HASTA AQUI 
