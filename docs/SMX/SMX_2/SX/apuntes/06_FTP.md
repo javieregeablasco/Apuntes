@@ -1308,18 +1308,18 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
         - La IP pública cambia cada vez que se lanza el laboratorio, así que este paso hay que **repetirlo en cada arranque**.
         - La IP se obtiene de los metadatos de la instancia y se configura como IP externa del sitio FTP:
 
-       ```powershell
-       # Obtener la IP pública de la instancia (IMDSv2)
-       $token = Invoke-RestMethod -Method PUT -Uri "http://169.254.169.254/latest/api/token" -Headers @{"X-aws-ec2-metadata-token-ttl-seconds"="21600"}
-       $ip = Invoke-RestMethod -Uri "http://169.254.169.254/latest/meta-data/public-ipv4" -Headers @{"X-aws-ec2-metadata-token"=$token}
-       Write-Host "IP pública: $ip"
+        ```powershell
+        # Obtener la IP pública de la instancia (IMDSv2)
+        $token = Invoke-RestMethod -Method PUT -Uri "http://169.254.169.254/latest/api/token" -Headers @{"X-aws-ec2-metadata-token-ttl-seconds"="21600"}
+        $ip = Invoke-RestMethod -Uri "http://169.254.169.254/latest/meta-data/public-ipv4" -Headers @{"X-aws-ec2-metadata-token"=$token}
+        Write-Host "IP pública: $ip"
 
-       # Anunciarla como IP externa del sitio FTP
-       Set-ItemProperty "IIS:\Sites\FTP-SMX2" -Name ftpServer.firewallSupport.externalIp4Address -Value $ip
+        # Anunciarla como IP externa del sitio FTP
+        Set-ItemProperty "IIS:\Sites\FTP-SMX2" -Name ftpServer.firewallSupport.externalIp4Address -Value $ip
 
-       # Reiniciar el servicio FTP para aplicar los cambios
-       Restart-Service ftpsvc
-       ```
+        # Reiniciar el servicio FTP para aplicar los cambios
+        Restart-Service ftpsvc
+        ```
 
     !!! warning "Security Group de AWS"
         - Esos pasos se han hecho en una práctica anterior pero es importante recordarlos.
@@ -1554,13 +1554,6 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 
 ### 5.3 RA3-CEd - Configuración del acceso anónimo
 
-- El acceso anónimo está **desactivado por defecto** en la mayoría de servidores. Si se activa, debe ser de **solo lectura**.
-
-
-
-!!! note "Si el sitio usa aislamiento de usuarios por directorio, los anónimos aterrizan en `Anonimous\Public`"
-
----
 #### 5.3.1 En IIS
 
 1. Ir a **IIS Manager**, en el sitio FTP, abrir *Autenticación de FTP* y **habilitar** *Autenticación anónima*.  
@@ -1614,7 +1607,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
     ==Realizar captura de pantalla==  
     ![img](./img_6/img-6-49.png){ .marginbottom20 .marco}
 
-1. Por último, **probamos el servicio** desde otro equipo (crea antes un archivo en `Anonimous\Public` para tener algo que descargar):
+1. Por último, **probamos el servicio** desde otro equipo (crear antes un archivo en `Anonimous\Public` para tener algo que descargar):
 
        ```powershell
        # Anónimo: debe listar y descargar, pero no subir
