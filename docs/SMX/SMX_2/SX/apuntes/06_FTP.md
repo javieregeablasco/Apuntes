@@ -1712,24 +1712,24 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 
 - Los parámetros (directrices) se añaden en `/etc/vsftpd.conf`:
 
-```ini
-# Activa el acceso anónimo
-anonymous_enable=YES
-# Carpeta a la que accede el anónimo
-anon_root=/srv/FTP_Usuarios_SMX2/LocalUser/Public
-# No pedir contraseña (opcional)
-no_anon_password=YES
-# NO permitir subir ficheros
-anon_upload_enable=NO
-# NO permitir crear carpetas
-anon_mkdir_write_enable=NO
-# NO permitir borrar ni renombrar
-anon_other_write_enable=NO
-# Límite de 50 KB/s (51200 bytes/s, ver apartado 5.5)
-anon_max_rate=51200
-```
+       ```ini
+       # Activa el acceso anónimo
+       anonymous_enable=YES
+       # Carpeta a la que accede el anónimo
+       anon_root=/srv/FTP_Usuarios_SMX2/LocalUser/Public
+       # No pedir contraseña (opcional)
+       no_anon_password=YES
+       # NO permitir subir ficheros
+       anon_upload_enable=NO
+       # NO permitir crear carpetas
+       anon_mkdir_write_enable=NO
+       # NO permitir borrar ni renombrar
+       anon_other_write_enable=NO
+       # Límite de 50 KB/s (51200 bytes/s, ver apartado 5.5)
+       anon_max_rate=51200
+       ```
 
-Después, hay que comprobar los permisos y reiniciar el servicio:
+- Después, hay que comprobar los permisos y reiniciar el servicio:
 
 ```bash
 # El usuario "ftp" (identidad del anónimo) necesita poder atravesar la carpeta personal
