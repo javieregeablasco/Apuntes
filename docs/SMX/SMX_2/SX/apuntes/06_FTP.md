@@ -1611,8 +1611,8 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
        icacls "C:\FTP_Usuarios_SMX2\documentos" /grant "IUSR:R"
        ```
 
-    ==Realizar captura de pantalla==
-    ![img](./img_6/img-6-49.png){ .marginbottom20}
+    ==Realizar captura de pantalla==  
+    ![img](./img_6/img-6-49.png){ .marginbottom20 .marco}
 
 1. Por último, **probamos el servicio** desde otro equipo (crea antes un archivo en `Anonimous\Public` para tener algo que descargar):
 
