@@ -1465,7 +1465,8 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
        write_enable=YES
        local_umask=022
        chroot_local_user=NO
-       local_root=/srv/FTP_Usuarios_SMX2/documentos
+       user_sub_token=$USER
+       local_root=/srv/FTP_Usuarios_SMX2/documentos/$USER
        secure_chroot_dir=/var/run/vsftpd/empty
        pam_service_name=vsftpd
        userlist_enable=YES
