@@ -1434,7 +1434,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 
 1. Configuramos el **servicio vsftpd**. Escribimos un fichero de configuración nuevo con la autenticación y la lista de usuarios.
 
-       ```bash
+       <!-- ```bash
        sudo tee /etc/vsftpd.conf > /dev/null <<'EOF'
        listen=YES
        listen_ipv6=NO
@@ -1445,6 +1445,27 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
        chroot_local_user=YES
        user_sub_token=$USER
        local_root=/home/alumno_SMX2/$USER
+       secure_chroot_dir=/var/run/vsftpd/empty
+       pam_service_name=vsftpd
+       userlist_enable=YES
+       userlist_file=/etc/vsftpd.userlist
+       userlist_deny=NO
+       pasv_enable=YES
+       pasv_min_port=50000
+       pasv_max_port=50100
+       EOF
+       ``` -->
+
+       ```bash
+       sudo tee /etc/vsftpd.conf > /dev/null <<'EOF'
+       listen=YES
+       listen_ipv6=NO
+       anonymous_enable=NO
+       local_enable=YES
+       write_enable=YES
+       local_umask=022
+       chroot_local_user=NO
+       local_root=/srv/FTP_Usuarios_SMX2/documentos
        secure_chroot_dir=/var/run/vsftpd/empty
        pam_service_name=vsftpd
        userlist_enable=YES
