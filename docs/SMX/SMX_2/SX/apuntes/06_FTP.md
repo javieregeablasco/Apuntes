@@ -1417,13 +1417,13 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 
        ```bash
        # Raíz de la jaula (sin permiso de escritura) y subcarpeta de trabajo
-       sudo mkdir -p /home/alumno_SMX2/ftp/documentos
-       sudo chown nobody:nogroup /home/alumno_SMX2/ftp
-       sudo chmod a-w /home/alumno_SMX2/ftp
+       sudo mkdir -p /home/alumno_SMX2/documentos
+       sudo chown nobody:nogroup /home/alumno_SMX2
+       sudo chmod a-w /home/alumno_SMX2
 
        # Subcarpeta de trabajo: el usuario y el grupo pueden leer y escribir
-       sudo chown alumno_SMX2:FTPUsuarios /home/alumno_SMX2/ftp/documentos
-       sudo chmod 775 /home/alumno_SMX2/ftp/documentos
+       sudo chown alumno_SMX2:FTPUsuarios /home/alumno_SMX2/documentos
+       sudo chmod 775 /home/alumno_SMX2/documentos
        ```
 
     **Donde**:
@@ -1444,7 +1444,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
        local_umask=022
        chroot_local_user=YES
        user_sub_token=$USER
-       local_root=/home/$USER/ftp
+       local_root=/home/alumno_SMX2/$USER
        secure_chroot_dir=/var/run/vsftpd/empty
        pam_service_name=vsftpd
        userlist_enable=YES
@@ -1648,6 +1648,23 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
        sudo chown alumno_SMX2:FTPUsuarios /srv/FTP_Usuarios_SMX2/LocalUser/alumno_SMX2
        sudo chmod 755 /srv/FTP_Usuarios_SMX2/LocalUser/alumno_SMX2
        ```
+       # Carpeta pública (equivale a C:\FTP_Usuarios_SMX2\Anonimous\Public)
+       sudo mkdir -p /srv/FTP_Usuarios_SMX2/Anonimous/Public
+
+       # Carpetas contenedoras: propiedad de root, sin escritura para otros
+       sudo chown root:root /srv/FTP_Usuarios_SMX2 /srv/FTP_Usuarios_SMX2/Anonimous
+       sudo chmod 755 /srv/FTP_Usuarios_SMX2 /srv/FTP_Usuarios_SMX2/Anonimous
+
+       # documentos: el grupo FTPUsuarios lee y escribe
+       # el resto solo lee 
+sudo chown root:FTPUsuarios /srv/FTP_Usuarios_SMX2/documentos
+sudo chmod 775 /srv/FTP_Usuarios_SMX2/documentos
+
+# Public: solo lectura para el anónimo (equivale a IUSR con R)
+sudo chown root:root /srv/FTP_Usuarios_SMX2/Anonimous/Public
+sudo chmod 755 /srv/FTP_Usuarios_SMX2/Anonimous/Public
+
+
 
 - Los parámetros (directrices) se añaden en `/etc/vsftpd.conf`:
 
@@ -1694,7 +1711,35 @@ sudo systemctl restart vsftpd
 y cualquier intento de `put` debe devolver `550 Permission denied`.
 
 ### 5.4 RA3-CEe - Enjaulado de usuarios
+La debilidad es que **todos los usuarios aterrizan en la misma raíz** (`C:\FTP_Usuarios_SMX2\documentos`), sin una carpeta propia. Se ve así:
 
+```powershell
+# 1. El anónimo lista la raíz del sitio
+curl.exe ftp://13.217.25.109/ --user anonymous:
+
+# 2. alumno_SMX2 lista la misma raíz
+curl.exe ftp://13.217.25.109/ --user alumno_SMX2
+```
+
+Los dos comandos muestran el mismo contenido. El anónimo no debería ver nada fuera de `Public`, pero como `IUSR` necesita lectura sobre la raíz para poder iniciar sesión, **ve los nombres de todos los archivos y carpetas que cuelgan de ella**, incluidos los que sube `alumno_SMX2`.
+
+Para ver el otro problema, sube un archivo como `alumno_SMX2` y bórralo desde la misma ruta:
+
+```powershell
+# Subir un archivo a la raíz compartida
+curl.exe -T C:\Temp\prueba.txt ftp://13.217.25.109/ --user alumno_SMX2
+
+# Cualquier cuenta del grupo FTPUsuarios podría borrarlo (aquí, la misma)
+curl.exe ftp://13.217.25.109/ --user alumno_SMX2 -Q "DELE prueba.txt"
+```
+
+Si hubiera un segundo usuario en `FTPUsuarios`, podría listar, descargar, sobrescribir y borrar los archivos del primero, porque ambos comparten carpeta y el permiso NTFS `Modificar` se concede al grupo entero.
+
+**Resumen de la debilidad para tus apuntes:**
+
+- No hay separación entre usuarios: todos ven la misma raíz y los mismos archivos.
+- El anónimo puede enumerar el contenido de la raíz, no solo `Public`.
+- Cualquier miembro del grupo puede modificar o borrar los archivos de los demás.
 ### 5.4 RA3-CEfg - Pruebas de conexión con clientes (CLI y GUI)
 
 <!--
