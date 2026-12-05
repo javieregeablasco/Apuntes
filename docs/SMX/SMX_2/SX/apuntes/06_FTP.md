@@ -1690,9 +1690,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 
 #### 5.3.2 En vsftpd
 
-<!-- https://claude.ai/chat/2acac69c-cf74-49d1-8334-5a3b4c87a811 -->
-
-- Primero se crea la estructura de carpetas:
+- Primero se crea la estructura de carpetas y se asignan los permisos:
 
        ```bash
        # Carpeta pública (equivale a C:\FTP_Usuarios_SMX2\Anonimous\Public)
@@ -1710,6 +1708,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
        # Public: solo lectura para el anónimo (equivale a IUSR con R)
        sudo chown root:root /srv/FTP_Usuarios_SMX2/Anonimous/Public
        sudo chmod 755 /srv/FTP_Usuarios_SMX2/Anonimous/Public
+       ```
 
 - Los parámetros (directrices) se añaden en `/etc/vsftpd.conf`:
 
