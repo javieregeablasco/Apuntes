@@ -1570,14 +1570,87 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 1. En la carpeta física, la identidad anónima (por defecto `IUSR`) necesita **solo permiso NTFS de lectura**. Crearemos una carpeta y habilitaremos la regla con:
 
        ```powershell
-       New-Item -ItemType Directory -Path "C:\FTP_Usuarios_SMX2\LocalUser\Public" -Force
-       icacls "C:\FTP_Usuarios_SMX2\LocalUser\Public" /grant "IUSR:(OI)(CI)R"
+       New-Item -ItemType Directory -Path "C:\FTP_Usuarios_SMX2\Anonimous\Public" -Force
+       icacls "C:\FTP_Usuarios_SMX2\Anonimous\Public" /grant "IUSR:(OI)(CI)R"
        ```
 
     ==Realizar captura de pantalla==
-    ![img](./img_6/img-6-39.png){.margintop10 .marginbottom20}
+    ![img](./img_6/img-6-39.png){ .marginbottom20}
 
-!!! note "Si el sitio usa aislamiento de usuarios por directorio, los anónimos aterrizan en `LocalUser\Public`"
+!!! note "Si el sitio usa aislamiento de usuarios por directorio, los anónimos aterrizan en `Anonimous\Public`"
+
+---
+#### 5.3.1 En IIS
+
+1. Ir a **IIS Manager**, en el sitio FTP, abrir *Autenticación de FTP* y **habilitar** *Autenticación anónima*.  
+       ```powershell
+       Set-ItemProperty "IIS:\Sites\FTP-SMX2" -Name ftpServer.security.authentication.anonymousAuthentication.enabled -Value $true
+       ```
+
+    ==Realizar captura de pantalla==
+    ![img](./img_6/img-6-37.png){ .marginbottom20 .marco}
+
+
+1. En *Reglas de autorización FTP*, añadir una regla: *Permitir acceso → Usuarios anónimos →* **solo Lectura**.
+
+       ```powershell
+       Add-WebConfiguration "/system.ftpServer/security/authorization" -Value @{
+           accessType  = "Allow"
+           users       = "?"
+           permissions = "Read"
+       } -PSPath IIS:\ -Location "FTP-SMX2"
+       ```
+
+    ![img](./img_6/img-6-38.png){.marco .marginbottom20}
+    ==Realizar captura de pantalla==
+    ![img](./img_6/img-6-48.png){.marco .marginbottom20}
+
+1. En la carpeta física, la identidad anónima (por defecto `IUSR`) necesita **solo permiso NTFS de lectura**. Crearemos la carpeta y concederemos el permiso con:
+
+       ```powershell
+       New-Item -ItemType Directory -Path "C:\FTP_Usuarios_SMX2\Anonimous\Public" -Force
+       icacls "C:\FTP_Usuarios_SMX2\Anonimous\Public" /grant "IUSR:(OI)(CI)R"
+       ```
+
+    ==Realizar captura de pantalla==
+    ![img](./img_6/img-6-39.png){ .marginbottom20}
+
+1. Ahora hay que **dirigir las conexiones anónimas a esa carpeta**. Como `Anonimous\Public` está fuera de la raíz del sitio, creamos un **directorio virtual** `Public` que apunta a ella:
+
+       ```powershell
+       New-WebVirtualDirectory -Site "FTP-SMX2" -Name "Public" -PhysicalPath "C:\FTP_Usuarios_SMX2\Anonimous\Public"
+       ```
+
+    !!! note "También se puede hacer de forma gráfica:"
+        - En *IIS Manager*: *Sitio FTP → clic derecho → Agregar directorio virtual* → alias `Public` → ruta física `C:\FTP_Usuarios_SMX2\Anonimous\Public`.
+
+    !!! note "Raíz del sitio"
+        - El anónimo entra en la raíz del sitio y accede a su carpeta con `cd Public`.
+        - Para que pueda iniciar sesión, `IUSR` necesita permiso de lectura sobre la propia raíz, pero **sin herencia** (sin `(OI)(CI)`), de modo que no vea el contenido de las carpetas de dentro:
+
+       ```powershell
+       icacls "C:\FTP_Usuarios_SMX2\documentos" /grant "IUSR:R"
+       ```
+
+    ==Realizar captura de pantalla==
+    ![img](./img_6/img-6-47.png){ .marginbottom20}
+
+1. Por último, **probamos el servicio** desde otro equipo (crea antes un archivo en `Anonimous\Public` para tener algo que descargar):
+
+       ```powershell
+       # Anónimo: debe listar y descargar, pero no subir
+       curl.exe ftp://IP_PUBLICA/Public/ --user anonymous:
+       curl.exe -T C:\Temp\prueba.txt ftp://IP_PUBLICA/Public/ --user anonymous:
+
+       # Usuario normal: sigue pudiendo subir
+       curl.exe -T C:\Temp\prueba.txt ftp://IP_PUBLICA/documentos/ --user alumno_SMX2
+       ```
+
+    - La subida anónima debe fallar con `550 Access is denied`: la capa FTP y la NTFS están en solo lectura.
+
+    ==Realizar captura de pantalla==
+    ![img](./img_6/img-6-49.png){ .marginbottom20}
+---
 
 #### 5.3.2 En vsftpd
 
