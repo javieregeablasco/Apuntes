@@ -1924,19 +1924,34 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 
 ## 7 - Bastionado de servicios FTP y auditoría de accesos
 
-- Enjaulado de usuarios
+**Lista no exhaustiva de debilidades encontradas:**
 
-**Resumen de la debilidad para tus apuntes:**
+1. No hay separación entre usuarios: todos ven la misma raíz y los mismos archivos.
+1. El anónimo puede enumerar el contenido de la raíz, no solo `Public`.
+1. Cualquier miembro del grupo puede modificar o borrar los archivos de los demás.
+1. No hay cifrado: las credenciales y los datos viajan en texto plano.
+1. No hay límites de velocidad ni de almacenamiento: un usuario puede saturar el servicio y afectar a los demás.
+1. No hay auditoría de accesos: no se registran los intentos de conexión ni las transferencias de archivos.
+1. No hay control de versiones ni copias de seguridad: si un usuario borra un archivo, no hay forma de recuperarlo.
+1. No hay control de integridad: no se verifica que los archivos transferidos no estén corruptos ni hayan sido modificados.
+1. No hay control de acceso granular: no se pueden definir permisos distintos para cada usuario o grupo.
+1. No hay protección frente a ataques de fuerza bruta ni de denegación de servicio: un atacante puede intentar adivinar contraseñas o saturar el servidor con peticiones.
+1. No hay protección frente a malware ni virus: los archivos subidos pueden contener código malicioso que afecte al servidor o a los clientes.
+1. ...
 
-- No hay separación entre usuarios: todos ven la misma raíz y los mismos archivos.
-- El anónimo puede enumerar el contenido de la raíz, no solo `Public`.
-- Cualquier miembro del grupo puede modificar o borrar los archivos de los demás.
 
-### 4.2 Mecanismos de enjaulado y aislamiento de usuarios (chroot y LocalUser)
+### 7.1 Mecanismos de enjaulado y aislamiento de usuarios (chroot y LocalUser)
 
 - Por defecto, si un servidor FTP autentica a un usuario local sin medidas de confinamiento, el usuario aterrizará en su carpeta personal pero tendrá la capacidad técnica de emitir órdenes `cd ..` y navegar libremente hacia directorios raíz del sistema (como `C:\Windows\System32` o `/etc`), pudiendo consultar ficheros confidenciales del sistema operativo.
 
 - Para impedirlo, se aplica el mecanismo de **enjaulado** (*chroot jail* / *User Isolation*):
+
+#### 4.2.2 Aislamiento de usuarios en Windows Server (IIS `LocalUser`)
+
+1. En el Administrador de IIS, la característica **Aislamiento de usuarios FTP** (*FTP User Isolation*) se configura seleccionando la opción **Directorio de nombre de usuario**.
+1. El servidor exige crear una estructura de carpetas estricta bajo la raíz del sitio FTP denominada `LocalUser`:
+    - `C:\inetpub\ftproot\LocalUser\<nombre_de_usuario>`: Cada usuario local autenticado es confinado automáticamente a su carpeta homónima. Desde su cliente FTP, esa carpeta aparecerá como la raíz `/`, sin permitirle ver ni acceder a las carpetas de otros compañeros ni al resto del disco duro.
+    - `C:\inetpub\ftproot\LocalUser\Public`: Carpeta compartida a la que son dirigidos los usuarios anónimos o no aislados.
 
 #### 4.2.1 Enjaulado en Linux con `vsftpd` (`chroot`)
 
@@ -1950,12 +1965,6 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
     ```
     *(o alternativamente, se retiran los permisos de escritura del directorio raíz con `chmod a-w` y se crea una subcarpeta interna con permisos de escritura).*
 
-#### 4.2.2 Aislamiento de usuarios en Windows Server (IIS `LocalUser`)
-
-1. En el Administrador de IIS, la característica **Aislamiento de usuarios FTP** (*FTP User Isolation*) se configura seleccionando la opción **Directorio de nombre de usuario**.
-1. El servidor exige crear una estructura de carpetas estricta bajo la raíz del sitio FTP denominada `LocalUser`:
-    - `C:\inetpub\ftproot\LocalUser\<nombre_de_usuario>`: Cada usuario local autenticado es confinado automáticamente a su carpeta homónima. Desde su cliente FTP, esa carpeta aparecerá como la raíz `/`, sin permitirle ver ni acceder a las carpetas de otros compañeros ni al resto del disco duro.
-    - `C:\inetpub\ftproot\LocalUser\Public`: Carpeta compartida a la que son dirigidos los usuarios anónimos o no aislados.
 
 <!--
 
