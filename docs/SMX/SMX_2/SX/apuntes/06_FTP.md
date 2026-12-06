@@ -1894,9 +1894,11 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 ### 6.4 Limitaciones de la configuración actual
 
 - Después de la conexión no cifrada, veremos otro problema: El usuario puede ver navegar a través del sistema de carpetas del ordenador servidor.
-![img](./img_6/img-6-61.png)
-![img](./img_6/img-6-62.png)
-![img](./img_6/img-6-63.png)
+![img](./img_6/img-6-61.png){.margintop10 .marginbottom20}
+==Realizar captura de pantalla==  
+![img](./img_6/img-6-62.png){.margintop10 .marginbottom20}
+==Realizar captura de pantalla==  
+![img](./img_6/img-6-63.png){.margintop10 .marginbottom20}
 
 - Como es evidente, tendremos que corregir estos 2 problemas en la siguiente tarea: **enjaular a los usuarios** y **activar FTPS**.
 - Otro problema que también tendremos que corregir será establecer límites de velocidad de subida y bajada para los usuarios anónimos y locales así como la capacidad de almacenamiento de los diferentes usuarios o grupos de usuarios.
