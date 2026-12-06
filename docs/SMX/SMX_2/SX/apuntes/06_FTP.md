@@ -1925,42 +1925,12 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 ## 7 - Bastionado de servicios FTP y auditoría de accesos
 
 - Enjaulado de usuarios
-La debilidad es que **todos los usuarios aterrizan en la misma raíz** (`C:\FTP_Usuarios_SMX2\documentos`), sin una carpeta propia. Se ve así:
-
-```powershell
-# 1. El anónimo lista la raíz del sitio
-curl.exe ftp://35.153.200.124/ --user anonymous:
-
-# 2. alumno_SMX2 lista la misma raíz
-curl.exe ftp://35.153.200.124/ --user alumno_SMX2
-```
-
-
-Los dos comandos muestran el mismo contenido. El anónimo no debería ver nada fuera de `Public`, pero como `IUSR` necesita lectura sobre la raíz para poder iniciar sesión, **ve los nombres de todos los archivos y carpetas que cuelgan de ella**, incluidos los que sube `alumno_SMX2`.
-
-Para ver el otro problema, sube un archivo como `alumno_SMX2` y bórralo desde la misma ruta:
-
-```powershell
-# Subir un archivo a la raíz compartida
-curl.exe -T C:\Temp\prueba.txt ftp://13.217.25.109/ --user alumno_SMX2
-
-# Cualquier cuenta del grupo FTPUsuarios podría borrarlo (aquí, la misma)
-curl.exe ftp://13.217.25.109/ --user alumno_SMX2 -Q "DELE prueba.txt"
-```
-
-Si hubiera un segundo usuario en `FTPUsuarios`, podría listar, descargar, sobrescribir y borrar los archivos del primero, porque ambos comparten carpeta y el permiso NTFS `Modificar` se concede al grupo entero.
 
 **Resumen de la debilidad para tus apuntes:**
 
 - No hay separación entre usuarios: todos ven la misma raíz y los mismos archivos.
 - El anónimo puede enumerar el contenido de la raíz, no solo `Public`.
 - Cualquier miembro del grupo puede modificar o borrar los archivos de los demás.
-
-<!--
-
-### 4.4 Tarea RA3-CEfg - Primer uso de clientes FTP
-
-## 5 - Gestión de usuarios, aislamiento, bastionado y auditoría
 
 ### 4.2 Mecanismos de enjaulado y aislamiento de usuarios (chroot y LocalUser)
 
@@ -1986,6 +1956,11 @@ Si hubiera un segundo usuario en `FTPUsuarios`, podría listar, descargar, sobre
 1. El servidor exige crear una estructura de carpetas estricta bajo la raíz del sitio FTP denominada `LocalUser`:
     - `C:\inetpub\ftproot\LocalUser\<nombre_de_usuario>`: Cada usuario local autenticado es confinado automáticamente a su carpeta homónima. Desde su cliente FTP, esa carpeta aparecerá como la raíz `/`, sin permitirle ver ni acceder a las carpetas de otros compañeros ni al resto del disco duro.
     - `C:\inetpub\ftproot\LocalUser\Public`: Carpeta compartida a la que son dirigidos los usuarios anónimos o no aislados.
+
+<!--
+
+
+
 
 ### 4.3 Administración remota segura con SSH y bastionado (Hardening)
 
