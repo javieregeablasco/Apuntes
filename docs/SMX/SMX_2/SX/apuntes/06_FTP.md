@@ -1936,15 +1936,15 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 
 ### 7.1 Mecanismos de enjaulado y aislamiento de usuarios (chroot y LocalUser)
 
-## HASTA AQUI
-## HASTA AQUI
-## HASTA AQUI
-## HASTA AQUI
 - Por defecto, si un servidor FTP autentica a un usuario local sin medidas de confinamiento, el usuario aterrizará en su carpeta personal pero tendrá la capacidad técnica de emitir órdenes `cd ..` y navegar libremente hacia directorios raíz del sistema (como `C:\Windows\System32` o `/etc`), pudiendo consultar ficheros confidenciales del sistema operativo.
 
 - Para impedirlo, se aplica el mecanismo de **enjaulado** (*chroot jail* / *User Isolation*):
 
-#### 4.2.2 Aislamiento de usuarios en Windows Server (IIS `LocalUser`)
+#### 7.1.1 Aislamiento de usuarios en Windows Server (IIS `LocalUser`)
+## HASTA AQUI
+## HASTA AQUI
+## HASTA AQUI
+## HASTA AQUI
 
 1. En el Administrador de IIS, la característica **Aislamiento de usuarios FTP** (*FTP User Isolation*) se configura seleccionando la opción **Directorio de nombre de usuario**.
 1. El servidor exige crear una estructura de carpetas estricta bajo la raíz del sitio FTP denominada `LocalUser`:
