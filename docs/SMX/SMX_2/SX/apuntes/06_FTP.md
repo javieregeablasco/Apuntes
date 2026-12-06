@@ -1885,9 +1885,28 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 
 ### 5.4.4 Limitaciones de la configuración actual
 
-- Después de la conexión no cifrada, veremos otro problema: El usuario puede ver toda 
+- Después de la conexión no cifrada, veremos otro problema: El usuario puede ver navegar a través del sistema de carpetas del ordenador servidor.
+![img](./img_6/img-6-61.png)
+![img](./img_6/img-6-62.png)
+![img](./img_6/img-6-63.png)
 
-### 5.4 RA3-CE - Enjaulado de usuarios
+- Como es evidente, tendremos que corregir estos 2 problemas en la siguiente tarea: **enjaular a los usuarios** y **activar FTPS**.
+- Otro problema que también tendremos que corregir será establecer límites de velocidad de subida y bajada para los usuarios anónimos y locales así como la capacidad de almacenamiento de los diferentes usuarios o grupos de usuarios.
+
+### 5.4.5 Entrega de la tarea
+
+!!! warning "Entrega de la tarea"
+
+    - Subir vuestra tarea guardando el archivo como RA3-CEfg a la tarea correspondiente de aules.
+    - La estrutura de vuestra tarea deberá seguir las [**Normas para la Presentación de Trabajos Escritos**](./0_RedaccionTareas.md). 
+    - Realizar las capturas de pantalla mínimas exigidas en los apuntes.
+    - Comentar las capturas de pantalla explicando el trabajo realizado para llegar a ese punto y el resultado obtenido.
+    - A partir del momento de apertura de la tarea, dispondréis de **2 semanas** para subir vuestros trabajos.
+    - Pasado ese tiempo la tarea se cerrará y ya no será posible subir vuestras respuestas.
+
+## 5.5 Bastionado de servicios FTP y auditoría de accesos 
+
+- Enjaulado de usuarios
 La debilidad es que **todos los usuarios aterrizan en la misma raíz** (`C:\FTP_Usuarios_SMX2\documentos`), sin una carpeta propia. Se ve así:
 
 ```powershell
