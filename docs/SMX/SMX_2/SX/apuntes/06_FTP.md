@@ -1779,7 +1779,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
        curl.exe ftp://35.153.200.124/ --user anonymous:
        curl.exe -O ftp://35.153.200.124/leeme.txt --user anonymous:
        ```
-       
+
     ==Realizar captura de pantalla==
     ![img](./img_6/img-6-53.png)
 
@@ -1792,18 +1792,19 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
     ![img](./img_6/img-6-54.png)
 
 
-## HASTA AQUI
 
 ### 5.4 RA3-CEe - Enjaulado de usuarios
 La debilidad es que **todos los usuarios aterrizan en la misma raíz** (`C:\FTP_Usuarios_SMX2\documentos`), sin una carpeta propia. Se ve así:
 
 ```powershell
 # 1. El anónimo lista la raíz del sitio
-curl.exe ftp://13.217.25.109/ --user anonymous:
+curl.exe ftp://35.153.200.124/ --user anonymous:
 
 # 2. alumno_SMX2 lista la misma raíz
-curl.exe ftp://13.217.25.109/ --user alumno_SMX2
+curl.exe ftp://35.153.200.124/ --user alumno_SMX2
 ```
+
+## HASTA AQUI
 
 Los dos comandos muestran el mismo contenido. El anónimo no debería ver nada fuera de `Public`, pero como `IUSR` necesita lectura sobre la raíz para poder iniciar sesión, **ve los nombres de todos los archivos y carpetas que cuelgan de ella**, incluidos los que sube `alumno_SMX2`.
 
