@@ -1865,6 +1865,22 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
     - FTP tiene su propia familia (con FTPS como versión cifrada)
     - WebDAV y S3 se apoyan en HTTP/HTTPS para acceder a almacenamiento web o en la nube.
 
+### 5.4.3 Conexión al servidor FTP en `Servidor_VSFTPD`
+
+!!! warning "IP pública cambiante (AWS)"
+    - Como ya hemos dicho, las IPs públicas de nuestras instancias cambian cada vez que se inicia el `laboratory` de AWS.
+    - Para poder trabajar en un entorno FTP real, solo podemos usar **el modo de conexión pasiva**, y para ello debemos **actualizar la IP pública** en la configuración de vsftpd.
+
+- Probaremos las diferentes opciones de conexión:
+    1. SFTP
+    1. SCP
+    1. FTP
+
+- En todas obtendremos el mismo resultado:
+![img](./img_6/img-6-59.png){.marco .sietecinco .margintop10 .marginbottom20}
+
+- La única configuración de conexión funcional es **la conexión FTP sin cifrado**.
+![img](./img_6/img-6-60.png){.marco .margintop10 .marginbottom20}
 
 
 ### 5.4 RA3-CE - Enjaulado de usuarios
