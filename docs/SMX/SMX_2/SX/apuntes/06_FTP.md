@@ -1883,7 +1883,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
     1. FTP
 
 - En todas obtendremos el mismo resultado:
-![img](./img_6/img-6-59.png){.marco .sietecinco .margintop10 .marginbottom20}
+![img](./img_6/img-6-59.png){.marco .leftcincocero .margintop10 .marginbottom20}
 
 - La única configuración de conexión funcional es **la conexión FTP sin cifrado**.
 ![img](./img_6/img-6-60.png){.margintop10 .marginbottom20}
