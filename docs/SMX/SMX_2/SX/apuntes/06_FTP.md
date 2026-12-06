@@ -1880,8 +1880,12 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 ![img](./img_6/img-6-59.png){.marco .sietecinco .margintop10 .marginbottom20}
 
 - La única configuración de conexión funcional es **la conexión FTP sin cifrado**.
-![img](./img_6/img-6-60.png){.marco .margintop10 .marginbottom20}
+![img](./img_6/img-6-60.png){.margintop10 .marginbottom20}
+![img](./img_6/img-6-60.png)
 
+### 5.4.4 Limitaciones de la configuración actual
+
+- Después de la conexión no cifrada, veremos otro problema: El usuario puede ver toda 
 
 ### 5.4 RA3-CE - Enjaulado de usuarios
 La debilidad es que **todos los usuarios aterrizan en la misma raíz** (`C:\FTP_Usuarios_SMX2\documentos`), sin una carpeta propia. Se ve así:
