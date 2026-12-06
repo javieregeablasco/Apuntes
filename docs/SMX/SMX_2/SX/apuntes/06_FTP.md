@@ -1140,7 +1140,7 @@ sudo ss -tlnp | grep ':21'
     - A partir del momento de apertura de la tarea, dispondréis de **2 semanas** para subir vuestros trabajos.
     - Pasado ese tiempo la tarea se cerrará y ya no será posible subir vuestras respuestas.
 
-## 5 - Gestión de usuarios, aislamiento y bastionado
+## 5 - Gestión de usuarios
 
 ### 5.1 Tipologías de usuarios en un servidor de ficheros (Anónimos, Locales y Virtuales)
 
