@@ -1887,7 +1887,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 
 - La única configuración de conexión funcional es **la conexión FTP sin cifrado**.
 ![img](./img_6/img-6-60.png){.margintop10 .marginbottom20}
-==Realizar captura de pantalla==
+==Realizar captura de pantalla==  
 ![img](./img_6/img-6-61.png){ .marginbottom20}
 ==Realizar captura de pantalla de una conexión anónima==
 
