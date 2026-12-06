@@ -1917,12 +1917,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
     - A partir del momento de apertura de la tarea, dispondréis de **2 semanas** para subir vuestros trabajos.
     - Pasado ese tiempo la tarea se cerrará y ya no será posible subir vuestras respuestas.
 
-## HASTA AQUI
-## HASTA AQUI
-## HASTA AQUI
-## HASTA AQUI
-
-## 7 - Bastionado de servicios FTP y auditoría de accesos
+## 7 - Tarea RA3-CEe Bastionado de servicios FTP y auditoría de accesos
 
 **Lista no exhaustiva de debilidades encontradas:**
 
@@ -1939,9 +1934,12 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 1. No hay protección frente a malware ni virus: los archivos subidos pueden contener código malicioso que afecte al servidor o a los clientes.
 1. ...
 
-
 ### 7.1 Mecanismos de enjaulado y aislamiento de usuarios (chroot y LocalUser)
 
+## HASTA AQUI
+## HASTA AQUI
+## HASTA AQUI
+## HASTA AQUI
 - Por defecto, si un servidor FTP autentica a un usuario local sin medidas de confinamiento, el usuario aterrizará en su carpeta personal pero tendrá la capacidad técnica de emitir órdenes `cd ..` y navegar libremente hacia directorios raíz del sistema (como `C:\Windows\System32` o `/etc`), pudiendo consultar ficheros confidenciales del sistema operativo.
 
 - Para impedirlo, se aplica el mecanismo de **enjaulado** (*chroot jail* / *User Isolation*):
