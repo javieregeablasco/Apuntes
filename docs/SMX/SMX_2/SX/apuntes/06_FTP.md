@@ -1791,9 +1791,83 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
     ==Realizar captura de pantalla==
     ![img](./img_6/img-6-54.png)
 
+## HASTA AQUI
+## HASTA AQUI
+## HASTA AQUI
+## HASTA AQUI
+
+### 5.4 RA3-CEfg - Pruebas de conexión con clientes (CLI y GUI)
+
+- Ya hemos estado usando clientes de línea de comandos (`ftp.exe` y `curl.exe`) para probar el servicio FTP así que nos centraremos en las pruebas con clientes gráficos (GUI).
+- Existen muchos clientes FTP de escritorio, tanto gratuitos como comerciales. Algunos ejemplos son:
+
+    1. **FileZilla** (Windows, Linux, macOS): Cliente FTP/SFTP muy popular y fácil de usar.
+    1. **WinSCP** (Windows): Cliente SFTP y SCP con interfaz gráfica.
+    1. **Cyberduck** (Windows, macOS): Cliente FTP/SFTP con soporte para servicios en la nube.
+    1. **Transmit** (macOS): Cliente FTP/SFTP de pago con muchas funcionalidades.
+
+- En nuestro caso usaremos **WinSCP** para conectarnos al servidor FTP que hemos configurado.
+
+### 5.4.1 Descargar e instalacion de WinSCP
+
+- Nos conectaremos a nuestra instancia `Servidor_FTPSSH` y descargaremos el instalador de WinSCP desde su página oficial: [https://winscp.net/eng/download.php](https://winscp.net/eng/download.php) (13).
+
+- Una vez descargado, ejecutaremos el instalador y seleccioaremos las siguientes opciones:
+    1. Typical installation (Instalación típica) y Next.
+    1. User interface style: **Commander**.
+    1. En la última ventana deseleccionaremos **Open getting started page**.
+
+- Una vez lanzado, tendremos una interfaz similar a la siguiente:
+![img](./img_6/img-6-55.png){.marco .margintop10}
+
+### 5.4.2 Protoclos disponibles en WinSCP
+
+- Para el inicio de sesión encontraremos hasta 5 protocolos distintos de conexión.
+![img](./img_6/img-6-56.png){.marco .margintop10}
+
+!!! tip ":one: - SFTP (SSH File Transfer Protocol)"
+    - Protocolo de transferencia y gestión de archivos que funciona sobre SSH.
+    - Todo va cifrado (credenciales y datos), usa una sola conexión por el puerto 22 y permite autenticación por contraseña o clave SSH.
+    - Es la opción por defecto y la más recomendable cuando el servidor la ofrece.
+
+!!! tip ":two: - SCP (Secure Copy Protocol)"
+    - También funciona sobre SSH (puerto 22) y cifra todo, pero es más básico: está pensado para copiar archivos, con menos funciones de gestión que SFTP.
+    - Se considera un protocolo heredado, aunque sigue siendo útil en servidores que solo ofrecen acceso SSH.
+
+!!! tip ":three: - FTP (File Transfer Protocol)"
+    - El protocolo clásico para transferir archivos.
+    - Usa el puerto 21 para control y otra conexión distinta para los datos.
+    - Sin cifrado, las credenciales viajan en texto plano.
+    - WinSCP permite añadir TLS/SSL (FTPS explícito o implícito) para protegerlo.
+
+!!! tip ":four: - WebDAV (Web Distributed Authoring and Versioning)"
+    - Extensión de HTTP que permite gestionar archivos en un servidor web (crear, copiar, mover, borrar).
+    - Usa los puertos 80 (HTTP) o 443 (HTTPS, recomendable).
+    - Se usa en servicios como Nextcloud, ownCloud o SharePoint.
+
+!!! tip ":five: - Amazon S3 (Simple Storage Service)"
+    - No es un protocolo de transferencia clásico, sino el servicio de almacenamiento de objetos de Amazon, accesible mediante HTTPS (puerto 443).
+    - No se autentica con usuario y contraseña, sino con un *Access Key ID* y un *Secret Access Key*.
+    - Los archivos se guardan en *buckets*, no en un sistema de carpetas tradicional.
+
+!!! success "Tabla resumen"
+
+    | Protocolo | Base | Puerto por defecto | Cifrado | Autenticación | Uso típico |
+    |---|---|---|---|---|---|
+    | **SFTP** | SSH | 22 | Sí | Usuario/contraseña o clave SSH | Administración segura de servidores |
+    | **SCP** | SSH | 22 | Sí | Usuario/contraseña o clave SSH | Copia sencilla de archivos por SSH |
+    | **FTP** | FTP (opcional TLS/SSL) | 21 (o 990 en FTPS implícito) | No por defecto; sí con FTPS | Usuario/contraseña | Hosting web, servidores de archivos |
+    | **WebDAV** | HTTP/HTTPS | 80 / 443 | Solo con HTTPS | Usuario/contraseña | Nubes privadas, SharePoint, Nextcloud |
+    | **Amazon S3** | HTTPS (API de AWS) | 443 | Sí | Access Key + Secret Key | Almacenamiento en la nube de AWS |
+
+!!! info "Conceptos a recordar"
+    - SFTP y SCP comparten la base SSH
+    - FTP tiene su propia familia (con FTPS como versión cifrada)
+    - WebDAV y S3 se apoyan en HTTP/HTTPS para acceder a almacenamiento web o en la nube.
 
 
-### 5.4 RA3-CEe - Enjaulado de usuarios
+
+### 5.4 RA3-CE - Enjaulado de usuarios
 La debilidad es que **todos los usuarios aterrizan en la misma raíz** (`C:\FTP_Usuarios_SMX2\documentos`), sin una carpeta propia. Se ve así:
 
 ```powershell
@@ -1804,7 +1878,6 @@ curl.exe ftp://35.153.200.124/ --user anonymous:
 curl.exe ftp://35.153.200.124/ --user alumno_SMX2
 ```
 
-## HASTA AQUI
 
 Los dos comandos muestran el mismo contenido. El anónimo no debería ver nada fuera de `Public`, pero como `IUSR` necesita lectura sobre la raíz para poder iniciar sesión, **ve los nombres de todos los archivos y carpetas que cuelgan de ella**, incluidos los que sube `alumno_SMX2`.
 
@@ -1825,24 +1898,10 @@ Si hubiera un segundo usuario en `FTPUsuarios`, podría listar, descargar, sobre
 - No hay separación entre usuarios: todos ven la misma raíz y los mismos archivos.
 - El anónimo puede enumerar el contenido de la raíz, no solo `Public`.
 - Cualquier miembro del grupo puede modificar o borrar los archivos de los demás.
-### 5.4 RA3-CEfg - Pruebas de conexión con clientes (CLI y GUI)
 
 <!--
 
 ### 4.4 Tarea RA3-CEfg - Primer uso de clientes FTP
-
-#### 4.4.1 Cliente `ftp` de consola (CLI)
-
-==SEGUIR DESDE AQUI==
-
-!!! warning "Pasos a realizar cada vez que se cambie la IP pública de nuestra instancia `Servidor_FTPSSH`"
-    - Supongamos que, al iniciar de `laboratory, los servicios de AWS asignan a nuestra instancia la **IP pública: 54.162.150.29** .
-    - Abriremos una consola de `PowerShell` y ejecutaremos los siguientes comandos.
-
-    ```bash
-    # IP pública nueva (a nivel de sitio)
-    Set-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Filter "system.applicationHost/sites/site[@name='MiSitioFTP']/ftpServer/firewallSupport" -Name externalIp4Address -Value "203.0.113.10"
-    ```
 
 ## 5 - Gestión de usuarios, aislamiento, bastionado y auditoría
 
