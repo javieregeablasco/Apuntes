@@ -1791,12 +1791,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
     ==Realizar captura de pantalla==
     ![img](./img_6/img-6-54.png)
 
-## HASTA AQUI
-## HASTA AQUI
-## HASTA AQUI
-## HASTA AQUI
-
-### 5.4 RA3-CEfg - Pruebas de conexión con clientes (CLI y GUI)
+## 6 RA3-CEfg - Pruebas de conexión con clientes (CLI y GUI)
 
 - Ya hemos estado usando clientes de línea de comandos (`ftp.exe` y `curl.exe`) para probar el servicio FTP así que nos centraremos en las pruebas con clientes gráficos (GUI).
 - Existen muchos clientes FTP de escritorio, tanto gratuitos como comerciales. Algunos ejemplos son:
@@ -1808,7 +1803,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 
 - En nuestro caso usaremos **WinSCP** para conectarnos al servidor FTP que hemos configurado.
 
-### 5.4.1 Descargar e instalacion de WinSCP
+### 6.1 Descargar e instalacion de WinSCP
 
 - Nos conectaremos a nuestra instancia `Servidor_FTPSSH` y descargaremos el instalador de WinSCP desde su página oficial: [https://winscp.net/eng/download.php](https://winscp.net/eng/download.php) (13).
 
@@ -1820,7 +1815,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 - Una vez lanzado, tendremos una interfaz similar a la siguiente:
 ![img](./img_6/img-6-55.png){.marco .margintop10}
 
-### 5.4.2 Protoclos disponibles en WinSCP
+### 6.2 Protocolos disponibles en WinSCP
 
 - Para el inicio de sesión encontraremos hasta 5 protocolos distintos de conexión.
 ![img](./img_6/img-6-56.png){.marco .margintop10}
@@ -1865,7 +1860,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
     - FTP tiene su propia familia (con FTPS como versión cifrada)
     - WebDAV y S3 se apoyan en HTTP/HTTPS para acceder a almacenamiento web o en la nube.
 
-### 5.4.3 Conexión al servidor FTP en `Servidor_VSFTPD`
+### 6.3 Conexión al servidor FTP en `Servidor_VSFTPD`
 
 !!! warning "IP pública cambiante (AWS)"
     - Como ya hemos dicho, las IPs públicas de nuestras instancias cambian cada vez que se inicia el `laboratory` de AWS.
@@ -1883,7 +1878,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 ![img](./img_6/img-6-60.png){.margintop10 .marginbottom20}
 ![img](./img_6/img-6-60.png)
 
-### 5.4.4 Limitaciones de la configuración actual
+### 6.4 Limitaciones de la configuración actual
 
 - Después de la conexión no cifrada, veremos otro problema: El usuario puede ver navegar a través del sistema de carpetas del ordenador servidor.
 ![img](./img_6/img-6-61.png)
@@ -1893,7 +1888,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 - Como es evidente, tendremos que corregir estos 2 problemas en la siguiente tarea: **enjaular a los usuarios** y **activar FTPS**.
 - Otro problema que también tendremos que corregir será establecer límites de velocidad de subida y bajada para los usuarios anónimos y locales así como la capacidad de almacenamiento de los diferentes usuarios o grupos de usuarios.
 
-### 5.4.5 Entrega de la tarea
+### 6.5 Entrega de la tarea
 
 !!! warning "Entrega de la tarea"
 
@@ -1904,7 +1899,12 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
     - A partir del momento de apertura de la tarea, dispondréis de **2 semanas** para subir vuestros trabajos.
     - Pasado ese tiempo la tarea se cerrará y ya no será posible subir vuestras respuestas.
 
-## 5.5 Bastionado de servicios FTP y auditoría de accesos 
+## HASTA AQUI
+## HASTA AQUI
+## HASTA AQUI
+## HASTA AQUI
+
+## 7 - Bastionado de servicios FTP y auditoría de accesos
 
 - Enjaulado de usuarios
 La debilidad es que **todos los usuarios aterrizan en la misma raíz** (`C:\FTP_Usuarios_SMX2\documentos`), sin una carpeta propia. Se ve así:
