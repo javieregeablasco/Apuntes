@@ -1900,7 +1900,10 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 ==Realizar captura de pantalla==  
 ![img](./img_6/img-6-63.png){.margintop10 .marginbottom20}
 
-- Como es evidente, tendremos que corregir estos 2 problemas en la siguiente tarea: **enjaular a los usuarios** y **activar FTPS**.
+- Como es evidente, tendremos que corregir estos 2 problemas en la siguiente tarea:
+    1. **Enjaular a los usuarios**.
+    1. **Activar FTPS**.
+
 - Otro problema que también tendremos que corregir será establecer límites de velocidad de subida y bajada para los usuarios anónimos y locales así como la capacidad de almacenamiento de los diferentes usuarios o grupos de usuarios.
 
 ### 6.5 Entrega de la tarea
