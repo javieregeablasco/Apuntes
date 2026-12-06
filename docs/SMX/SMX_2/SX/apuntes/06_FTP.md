@@ -1887,7 +1887,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 
 - La única configuración de conexión funcional es **la conexión FTP sin cifrado**.
 ![img](./img_6/img-6-60.png){.margintop10 .marginbottom20}
-![img](./img_6/img-6-61.png)
+![img](./img_6/img-6-61.png){}
 
 ### 6.4 Limitaciones de la configuración actual
 
