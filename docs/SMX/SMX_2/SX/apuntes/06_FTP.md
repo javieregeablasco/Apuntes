@@ -122,7 +122,7 @@ La gran particularidad de FTP frente a casi todos los demás protocolos de red (
 !!! question "💡 ¿Por qué FTP desacopló el control de los datos?"
     - Este diseño permite al cliente enviar órdenes de interrupción (como el comando `ABOR` para abortar una descarga) a través del canal de control mientras un archivo enorme se está descargando por el canal de datos, sin tener que esperar a que termine de llegar la totalidad del flujo de bytes.
 
-### 2.2 Tipos de datos: ASCII vs Binario
+### 2.2 Tipos de datos ASCII vs Binario
 
 - El RFC 959 contempla distintos modos de interpretar la información transmitida a través del canal de datos.
 - Su correcta elección permitirá evitar la corrupción irreversible de los ficheros transferidos, especialmente cuando se trabaja con sistemas operativos heterogéneos (Windows, Linux, macOS):
@@ -216,7 +216,7 @@ Las órdenes que viajan por el canal de control son palabras mnemotécnicas de 3
 El segundo dígito indica la categoría: `x0x` sintaxis, `x1x` información, `x2x` conexiones, `x3x` autenticación y `x5x` sistema de ficheros.
 
 | Código | Significado canónico del RFC 959 | Contexto habitual en el laboratorio y producción |
-|:-:|---|---|
+|:-:|---||
 | `125` | *Data connection already open; transfer starting.* | Variante de `150` cuando el canal de datos ya estaba abierto. |
 | `150` | *File status okay; about to open data connection.* | Notificación previa al inicio del flujo de datos en operaciones `LIST`, `RETR` o `STOR`. |
 | `200` | *Command okay.* | La orden solicitada (por ejemplo, `TYPE I` o `PORT`) se ha procesado con éxito. |
@@ -403,15 +403,17 @@ Hasta ahora hemos visto cómo el servidor identifica al usuario. Pero el **clien
 #### 3.6.1 En SSH/SFTP: la huella de la clave del servidor
 
 1. En la **primera conexión**, el cliente muestra un aviso como este:
-    ```text
-    The authenticity of host '203.0.113.10' can't be established.
-    ED25519 key fingerprint is SHA256:3b0kR...q9Yw.
-    Are you sure you want to continue connecting (yes/no/[fingerprint])?
-    ```
+       ```text
+       The authenticity of host '203.0.113.10' can't be established.
+       ED25519 key fingerprint is SHA256:3b0kR...q9Yw.
+       Are you sure you want to continue connecting (yes/no/[fingerprint])?
+       ```
+
 1. El administrador debería **comparar esa huella con la real** del servidor, que se obtiene en el propio servidor con:
-    ```bash
-    ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
-    ```
+       ```bash
+       ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+       ```
+
 1. Al aceptar, la clave se guarda en `~/.ssh/known_hosts` del cliente.
 1. En conexiones posteriores, si la clave **cambia**, el cliente muestra `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!` y se niega a conectar. Puede ser una reinstalación legítima del servidor... o un ataque. Si es legítimo, se elimina la entrada antigua con `ssh-keygen -R servidor`.
 
@@ -525,17 +527,17 @@ Antes de configurar los servicios en la máquina, debemos configurar el **Securi
 1. Para instalar el rol FTP (IIS) ejecutaremos los siguientes comandos:
 
     !!! warning "No ejecutar los comandos si ya habeís instalado los roles en el punto anterior."
-    ```powershell
-    Install-WindowsFeature -Name Web-Server, Web-Ftp-Server, Web-Ftp-Service, Web-Ftp-Ext, Web-Mgmt-Console
-    ```
+       ```powershell
+       Install-WindowsFeature -Name Web-Server, Web-Ftp-Server, Web-Ftp-Service, Web-Ftp-Ext, Web-Mgmt-Console
+       ```
 
 ##### 4.3.1.6 Comprobar los servicios
 
 - Para comprobar que los servicios se han instalado correctamente, ejecutaremos el siguiente comando.
 
-    ```powershell
-    Get-WindowsFeature Web-Ftp*
-    ```
+       ```powershell
+       Get-WindowsFeature Web-Ftp*
+       ```
 
     ==Realizar captura de pantalla==  
     ![Instalación completada con éxito de IIS y FTP Server](./img_6/img-6-10.png){.margintop10 .marginbottom20}
@@ -544,60 +546,60 @@ Antes de configurar los servicios en la máquina, debemos configurar el **Securi
 
 - En las imágenes oficiales de Windows Server proporcionadas por Amazon Web Services (AWS EC2), la característica de **OpenSSH Server** ya viene preinstalada en el sistema como característica opcional (**Optional feature**), por lo que únicamente es necesario verificar su presencia e iniciar su servicio.
 
-!!! tip "Comprobación gráfica mediante Configuración:"
-    1. Pulsar el botón **Inicio** de Windows → hacer clic en **Settings**.
-    1. Ir a **System** → **Optional features**.
-    1. En la sección **Added features** (Características añadidas), escribir `ssh` en el filtro de búsqueda.
-    1. Comprobar que **OpenSSH Server** figura ya como instalado (la casilla de selección solo sirve si deseamos desinstalar el servicio).
-    1. Pulsar **Close** para cerrar la ventana.  
-    ==Realizar captura de pantalla==
-    ![Comprobación de OpenSSH Server preinstalado en Optional features](./img_6/14_openssh_server_optional_features.png){.marco .leftcincocero .margintop10 .marginbottom20 }
+    !!! tip "Comprobación gráfica mediante Configuración:"
+        1. Pulsar el botón **Inicio** de Windows → hacer clic en **Settings**.
+        1. Ir a **System** → **Optional features**.
+        1. En la sección **Added features** (Características añadidas), escribir `ssh` en el filtro de búsqueda.
+        1. Comprobar que **OpenSSH Server** figura ya como instalado (la casilla de selección solo sirve si deseamos desinstalar el servicio).
+        1. Pulsar **Close** para cerrar la ventana.  
+        ==Realizar captura de pantalla==
+        ![Comprobación de OpenSSH Server preinstalado en Optional features](./img_6/14_openssh_server_optional_features.png){.marco .leftcincocero .margintop10 .marginbottom20 }
 
-!!! tip "Inicio y arranque del servicio OpenSSH (Consola gráfica de Servicios):"
-    1. Pulsar `Windows + R`, escribir `services.msc` y pulsar Enter (o desde **Server Manager** -> menú superior **Tools** -> **Services**).
-    1. Localizar en la lista el servicio **OpenSSH SSH Server**.
-    1. Hacer clic derecho sobre él → ir a **Properties**.
-        1. Cambiar el **Tipo de inicio** (**Startup type**) a **Automático** (**Automatic**).
-        1. Pulsar en el botón **Iniciar** (**Start**).
-        1. Pulsar **OK**.  
-    ==Realizar captura de pantalla==
-    ![Servicio OpenSSH SSH Server en ejecución y en inicio automático](./img_6/15_servicio_openssh_running.png){.marco .cien .margintop10 .marginbottom20}
+    !!! tip "Inicio y arranque del servicio OpenSSH (Consola gráfica de Servicios):"
+        1. Pulsar `Windows + R`, escribir `services.msc` y pulsar Enter (o desde **Server Manager** -> menú superior **Tools** -> **Services**).
+        1. Localizar en la lista el servicio **OpenSSH SSH Server**.
+        1. Hacer clic derecho sobre él → ir a **Properties**.
+            1. Cambiar el **Tipo de inicio** (**Startup type**) a **Automático** (**Automatic**).
+            1. Pulsar en el botón **Iniciar** (**Start**).
+            1. Pulsar **OK**.  
+        ==Realizar captura de pantalla==
+        ![Servicio OpenSSH SSH Server en ejecución y en inicio automático](./img_6/15_servicio_openssh_running.png){.marco .cien .margintop10 .marginbottom20}
 
-!!! abstract "Alternativa por PowerShell"
-    - Abrir una consola de **PowerShell como Administrador** y ejecutar:  
-    ```powershell
-    Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
-    Start-Service sshd
-    Set-Service -Name sshd -StartupType Automatic
-    ```
+    !!! abstract "Alternativa por PowerShell"
+        - Abrir una consola de **PowerShell como Administrador** y ejecutar:  
+        ```powershell
+        Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+        Start-Service sshd
+        Set-Service -Name sshd -StartupType Automatic
+        ```
 
 - Normalmente la habilitación de OpenSSH crea una regla en el firewall de windows. Verificaremos si esa regla existe con:
-    ```powershell
-    Get-NetFirewallRule -Name *ssh*
-    ```
+       ```powershell
+       Get-NetFirewallRule -Name *ssh*
+       ```
     ==Realizar captura de pantalla==
-    ![img](./img_6/img-6-18.png){.marco .cien .margintop10 .marginbottom20}
+    ![img](./img_6/img-6-18.png){ .cien  .marginbottom20}
 
 - Si no aparece la regla, la crearemos con:
-    ```powershell
-    New-NetFirewallRule -Name sshd -DisplayName "OpenSSH Server (sshd)" -Enabled True -Direction Inbound -Protocol TCP -Action Allow -LocalPort 22
-    ```
+       ```powershell
+       New-NetFirewallRule -Name sshd -DisplayName "OpenSSH Server (sshd)" -Enabled True -Direction Inbound -Protocol TCP -Action Allow -LocalPort 22
+       ```
 
 ##### 4.3.1.8 Crear un usuario local y la estructura de carpetas
 
 - Previamente crearemos un usuario y su contraseña con los siguiente comandos.
 - Luego crearemos una carpeta raíz, que es la que se publicará por FTP.
 
-    ```bash
-    # Crear y almacenar la contraseña de forma segura 
-    $pwd = Read-Host -AsSecureString "Contrasenya"
+       ```bash
+       # Crear y almacenar la contraseña de forma segura 
+       $pwd = Read-Host -AsSecureString "Contrasenya"
 
-    # Agregar el usuario local con la contraseña y que no caduque
-    New-LocalUser -Name "usuario" -Password $pwd -PasswordNeverExpires
-    
-    # Asignar una carpeta al usuario (C:\FTP_raiz\documentos) y crearla si no existe
-    New-Item -ItemType Directory -Path C:\FTP_raiz\documentos -Force
-    ```
+       # Agregar el usuario local con la contraseña y que no caduque
+       New-LocalUser -Name "usuario" -Password $pwd -PasswordNeverExpires
+
+       # Asignar una carpeta al usuario (C:\FTP_raiz\documentos) y crearla si no existe
+       New-Item -ItemType Directory -Path C:\FTP_raiz\documentos -Force
+       ```
 
 ##### 4.3.1.9 Permisos NTFS
 
@@ -606,58 +608,58 @@ Antes de configurar los servicios en la máquina, debemos configurar el **Securi
     1. **Reglas de autorización de FTP (en IIS)**: "¿puede este usuario leer/escribir por FTP?"
     1. **Permisos NTFS (en el disco)**: "¿puede este usuario leer/escribir en esta carpeta de Windows?"
 
-==Realizar captura de pantalla==
-```bash
-icacls C:\FTP_raiz /grant "usuario:(OI)(CI)M"
-```
+    ==Realizar captura de pantalla==
+       ```bash
+       icacls C:\FTP_raiz /grant "usuario:(OI)(CI)M"
+       ```
 
-!!! info "Explicación del comando"
-    |Parte|Significado|
-    |||
-    |usuario|Usuario al que se da el permiso|
-    |M|Modify: leer, escribir, modificar y borrar|
-    |(OI)|Object Inherit: lo heredan los archivos de dentro|
-    |(CI)|Container Inherit: lo heredan las subcarpetas|
+    !!! info "Explicación del comando"
+        |Parte|Significado|
+        |||
+        |usuario|Usuario al que se da el permiso|
+        |M|Modify: leer, escribir, modificar y borrar|
+        |(OI)|Object Inherit: lo heredan los archivos de dentro|
+        |(CI)|Container Inherit: lo heredan las subcarpetas|
 
 ##### 4.3.1.10 Crear el sitio FTP
 
 - Creamos el sitio FTP en IIS para poder acceder a él mediante el servicio FTP.
 
-==Realizar captura de pantalla==
-```bash
-# 1. Cargar el módulo de administración de IIS
-Import-Module WebAdministration
-# 2. Crear el sitio FTP
-New-WebFtpSite -Name "MiSitioFTP" -Port 21 -PhysicalPath "C:\FTP_raiz" -Force
-```
+    ==Realizar captura de pantalla==
+       ```bash
+       # 1. Cargar el módulo de administración de IIS
+       Import-Module WebAdministration
+       # 2. Crear el sitio FTP
+       New-WebFtpSite -Name "MiSitioFTP" -Port 21 -PhysicalPath "C:\FTP_raiz" -Force
+       ```
 
 ##### 4.3.1.11 Autenticación y SSL
 
 - Configuramos cómo se identifican los usuarios en el sitio FTP (activando la autenticación básica con usuario y contraseña y desactivando el acceso anónimo)
 - También se dejará **el cifrado SSL/TLS como opcional**, para que clientes sencillos como ftp.exe puedan conectarse sin cifrar.
 
-```bash
-# Cargar el módulo de administración de IIS
-Import-Module WebAdministration
-
-# Configurar la autenticación básica de usuario
-Set-ItemProperty "IIS:\Sites\MiSitioFTP" -Name ftpServer.security.authentication.basicAuthentication.enabled -Value $true
-
-# Configurar la autenticación anónima (desactivada) 
-Set-ItemProperty "IIS:\Sites\MiSitioFTP" -Name ftpServer.security.authentication.anonymousAuthentication.enabled -Value $false
-
-# Configurar el cifrado SSL/TLS como opcional
-Set-ItemProperty "IIS:\Sites\MiSitioFTP" -Name ftpServer.security.ssl.controlChannelPolicy -Value 0
-Set-ItemProperty "IIS:\Sites\MiSitioFTP" -Name ftpServer.security.ssl.dataChannelPolicy -Value 0
-```
+       ```bash
+       # Cargar el módulo de administración de IIS
+       Import-Module WebAdministration
+       
+       # Configurar la autenticación básica de usuario
+       Set-ItemProperty "IIS:\Sites\MiSitioFTP" -Name ftpServer.security.authentication.basicAuthentication.enabled -Value $true
+       
+       # Configurar la autenticación anónima (desactivada) 
+       Set-ItemProperty "IIS:\Sites\MiSitioFTP" -Name ftpServer.security.authentication.anonymousAuthentication.enabled -Value $false
+       
+       # Configurar el cifrado SSL/TLS como opcional
+       Set-ItemProperty "IIS:\Sites\MiSitioFTP" -Name ftpServer.security.ssl.controlChannelPolicy -Value 0
+       Set-ItemProperty "IIS:\Sites\MiSitioFTP" -Name ftpServer.security.ssl.dataChannelPolicy -Value 0
+       ```
 
 ##### 4.3.1.12 Autorización (lectura y escritura para el usuario)
 
 - Configuramos los permisos de acceso al sitio FTP para el usuario creado previamente, permitiendo lectura y escritura.
 
-```powershell
-Add-WebConfiguration "/system.ftpServer/security/authorization" -Value @{accessType="Allow"; users="usuario"; permissions=3} -PSPath IIS:\ -Location "MiSitioFTP"
-```
+       ```powershell
+       Add-WebConfiguration "/system.ftpServer/security/authorization" -Value @{accessType="Allow"; users="usuario"; permissions=3} -PSPath IIS:\ -Location "MiSitioFTP"
+       ```
 
 ##### 4.3.1.13 Modo pasivo (rango y IP externa)
 
@@ -665,44 +667,44 @@ Add-WebConfiguration "/system.ftpServer/security/authorization" -Value @{accessT
 - Los 2 primeros comandos definirán los puertos que usará el servicio FTP, para el canal de datos (50000-50100).
 - El tercero indicará la IP pública con la que el servidor se anunciará a los clientes en modo pasivo.
 
-```powershell
-# 1. Cargar el módulo de administración de IIS
-Import-Module WebAdministration
-
-# 2. Rango de puertos pasivos del canal de datos (global)
-Set-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Filter "system.ftpServer/firewallSupport" -Name lowDataChannelPort -Value 50000
-Set-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Filter "system.ftpServer/firewallSupport" -Name highDataChannelPort -Value 50100
-
-# 3. IP pública que se anunciará a los clientes en modo pasivo (por sitio)
-Set-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Filter "/system.applicationHost/sites/site[@name='MiSitioFTP']/ftpServer/firewallSupport" -Name externalIp4Address -Value "3.88.4.151"
-
-# 5. Reiniciar el servicio FTP para aplicar los cambios
-Restart-Service ftpsvc
-```
+       ```powershell
+       # 1. Cargar el módulo de administración de IIS
+       Import-Module WebAdministration
+       
+       # 2. Rango de puertos pasivos del canal de datos (global)
+       Set-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Filter "system.ftpServer/firewallSupport" -Name lowDataChannelPort -Value 50000
+       Set-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Filter "system.ftpServer/firewallSupport" -Name highDataChannelPort -Value 50100
+       
+       # 3. IP pública que se anunciará a los clientes en modo pasivo (por sitio)
+       Set-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Filter "/system.applicationHost/sites/site[@name='MiSitioFTP']/ftpServer/firewallSupport" -Name externalIp4Address     -Value "3.88.4.151"
+       
+       # 5. Reiniciar el servicio FTP para aplicar los cambios
+       Restart-Service ftpsvc
+       ```
 
 ##### 4.3.1.14 Firewall de Windows
 
 - Definiremos las reglas de firewall de windows para el servicio FTP.
 
-```powershell
-# Abrir el el puerto de control 21 en el firewall de Windows
-New-NetFirewallRule -DisplayName "FTP 21" -Direction Inbound -Protocol TCP -LocalPort 21 -Action Allow
-# Abrir el rango pasivo en el firewall de Windows
-New-NetFirewallRule -DisplayName "FTP pasivo" -Direction Inbound -Protocol TCP -LocalPort 50000-50100 -Action Allow
-# Reiniciar el servicio FTP para aplicar los cambios
-Restart-Service ftpsvc
-```
+       ```powershell
+       # Abrir el el puerto de control 21 en el firewall de Windows
+       New-NetFirewallRule -DisplayName "FTP 21" -Direction Inbound -Protocol TCP -LocalPort 21 -Action Allow
+       # Abrir el rango pasivo en el firewall de Windows
+       New-NetFirewallRule -DisplayName "FTP pasivo" -Direction Inbound -Protocol TCP -LocalPort 50000-50100 -Action Allow
+       # Reiniciar el servicio FTP para aplicar los cambios
+       Restart-Service ftpsvc
+       ```
 
 ##### 4.3.1.15 Arrancar y verificar
 
 - Finalmente arrancaremos el servicio y comprobaremos si está operativo.
 
-==Realizar captura de pantalla==
-```powershell
-Restart-Service ftpsvc
-Get-Website
-Get-Service ftpsvc
-```
+    ==Realizar captura de pantalla==
+       ```powershell
+       Restart-Service ftpsvc
+       Get-Website
+       Get-Service ftpsvc
+       ```
 
 ##### 4.3.1.16 Primeras pruebas de conexión
 
@@ -796,15 +798,15 @@ Get-Service ftpsvc
 
 1. Para instalar el servicio ejecutaremos los siguientes comandos
 
-    ```bash
-    sudo apt update
-    sudo apt upgrade -y
-    sudo apt install vsftpd
-    sudo systemctl enable --now vsftpd
-    sudo systemctl status vsftpd
-    sudo ufw allow 21/tcp
-    sudo ufw allow 50000:50100/tcp
-    ```
+       ```bash
+       sudo apt update
+       sudo apt upgrade -y
+       sudo apt install vsftpd
+       sudo systemctl enable --now vsftpd
+       sudo systemctl status vsftpd
+       sudo ufw allow 21/tcp
+       sudo ufw allow 50000:50100/tcp
+       ```
 
     !!! tip "Explicación de los comandos"
         1. `sudo apt install vsftpd`→ Instala vsftpd (Very Secure FTP Daemon).
@@ -854,43 +856,45 @@ Get-Service ftpsvc
     - Para activar **FTPS explícito** debemos generar **un certificado** y añadir estas directivas al archivo `/etc/vsftpd.conf`:
 
     - Generar un certificado.
-    ```bash
-    sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
-    -keyout /etc/ssl/private/vsftpd.key -out /etc/ssl/certs/vsftpd.pem
-    ```
+
+           ```bash
+           sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+           -keyout /etc/ssl/private/vsftpd.key -out /etc/ssl/certs/vsftpd.pem
+           ```
 
         ==Realizar captura de pantalla==
             ![img](./img_6/img-6-14.png){ .cien .margintop10 .marginbottom20}
 
     - Añadir / modificar las siguientes directivas del archivo `/etc/vsftpd.conf`.
-    ```ini
-    ssl_enable=YES
-    rsa_cert_file=/etc/ssl/certs/vsftpd.pem
-    rsa_private_key_file=/etc/ssl/private/vsftpd.key
-    force_local_logins_ssl=YES
-    force_local_data_ssl=YES
-    ssl_tlsv1=NO
-    ssl_sslv2=NO
-    ssl_sslv3=NO
-    require_ssl_reuse=NO
-    ```
+
+            ```ini
+            ssl_enable=YES
+            rsa_cert_file=/etc/ssl/certs/vsftpd.pem
+            rsa_private_key_file=/etc/ssl/private/vsftpd.key
+            force_local_logins_ssl=YES
+            force_local_data_ssl=YES
+            ssl_tlsv1=NO
+            ssl_sslv2=NO
+            ssl_sslv3=NO
+            require_ssl_reuse=NO
+            ```
 
 1. Reiniciar el servicio y comprobar su estado.
     - Reinciaremos y comprobaremos el servicio con:
-    ```bash
-    sudo systemctl restart vsftpd
-    sudo systemctl status vsftpd
-    ```
+            ```bash
+            sudo systemctl restart vsftpd
+            sudo systemctl status vsftpd
+            ```
         ==Realizar captura de pantalla==
             ![img](./img_6/img-6-15.png){ .cien .margintop10 .marginbottom20}
 
-    !!! tip "Error típico con FileZilla"
-        Si FileZilla muestra `522 SSL connection failed; session reuse required`, añadir `require_ssl_reuse=NO` y reiniciar vsftpd.
+        !!! tip "Error típico con FileZilla"
+            Si FileZilla muestra `522 SSL connection failed; session reuse required`, añadir `require_ssl_reuse=NO` y reiniciar vsftpd.
 
     - Si hay errores visualizaremos el `log` con:
-    ```bash
-    sudo journalctl -xeu vsftpd --no-pager | tail -20
-    ```
+            ```bash
+            sudo journalctl -xeu vsftpd --no-pager | tail -20
+            ```
         ![img](./img_6/img-6-16.png){ .cien .marginbottom20}
 
 ##### 4.3.2.4 Instalación de OpenSSH Server
@@ -899,11 +903,11 @@ Get-Service ftpsvc
     En Debian y Ubuntu el servicio se llama `ssh`. En Red Hat y derivadas se llama `sshd`.
 
 - Para instalar OpenSSH ejecutaremos los siguientes comandos:
-    ```bash
-    sudo apt install openssh-server
-    sudo systemctl enable --now ssh
-    sudo ufw allow 22/tcp
-    ```
+        ```bash
+        sudo apt install openssh-server
+        sudo systemctl enable --now ssh
+        sudo ufw allow 22/tcp
+        ```
 
     ==Realizar captura de pantalla==
         ![img](./img_6/img-6-17.png){ .cien .margintop10 .marginbottom20}
@@ -915,13 +919,13 @@ Get-Service ftpsvc
 - Previamente crearemos un usuario y su contraseña con los siguientes comandos.
 - Luego crearemos una carpeta raíz, que es la que se publicará por FTP.
 
-    ```bash
-    # Crear el usuario (pedirá la contraseña de forma interactiva)
-    sudo adduser usuario
+        ```bash
+        # Crear el usuario (pedirá la contraseña de forma interactiva)
+        sudo adduser usuario
 
-    # Crear la carpeta raíz FTP y la subcarpeta de trabajo (si no existen)
-    sudo mkdir -p /home/usuario/ftp/documentos
-    ```
+        # Crear la carpeta raíz FTP y la subcarpeta de trabajo (si no existen)
+        sudo mkdir -p /home/usuario/ftp/documentos
+        ```
 
 ##### 4.3.2.6 Permisos del sistema de archivos
 
@@ -931,26 +935,26 @@ Get-Service ftpsvc
     1. La subcarpeta `documentos` sí será **escribible** por el usuario.
 
     ==Realizar captura de pantalla==
-    ```bash
-    # Raíz de la jaula: sin permiso de escritura
-    sudo chown nobody:nogroup /home/usuario/ftp
-    sudo chmod a-w /home/usuario/ftp
+        ```bash
+        # Raíz de la jaula: sin permiso de escritura
+        sudo chown nobody:nogroup /home/usuario/ftp
+        sudo chmod a-w /home/usuario/ftp
 
-    # Subcarpeta de trabajo: el usuario puede leer y escribir
-    sudo chown usuario:usuario /home/usuario/ftp/documentos
+        # Subcarpeta de trabajo: el usuario puede leer y escribir
+        sudo chown usuario:usuario /home/usuario/ftp/documentos
 
-    # Archivo de prueba para verificar la descarga
-    echo "Hola FTP" | sudo tee /home/usuario/ftp/documentos/documento.txt
-    sudo ls /home/usuario/ftp/documentos/
-    ```
+        # Archivo de prueba para verificar la descarga
+        echo "Hola FTP" | sudo tee /home/usuario/ftp/documentos/documento.txt
+        sudo ls /home/usuario/ftp/documentos/
+        ```
 
-!!! info "Explicación de los comandos"
-    |Parte|Significado|
-    |||
-    |chown nobody:nogroup|Cambia el propietario y el grupo de la carpeta (usuario sin privilegios)|
-    |chmod a-w|Quita el permiso de escritura (**w**) a todos (**a**ll)|
-    |chown usuario:usuario|Da la propiedad de la carpeta al usuario FTP|
-    |tee|Escribe el texto en un archivo (necesario con `sudo` en lugar de `>`)|
+    !!! info "Explicación de los comandos"
+        |Parte|Significado|
+        |||
+        |chown nobody:nogroup|Cambia el propietario y el grupo de la carpeta (usuario sin privilegios)|
+        |chmod a-w|Quita el permiso de escritura (**w**) a todos (**a**ll)|
+        |chown usuario:usuario|Da la propiedad de la carpeta al usuario FTP|
+        |tee|Escribe el texto en un archivo (necesario con `sudo` en lugar de `>`)|
 
 - Listado de archivos creados dentro del directorio `/home/usuario/ftp/documentos/`  
 ==Realizar captura de pantalla==
@@ -963,53 +967,56 @@ Get-Service ftpsvc
     1. Se **activan los usuarios locales** (usuario y contraseña del sistema) con permiso de escritura.
     1. Se **enjaula** a cada usuario en su carpeta.
 - También se dejará **el cifrado SSL/TLS desactivado**, para que clientes sencillos como ftp.exe puedan conectarse sin cifrar.
+
 - Hacemos una copia de seguridad del archivo original y creamos uno nuevo. Aquí también se incluye la configuración del modo pasivo (ver apartado siguiente).
-    ```bash
-    # Copia de seguridad de la configuración original
-    sudo cp /etc/vsftpd.conf /etc/vsftpd.conf.bak
-    ```
-- Comprobamos que las siguientes directivas existen
-    ```bash
-    # Nueva configuración
-    # --- Básico ---
-    listen=YES
-    listen_ipv6=NO
-    use_localtime=YES
-    xferlog_enable=YES
-    connect_from_port_20=YES
-    dirmessage_enable=YES
 
-    # --- Autenticación ---
-    anonymous_enable=NO
-    local_enable=YES
-    write_enable=YES
-    local_umask=022
-    pam_service_name=vsftpd
+        ```bash
+        # Copia de seguridad de la configuración original
+        sudo cp /etc/vsftpd.conf /etc/vsftpd.conf.bak
+        ```
+- Comprobamos que las siguientes directivas existen y sus valores son los correctos
 
-    # --- Jaula (chroot) ---
-    chroot_local_user=YES
-    local_root=/home/usuario/ftp
-    secure_chroot_dir=/var/run/vsftpd/empty
+        ```bash
+        # Nueva configuración
+        # --- Básico ---
+        listen=YES
+        listen_ipv6=NO
+        use_localtime=YES
+        xferlog_enable=YES
+        connect_from_port_20=YES
+        dirmessage_enable=YES
 
-    # --- SSL/TLS desactivado ---
-    ssl_enable=NO
+        # --- Autenticación ---
+        anonymous_enable=NO
+        local_enable=YES
+        write_enable=YES
+        local_umask=022
+        pam_service_name=vsftpd
 
-    # --- Modo pasivo ---
-    pasv_enable=YES
-    pasv_min_port=50000
-    pasv_max_port=50100
-    pasv_address=3.91.15.145
-    ```
+        # --- Jaula (chroot) ---
+        chroot_local_user=YES
+        local_root=/home/usuario/ftp
+        secure_chroot_dir=/var/run/vsftpd/empty
 
-!!! info "Explicación de los parámetros principales"
-    |Parámetro|Significado|
-    |||
-    |anonymous_enable=NO|Desactiva el acceso anónimo|
-    |local_enable=YES|Permite entrar con los usuarios locales del sistema|
-    |write_enable=YES|Permite escribir, crear y borrar archivos|
-    |chroot_local_user=YES|Encierra al usuario dentro de su carpeta|
-    |local_root|Carpeta que verá el usuario como `/`|
-    |ssl_enable=NO|Sin cifrado SSL/TLS|
+        # --- SSL/TLS desactivado ---
+        ssl_enable=NO
+
+        # --- Modo pasivo ---
+        pasv_enable=YES
+        pasv_min_port=50000
+        pasv_max_port=50100
+        pasv_address=3.91.15.145
+        ```
+
+    !!! info "Explicación de los parámetros principales"
+        |Parámetro|Significado|
+        |||
+        |anonymous_enable=NO|Desactiva el acceso anónimo|
+        |local_enable=YES|Permite entrar con los usuarios locales del sistema|
+        |write_enable=YES|Permite escribir, crear y borrar archivos|
+        |chroot_local_user=YES|Encierra al usuario dentro de su carpeta|
+        |local_root|Carpeta que verá el usuario como `/`|
+        |ssl_enable=NO|Sin cifrado SSL/TLS|
 
 ##### 4.3.2.8 Modo pasivo (rango y IP externa)
 
@@ -1029,10 +1036,10 @@ Get-Service ftpsvc
     ```
 
 - Después de reiniciar el servicio FTP comprobaremos su estado.
-    ```bash
-    # Comprobar estado
-    sudo systemctl status vsftpd
-    ```
+        ```bash
+        # Comprobar estado
+        sudo systemctl status vsftpd
+        ```
 
     ==Realizar captura de pantalla==
     ![img](./img_6/img-6-21.png)
@@ -1040,33 +1047,34 @@ Get-Service ftpsvc
 ##### 4.3.2.9 Firewall
 
 - Definiremos las reglas de firewall para el servicio FTP.
+
+       ```bash
+       # Abrir el puerto de control 21
+       sudo ufw allow 21/tcp
+       # Abrir el rango pasivo
+       sudo ufw allow 50000:50100/tcp
+       # Comprobar las reglas
+       sudo ufw status
+       ```
+
+    ==Realizar captura de pantalla==  
+    ![img](./img_6/img-6-22.png)
+
 - En Ubuntu el firewall es **ufw**, que suele venir **desactivado** por defecto. Si no está activo, estos comandos no tienen efecto, pero conviene dejarlos documentados.
 - En AWS, además, hay que abrir los mismos puertos en el **Security Group** de la instancia (TCP 21 y TCP 50000-50100).
-
-```bash
-# Abrir el puerto de control 21
-sudo ufw allow 21/tcp
-# Abrir el rango pasivo
-sudo ufw allow 50000:50100/tcp
-# Comprobar las reglas
-sudo ufw status
-```
-
-==Realizar captura de pantalla==  
-![img](./img_6/img-6-22.png)
 
 ##### 4.3.2.10 Arrancar y verificar
 
 - Finalmente reiniciaremos el servicio y comprobaremos si está operativo y escuchando en el puerto 21.
 
-```bash
-sudo systemctl restart vsftpd
-sudo systemctl status vsftpd
-sudo ss -tlnp | grep ':21'
-```
+       ```bash
+       sudo systemctl restart vsftpd
+       sudo systemctl status vsftpd
+       sudo ss -tlnp | grep ':21'
+       ```
 
-==Realizar captura de pantalla==
-![img](./img_6/img-6-23.png)
+    ==Realizar captura de pantalla==
+    ![img](./img_6/img-6-23.png)
 
 ##### 4.3.2.11 Primeras pruebas de conexión
 
@@ -1415,7 +1423,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 1. Como en IIS, en vsftpd un usuario necesita **dos permisos** para poder operar. El acceso efectivo es **la intersección** de ambos, es decir, el más restrictivo:
 
     | Capa | Dónde se configura | Qué controla |
-    |---|---|---|
+    |---|---||
     | **Configuración de vsftpd** | `/etc/vsftpd.conf` y `/etc/vsftpd.userlist` | Quién puede entrar al sitio (lista de usuarios) y si se permite escribir (`write_enable`) |
     | **Permisos del sistema de ficheros** | `chown` y `chmod` sobre la carpeta | Qué puede hacer la cuenta en las carpetas: lectura, escritura, etc. |
 
@@ -1609,7 +1617,6 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
     - Comentar las capturas de pantalla explicando el trabajo realizado para llegar a ese punto y el resultado obtenido.
     - A partir del momento de apertura de la tarea, dispondréis de **2 semanas** para subir vuestros trabajos.
     - Pasado ese tiempo la tarea se cerrará y ya no será posible subir vuestras respuestas.
-
 
 ### 5.3 RA3-CEd - Configuración del acceso anónimo
 
@@ -1816,7 +1823,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 
 ### 6.1 Descargar e instalacion de WinSCP
 
-- Nos conectaremos a nuestra instancia `Servidor_FTPSSH` y descargaremos el instalador de WinSCP desde su página oficial: [https://winscp.net/eng/download.php](https://winscp.net/eng/download.php) (13).
+- Nos conectaremos a nuestra instancia `Servidor_FTPSSH` y descargaremos el instalador de WinSCP desde su página oficial: [https://winscp.net/eng/download.php](https://winscp.net/eng/download.php).
 
 - Una vez descargado, ejecutaremos el instalador y seleccioaremos las siguientes opciones:
     1. Typical installation (Instalación típica) y Next.
@@ -1886,7 +1893,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 ![img](./img_6/img-6-59.png){.marco .leftcincocero .margintop10 .marginbottom20}
 
 - La única configuración de conexión funcional es **la conexión FTP sin cifrado**.
-![img](./img_6/img-6-60.png){.margintop10 .marginbottom20}
+![img](./img_6/img-6-60.png){.margintop10 .marginbottom20}  
 ==Realizar captura de pantalla==  
 ![img](./img_6/img-6-61.png){ .marginbottom20}
 ==Realizar captura de pantalla de una conexión anónima==
@@ -1917,7 +1924,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
     - A partir del momento de apertura de la tarea, dispondréis de **2 semanas** para subir vuestros trabajos.
     - Pasado ese tiempo la tarea se cerrará y ya no será posible subir vuestras respuestas.
 
-## 7 - Tarea RA3-CEe Bastionado de servicios FTP y auditoría de accesos
+## 7 - Tarea RA3-CEe - Bastionado de servicios FTP
 
 **Lista no exhaustiva de debilidades encontradas:**
 
@@ -1941,140 +1948,373 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 - Para impedirlo, se aplica el mecanismo de **enjaulado** (*chroot jail* / *User Isolation*):
 
 #### 7.1.1 Aislamiento de usuarios en Windows Server (IIS `LocalUser`)
-## HASTA AQUI
-## HASTA AQUI
-## HASTA AQUI
-## HASTA AQUI
 
-1. En el Administrador de IIS, la característica **Aislamiento de usuarios FTP** (*FTP User Isolation*) se configura seleccionando la opción **Directorio de nombre de usuario**.
-1. El servidor exige crear una estructura de carpetas estricta bajo la raíz del sitio FTP denominada `LocalUser`:
-    - `C:\inetpub\ftproot\LocalUser\<nombre_de_usuario>`: Cada usuario local autenticado es confinado automáticamente a su carpeta homónima. Desde su cliente FTP, esa carpeta aparecerá como la raíz `/`, sin permitirle ver ni acceder a las carpetas de otros compañeros ni al resto del disco duro.
-    - `C:\inetpub\ftproot\LocalUser\Public`: Carpeta compartida a la que son dirigidos los usuarios anónimos o no aislados.
+1. En el Administrador de IIS, *Sitio FTP → Aislamiento de usuarios FTP*, seleccionamos **Aislar usuarios → Directorio de nombre de usuario (deshabilitar directorios virtuales globales)**. El equivalente en PowerShell es:
 
-#### 4.2.1 Enjaulado en Linux con `vsftpd` (`chroot`)
+       ```powershell
+       # 1 = Importar el módulo de administración
+       Import-Module WebAdministration
+       # 2 = Directorio de nombre de usuario
+       Set-ItemProperty "IIS:\Sites\FTP-SMX2" -Name ftpServer.userIsolation.mode -Value "IsolateRootDirectoryOnly"
+       Restart-Service ftpsvc
+       ```
+
+    ==Realizar captura de pantalla==
+    ![img](./img_6/img-6-64.png){.marco .marginbottom20}
+
+1. El servidor exige una estructura de carpetas estricta bajo la raíz del sitio FTP (`C:\FTP_Usuarios_SMX2\documentos`), denominada `LocalUser`:
+
+    - `...\documentos\LocalUser\<nombre_de_usuario>`: cada usuario local autenticado queda confinado a su carpeta homónima. Desde el cliente FTP esa carpeta aparece como la raíz `/`, y no puede ver ni acceder a otras carpetas ni al resto del disco.
+    - `...\documentos\LocalUser\Public`: carpeta a la que se dirige a los usuarios **anónimos**, que también quedan confinados en ella.
+
+    !!! warning "Sin carpeta, no hay login"
+        - Si falta `LocalUser\<usuario>` (o `LocalUser\Public` para el anónimo), el login falla con `530 User cannot log in, home directory inaccessible`.
+
+1. **IIS aísla por usuario, no por grupo.** Como en esta práctica trabajamos con el grupo `FTPUsuarios`, cada miembro tendrá su carpeta de entrada vacía y, dentro, un **directorio virtual** que apunta a la carpeta compartida del grupo. Creamos la carpeta compartida y damos permiso NTFS al grupo:
+
+       ```powershell
+       New-Item -ItemType Directory -Path "C:\FTP_Usuarios_SMX2\grupo" -Force
+       icacls "C:\FTP_Usuarios_SMX2\grupo" /grant "FTPUsuarios:(OI)(CI)M"
+       ```
+
+1. Para **cada miembro** del grupo, creamos su carpeta de entrada y el directorio virtual:
+
+       ```powershell
+       New-Item -ItemType Directory -Path "C:\FTP_Usuarios_SMX2\documentos\LocalUser\alumno_SMX2" -Force
+       New-WebVirtualDirectory -Site "FTP-SMX2" -Name "LocalUser/alumno_SMX2/compartida" -PhysicalPath "C:\FTP_Usuarios_SMX2\grupo"
+       cmd /c mklink /J "C:\FTP_Usuarios_SMX2\documentos\LocalUser\alumno_SMX2\compartida" "C:\FTP_Usuarios_SMX2\grupo"
+       ```
+
+    !!! note "También se puede hacer de forma gráfica:"
+        - Clic derecho sobre el sitio → *Agregar directorio virtual* → alias `LocalUser/alumno_SMX2/compartida` → ruta física `C:\FTP_Usuarios_SMX2\grupo`.
+
+    !!! warning "Los directorios virtuales anteriores dejan de funcionar"
+        - Con este modo, los directorios virtuales colgados de la raíz del sitio no se aplican. **Deben colgar** de `LocalUser\<usuario>`.
+
+1. Preparamos la carpeta del **anónimo**: con el aislamiento activo ya no entra en la raíz, sino en `LocalUser\Public`.
+
+       ```powershell
+       New-Item -ItemType Directory -Path "C:\FTP_Usuarios_SMX2\documentos\LocalUser\Public" -Force
+       icacls "C:\FTP_Usuarios_SMX2\documentos\LocalUser\Public" /grant "IUSR:(OI)(CI)R"
+       ```
+
+    !!! note "La carpeta `Anonimous\Public` ya no se usa. Si queremos conservarla, crearemos un directorio virtual `LocalUser/Public` que apunte a ella."
+
+1. Estructura final de carpetas:
+
+    - `C:\FTP_Usuarios_SMX2\documentos\LocalUser\alumno_SMX2`: carpeta de entrada del usuario `alumno_SMX2`.
+    - `C:\FTP_Usuarios_SMX2\documentos\LocalUser\Public`: carpeta de entrada del anónimo.
+    - `C:\FTP_Usuarios_SMX2\grupo`: carpeta compartida por todos los miembros del grupo.
+    ==Realizar captura de pantalla==  
+    ![img](./img_6/img-6-65.png){.marco  }
+
+1. **Comprobación con curl.exe** desde otro equipo:
+
+    - Antes de nada crearemos varios archivos en las carpetas `/alumno_SMX2`, `/alumno_SMX2/compartida` y `/Public` para evidenciar el enjualado.
+
+          ```powershell
+          curl.exe -v ftp://204.236.207.87/ --user alumno_SMX2
+          curl.exe ftp://204.236.207.87/compartida/ --user alumno_SMX2
+          curl.exe ftp://204.236.207.87/ --user anonymous:
+          ```
+
+        ==Realizar captura de pantalla==  
+            ![img](./img_6/img-6-66.png){ .marginbottom20}
+
+    - Con `curl.exe -v`, el `PWD` responde `/` y no la ruta real del servidor: es la mejora respecto a la configuración sin enjaular.
+    - El segundo comando debe mostrar solo `compartida`, no el resto de la estructura.
+    - El anónimo debe ver solo el contenido de `Public`.
+
+    !!! note "Límite del enfoque por grupos"
+        - El aislamiento separa a los usuarios del resto del sistema, pero **no entre miembros del grupo**: todos comparten `compartida` y cada uno puede modificar o borrar los archivos de los demás.
+        - Para separar también a los miembros entre sí, hace falta una carpeta por usuario.
+
+1. **Comprobación con WinSCP** desde otro equipo:
+    - En este caso de nada servirá intentar subir carpetas. Nos quedaremos dentro de nuestra `jaula`.  
+    ==Realizar captura de pantalla==  
+    ![img](./img_6/img-6-67.png){.marginbottom20}
+    - Lo mismo para las conexiones anónimas.  
+    ==Realizar captura de pantalla==  
+    ![img](./img_6/img-6-68.png){.marginbottom20}
+
+#### 7.1.2 Enjaulado en Linux con `vsftpd` (`chroot`)
 
 1. **La directiva `chroot_local_user=YES`** instruye a `vsftpd` a realizar una llamada de sistema `chroot()`, convirtiendo el directorio asignado al usuario en su nueva raíz lógica del sistema de ficheros (`/`). Cualquier intento de subir a un nivel superior es bloqueado por el propio kernel.
-1. **La directiva `allow_writeable_chroot`:** Por motivos de seguridad estricta, `vsftpd` implementa una defensa contra vulnerabilidades conocidas de elevación de privilegios: 
-    - Si el directorio raíz donde queda confinado el usuario tiene permisos de escritura en Linux, el servidor aborta la conexión con el error:  
-    `500 OOPS: vsftpd: refusing to run with writable root inside chroot()`  
-    - Para resolverlo de forma segura en entornos docentes y productivos se habilita la directiva:
-    ```ini
-    allow_writeable_chroot=YES
-    ```
-    *(o alternativamente, se retiran los permisos de escritura del directorio raíz con `chmod a-w` y se crea una subcarpeta interna con permisos de escritura).*
 
+1. **Regla de la jaula:** la carpeta que actúa como raíz **no puede tener permiso de escritura** para el usuario. Si lo tiene, `vsftpd` aborta la conexión con el error:  
+   `500 OOPS: vsftpd: refusing to run with writable root inside chroot()`
 
-<!--
+    - La forma segura de resolverlo es quitar la escritura a la raíz de la jaula (propiedad de `root`) y dar permisos de escritura solo a una **subcarpeta interna**. Es el enfoque que usaremos.
+    - La directiva `allow_writeable_chroot=YES` permite saltarse la defensa, pero es **insegura**: no la usaremos.
 
+1. Igual que en IIS (`LocalUser`), cada usuario entra en una carpeta propia, que es su raíz `/`. Como trabajamos con el grupo `FTPUsuarios`, esa carpeta solo contendrá un enlace a la carpeta compartida del grupo. Creamos la estructura y los permisos:
 
+       ```bash
+       # Carpeta compartida del grupo (con escritura para el grupo)
+       sudo mkdir -p /srv/FTP_Usuarios_SMX2/grupo
+       sudo chown root:FTPUsuarios /srv/FTP_Usuarios_SMX2/grupo
+       sudo chmod 2775 /srv/FTP_Usuarios_SMX2/grupo
 
+       # Raíz de la jaula del usuario (propiedad de root, SIN escritura) y punto de montaje
+       sudo mkdir -p /srv/FTP_Usuarios_SMX2/documentos/LocalUser/alumno_SMX2/compartida
+       sudo chown root:root /srv/FTP_Usuarios_SMX2/documentos/LocalUser /srv/FTP_Usuarios_SMX2/documentos/LocalUser/alumno_SMX2
+       sudo chmod 755 /srv/FTP_Usuarios_SMX2/documentos/LocalUser /srv/FTP_Usuarios_SMX2/documentos/LocalUser/alumno_SMX2
+       ```
 
-### 4.3 Administración remota segura con SSH y bastionado (Hardening)
+    !!! note "Donde"
+        - `2775` da lectura y escritura al grupo, y el `2` (*setgid*) hace que los archivos nuevos hereden el grupo `FTPUsuarios`.
+        - `LocalUser/alumno_SMX2` es la raíz enjaulada: `755` y propiedad de `root`, por lo que no es escribible por el usuario.
+        - `compartida` es el punto de montaje donde enlazaremos la carpeta del grupo.
 
-- La administración de servidores en entornos modernos exige canales cifrados y robustos frente a accesos no autorizados.
-- El protocolo **SSH (Secure Shell)** sobre el **puerto 22 TCP** reemplazó a protocolos vulnerables antiguos como Telnet y Rlogin.
+1. Enlazamos la carpeta compartida dentro de la jaula con un **montaje bind** (equivale al directorio virtual de IIS):
 
-#### 4.3.1 Autenticación por parejas de claves asimétricas
+       ```bash
+       sudo mount --bind /srv/FTP_Usuarios_SMX2/grupo /srv/FTP_Usuarios_SMX2/documentos/LocalUser/alumno_SMX2/compartida
+       ```
 
-La autenticación tradicional por usuario y contraseña es susceptible a ataques de fuerza bruta mediante diccionarios automatizados. La mejor práctica de seguridad consiste en emplear **criptografía de clave pública**:
+    Para que el montaje sobreviva a un reinicio, lo añadimos a `/etc/fstab`:
 
-1. **Clave Privada (*Private Key*):**  
-    - Permanece **exclusivamente en el dispositivo cliente** del administrador.
-    - Debe protegerse mediante una frase de paso (*passphrase*) que la cifra en disco.
-    - **Bajo ninguna circunstancia debe enviarse por la red ni entregarse a terceros**.
+       ```bash
+       echo "/srv/FTP_Usuarios_SMX2/grupo /srv/FTP_Usuarios_SMX2/documentos/LocalUser/alumno_SMX2/compartida none bind 0 0" | sudo tee -a /etc/fstab
+       ```
 
-1. **Clave Pública (*Public Key*):**  
-    - Puede distribuirse libremente sin comprometer la seguridad.
-    - Se almacena en el servidor remoto en el fichero:
-    - En Linux: `~/.ssh/authorized_keys` del usuario correspondiente.
-    - En Windows Server: `C:\ProgramData\ssh\administrators_authorized_keys` (para miembros del grupo Administradores) o `C:\Users\<usuario>\.ssh\authorized_keys`.
+    !!! warning "¿Por qué no un enlace simbólico?"
+        - Dentro de una jaula, un enlace simbólico que apunta fuera de ella no se puede seguir, porque el destino no existe en la nueva raíz.
+        - El montaje bind sí funciona, porque `compartida` aparece como una carpeta real dentro de la jaula.
 
-1. **Algoritmos recomendados:**
-    - **RSA:** Mínimo de 2048 o 4096 bits.
-    - **Ed25519:** Algoritmo moderno basado en curvas elípticas (EdDSA), con claves mucho más compactas, mayor velocidad de cálculo y resistencia criptográfica superior frente a ataques.
+1. Modificamos `/etc/vsftpd.conf`. Cambian estas directivas respecto a la práctica sin enjaular:
 
-#### 4.3.2 Bastionado (*Hardening*) del servicio OpenSSH
+       ```bash
+       sudo sed -i -e '/^chroot_local_user=/d' -e '/^local_root=/d' -e '/^user_sub_token=/d' -e '/^local_umask=/d' /etc/vsftpd.conf
+       ```
 
-Para proteger un servidor expuesto a Internet en la nube frente a intrusiones automatizadas, se aplican las siguientes directivas en su fichero de configuración (`/etc/ssh/sshd_config` o `C:\ProgramData\ssh\sshd_config`):
+       ```ini
+       # Enjaular a todos los usuarios locales
+       chroot_local_user=YES
+       # Sustituir $USER por el nombre del usuario que inicia sesión
+       user_sub_token=$USER
+       # Raíz de la jaula de cada usuario
+       local_root=/srv/FTP_Usuarios_SMX2/documentos/LocalUser/$USER
+       # Los archivos subidos son editables por el grupo
+       local_umask=002
+       ```
 
-1. **Desactivación de autenticación por contraseña (`PasswordAuthentication no`):**  
-   Fuerza que cualquier conexión deba autenticarse obligatoriamente mediante una clave asimétrica válida. Si un atacante lanza un ataque de fuerza bruta con millones de contraseñas de diccionario, el servidor rechazará la conexión instantáneamente sin procesar la petición.
-2. **Desactivación del acceso directo de superusuario (`PermitRootLogin no`):**  
-   Impide que se intente iniciar sesión directamente como `root` o `Administrator`. Se debe ingresar con un usuario estándar y posteriormente elevar privilegios mediante `sudo`.
-3. **Limitación de intentos de conexión (`MaxAuthTries 3`):**  
-   Cierra la sesión tras tres intentos erróneos, bloqueando escaneos masivos.
-4. **Cierre de sesiones inactivas (`ClientAliveInterval 300`):**  
-   Envía paquetes nulos para desconectar automáticamente a usuarios que olviden cerrar su terminal tras 5 minutos de inactividad.
+    !!! note "Donde"
+        - `user_sub_token=$USER` hace que `$USER` en `local_root` se sustituya por el nombre del usuario, igual que IIS usa `LocalUser\<usuario>`.
+        - `local_umask=002` deja los archivos nuevos con `664`, de modo que los demás miembros del grupo puedan modificarlos.
+        - **No** se añade `allow_writeable_chroot`.
 
+    !!! note "Anónimos"
+        - El anónimo ya está enjaulado en `anon_root` (`Anonimous/Public`), configurado en 5.3. No necesita nada más.
 
+1. Reiniciamos el servicio y comprobamos:
 
-# USUARIOS LOCALES
+       ```bash
+       sudo systemctl restart vsftpd
+       mount | grep compartida
+       ls -ld /srv/FTP_Usuarios_SMX2/documentos/LocalUser/alumno_SMX2
+       ```
 
-### 6.5 Configuración de Compatibilidad de Firewall de FTP y Modo Pasivo en IIS (FTP Firewall Support)
+    - `mount` debe mostrar el montaje bind.
+    - La carpeta de la jaula debe aparecer como `drwxr-xr-x root root`.
 
-> 💡 **Atajo rápido con PowerShell para actualizar la IP pública en IIS (en solo 5 segundos)**
->
-> Si retomas la práctica en un día posterior y tu instancia tiene una nueva IP pública, en lugar de navegar por los menús gráficos de IIS, puedes abrir **PowerShell como Administrador** en Windows Server y ejecutar estas dos líneas:
-> ```powershell
-> Set-ItemProperty "IIS:\Sites" -Name ftpServer.firewallSupport.externalIp4Address -Value "<NUEVA_IP_PUBLICA_WINDOWS>"
-> Restart-Service ftpsvc
-> ```
->
+1. Para **cada miembro nuevo** del grupo hay que repetir la creación de su carpeta, el montaje y la línea de `/etc/fstab` (pasos 3 y 4, cambiando el nombre de usuario), y regenerar la lista blanca (y volver a añadir `anonymous` y `ftp`).
 
-1. Abrir **Internet Information Services (IIS) Manager** (escribir `inetmgr` en Inicio o desde **Server Manager** -> **Tools** -> **Internet Information Services (IIS) Manager**).
-2. En el panel izquierdo (**Connections**), hacer clic sobre el nombre del servidor (nodo raíz).
-3. En el panel central, localizar la sección **FTP** y hacer doble clic sobre el icono **FTP Firewall Support**:
+1. **Comprobación con curl.exe** desde otro equipo:
 
-![Acceso a FTP Firewall Support en IIS Manager](./img6/18_iis_icono_ftp_firewall.png)
-*Figura 17: Selección del nodo raíz del servidor y acceso a FTP Firewall Support en el Administrador de IIS.*
+- Antes de nada crearemos varios archivos en las carpetas `/alumno_SMX2`, `/alumno_SMX2/compartida` y `/Anonimus` para evidenciar el enjualado.
 
-4. Para obtener la dirección IPv4 pública de la máquina virtual, volver a la pestaña del navegador con la consola de **AWS EC2** -> **Instancias** -> seleccionar `Servidor_FTPSSH` y, en la pestaña inferior **Detalles** (**Details**), copiar la **Dirección IPv4 pública** (pulsando sobre el icono de los dos cuadraditos azules situado a la izquierda de la IP):
+       ```powershell
+       curl.exe -v ftp://52.90.197.72/ --user alumno_SMX2
+       curl.exe ftp://52.90.197.72/compartida/ --user alumno_SMX2
+       curl.exe ftp://52.90.197.72/ --user anonymous:
+       ```
 
-![Copia de la Dirección IPv4 pública en la consola de AWS EC2](./img6/18b_aws_ip_publica.png)
-*Figura 18: Localización y copia de la Dirección IPv4 pública de la instancia en la consola de AWS EC2.*
+        - En el `PWD` del `curl -v` debe aparecer `/` y no `/srv/FTP_Usuarios_SMX2/documentos`: es la mejora respecto a la configuración sin enjaular.
+        - El listado de `/` debe mostrar solo `compartida`, y la subida a `/compartida/` debe funcionar.
+        - Una subida directa a `/` debe fallar con `553 Could not create file`, porque la raíz de la jaula no es escribible.
 
-5. De vuelta en la ventana **FTP Firewall Support** de IIS, configurar los parámetros del canal de datos pasivo:
-   * **Data Channel Port Range:** Escribir `50000-50100`.
-   * **External IP Address of Firewall:** Pegar la **Dirección IPv4 pública actual** de vuestra instancia en AWS (en nuestro ejemplo, `52.90.151.179`).
-   * En el panel lateral derecho (**Actions**), hacer clic en **Apply**.
+    !!! note "Límite del enfoque por grupos"
+        - El enjaulado separa a los usuarios del resto del sistema, pero **no entre miembros del grupo**: todos comparten `compartida` y pueden modificar o borrar los archivos de los demás.
+        - Para separarlos entre sí hace falta una carpeta por usuario, como en los apuntes de usuarios únicos.
 
-![Configuración del rango pasivo y la IP pública en FTP Firewall Support](./img6/19_iis_ftp_firewall_support.png)
-*Figura 19: Configuración del rango de puertos pasivos (50000-50100) y la dirección IPv4 pública externa de AWS.*
+1. **Comprobación con WinSCP** desde otro equipo:
+    - En este caso de nada servirá intentar subir carpetas. Nos quedaremos dentro de nuestra `jaula`.
+    ==Realizar captura de pantalla==  
+    ![img](./img_6/img-6-69.png){.marginbottom20}
+    - Lo mismo para las conexiones anónimas.
+    ==Realizar captura de pantalla==  
+    ![img](./img_6/img-6-70.png){.marginbottom20}
 
-6. Al pulsar en **Apply**, aparecerá una ventana informativa recordando que es necesario abrir también dicho rango de puertos en el cortafuegos del sistema (lo cual realizaremos en el apartado 6.7). Pulsar en **OK**.
+### 7.2 Cifrado de la transmisión (FTPS)
 
-![Mensaje informativo de FTP Firewall Support](./img6/19b_aviso_ftp_firewall_support.png)
-*Figura 19b: Aviso informativo recordando configurar la regla de puertos en el Firewall de Windows.*
+FTP envía usuario, contraseña y datos **sin cifrar**: cualquiera que capture el tráfico puede leerlos. **FTPS** añade una capa TLS al protocolo FTP.
 
-> ⚠️ **¡No olvides poner la IPv4 Pública de AWS!**
->
-> En Amazon Web Services la máquina virtual solo conoce su IP privada interna (`172.31.x.x`). Si dejas en blanco el campo **External IP Address of Firewall**, el servidor FTP responderá a los clientes externos con su IP privada y **FileZilla fallará al listar los directorios** en modo pasivo. Además, recuerda que si detienes y vuelves a iniciar la instancia en otro día de clase, deberás actualizar aquí la nueva IP pública.
->
+- **FTPS explícito:** el cliente conecta al puerto 21 y negocia TLS con el comando `AUTH TLS`. Es el modo que usaremos.
+- **FTPS implícito:** TLS desde el primer byte, normalmente en el puerto 990. Está en desuso.
+- **SFTP** no es FTPS: es otro protocolo sobre SSH (puerto 22) y no lo atiende ni IIS ni vsftpd.
 
-> 📷 **Evidencia 5 (insertar en tu documento Word) — Realizar captura de pantalla** del panel FTP Firewall Support con el rango de puertos 50000-50100 y la IP pública de AWS introducidos.
+!!! note "Certificado autofirmado"
+    - Cifra igual que uno de pago, pero ningún cliente confía en él por defecto, y por eso aparece una advertencia.
+    - En producción se usaría un certificado de una autoridad certificadora (por ejemplo, Let's Encrypt).
+    - Requiere un nombre de dominio, y la IP de AWS cambia en cada arranque, así que aquí no es viable.
 
----
+#### 7.2.1 Windows Server (IIS)
 
+1. Creamos un certificado autofirmado en el almacén del equipo:
 
----
+       ```powershell
+       Import-Module WebAdministration
+       $cert = New-SelfSignedCertificate -DnsName "ftp.smx2.local" -CertStoreLocation "Cert:\LocalMachine\My" -NotAfter (Get-Date).AddYears(1)
+       $cert.Thumbprint
+       ```
 
+    !!! note "Donde"
+        - `-DnsName` es el nombre del certificado. Al ser autofirmado, no tiene que coincidir con la IP.
+        - `Thumbprint` es la huella que identifica al certificado.
 
+    ![img](./img_6/img-6-71.png){.marginbottom20}
 
-## 7 - Cierre de la unidad
+1. Asignamos el certificado al sitio FTP y **exigimos SSL**:
 
-### 7.1 Resumen de la unidad
+       ```powershell
+       Set-ItemProperty "IIS:\Sites\FTP-SMX2" -Name ftpServer.security.ssl.serverCertHash -Value $cert.Thumbprint
+       Set-ItemProperty "IIS:\Sites\FTP-SMX2" -Name ftpServer.security.ssl.controlChannelPolicy -Value "SslRequire"
+       Set-ItemProperty "IIS:\Sites\FTP-SMX2" -Name ftpServer.security.ssl.dataChannelPolicy -Value "SslRequire"
+       Restart-Service ftpsvc
+       ```
+
+    !!! note "Donde"
+        - `controlChannelPolicy` es el canal de órdenes y credenciales, y `dataChannelPolicy` el de datos (listados y archivos).
+        - `SslRequire` obliga a cifrar. En 5.2 lo dejamos en `SslAllow` (valor `0`), que permitía las dos opciones.
+
+    !!! note "También se puede hacer de forma gráfica:"
+        - *Administrador de IIS → Sitio FTP → Configuración de SSL de FTP* → *Certificado SSL*: seleccionar `ftp.smx2.local` → marcar **Requerir SSL**.  
+        ==Realizar captura de pantalla==
+        ![img](./img_6/img-6-72.png){.marco .margintop10 .marginbottom20}
+
+    !!! warning "También afecta al anónimo"
+        - Con `SslRequire`, el usuario anónimo también debe conectar con TLS.
+
+1. Comprobamos que se ha aplicado:
+
+       ```powershell
+       Get-ItemProperty "IIS:\Sites\FTP-SMX2" -Name ftpServer.security.ssl.controlChannelPolicy
+       ```
+
+    ![img](./img_6/img-6-73.png){.marginbottom20}
+
+1. El firewall no cambia: siguen valiendo el puerto 21 y el rango pasivo 50000-50100.
+
+1. Reiniciaremos el servicio con:
+
+       ```powershell
+       Restart-Service ftpsvc
+       ```
+
+#### 7.2.2 Linux (vsftpd)
+
+1. Creamos el certificado y la clave privada con `openssl`:
+
+       ```bash
+       sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+         -keyout /etc/ssl/private/vsftpd.key \
+         -out /etc/ssl/certs/vsftpd.crt \
+         -subj "/CN=ftp.smx2.local"
+       sudo chmod 600 /etc/ssl/private/vsftpd.key
+       ```
+
+    ![img](./img_6/img-6-74.png){.marginbottom20}
+
+    !!! note "Donde"
+        - `-x509 -nodes` genera un certificado autofirmado y una clave sin contraseña, para que el servicio arranque solo.
+        - `-days 365` es la validez y `-newkey rsa:2048` la longitud de la clave.
+        - La clave privada (`.key`) debe ser legible solo por `root` (`600`).
+
+1. Añadimos las directivas de TLS a `/etc/vsftpd.conf`:
+
+       ```ini
+       # Activar TLS
+       ssl_enable=YES
+       rsa_cert_file=/etc/ssl/certs/vsftpd.crt
+       rsa_private_key_file=/etc/ssl/private/vsftpd.key
+       # Obligar a cifrar el login y los datos de los usuarios locales
+       force_local_logins_ssl=YES
+       force_local_data_ssl=YES
+       # Solo protocolos modernos
+       ssl_tlsv1=NO
+       ssl_sslv2=NO
+       ssl_sslv3=NO
+       ssl_ciphers=HIGH
+       # Compatibilidad con clientes como FileZilla o WinSCP
+       require_ssl_reuse=NO
+       ```
+
+    !!! note "Donde"
+        - `force_local_*_ssl=YES` rechaza a los usuarios locales que no usen TLS.
+        - `ssl_tlsv1_2=YES` y desactivar las versiones anteriores evita protocolos con fallos conocidos.
+        - `require_ssl_reuse=NO` evita errores `522` con clientes que no reutilizan la sesión TLS entre canales.
+
+    !!! note "Anónimos"
+        - Por defecto el anónimo **no** está obligado a usar TLS: no tiene credenciales que proteger y solo lee archivos públicos.
+        - Para obligarlo, se añadiría `allow_anon_ssl=YES`, `force_anon_logins_ssl=YES` y `force_anon_data_ssl=YES`.
+
+1. Reiniciamos el servicio y comprobamos que escucha:
+
+       ```bash
+       sudo systemctl restart vsftpd
+       sudo systemctl status vsftpd
+       ```
+
+    !!! tip "Si no arranca, revisar que las rutas del certificado y la clave existen: `ls -l /etc/ssl/certs/vsftpd.crt /etc/ssl/private/vsftpd.key`."
+
+#### 7.2.3 Comprobación con WinSCP
+
+- Con **WinSCP**: *Protocolo FTP*, *Cifrado: FTPS explícito (cifrado TLS/SSL explícito)*, puerto 21. Al conectar, mostrará el certificado: aceptarlo para seguir con la conexión.
+
+- Conexión a `Windows Server IIS` con encriptación TLS/SSL explícito.  
+==Realizar captura de pantalla==
+![img](./img_6/img-6-75.png){.marco .marginbottom20}
+==Realizar captura de pantalla==
+![img](./img_6/img-6-78.png){.marco .marginbottom20}
+- Conexión a IIs FTP sin encriptación.  
+==Realizar captura de pantalla==
+![img](./img_6/img-6-76.png){.marco .marginbottom20}
+- Conexión a `VSFTPD` con encriptación TLS/SSL explícito.  
+==Realizar captura de pantalla==
+![img](./img_6/img-6-77.png){.marco .marginbottom20}
+
+### 7.3 Cuotas de entrega, límites de velocidad y espacio de almacenamiento
+
+![img](../../../../assets/wip.jpg)
+
+### 7.4 Entrega de la tareas
+
+!!! warning "Entrega de la tarea"
+
+    - Subir vuestra tarea guardando el archivo como RA3-CEe a la tarea correspondiente de aules.
+    - La estrutura de vuestra tarea deberá seguir las [**Normas para la Presentación de Trabajos Escritos**](./0_RedaccionTareas.md). 
+    - Realizar las capturas de pantalla mínimas exigidas en los apuntes.
+    - Comentar las capturas de pantalla explicando el trabajo realizado para llegar a ese punto y el resultado obtenido.
+    - A partir del momento de apertura de la tarea, dispondréis de **2 semanas** para subir vuestros trabajos.
+    - Pasado ese tiempo la tarea se cerrará y ya no será posible subir vuestras respuestas.
+
+## 8 - Cierre de la unidad
+
+### 8.1 Resumen de la unidad
 
 - **FTP** (RFC 959) usa **dos conexiones TCP**: control (puerto 21) y datos (puerto 20 en activo o puerto efímero en pasivo). Todo viaja **sin cifrar**.
-- En **modo activo** el servidor abre la conexión de datos hacia el cliente (suele ser bloqueada por NAT y cortafuegos). En **modo pasivo** es el cliente quien abre ambas conexiones, y es el modo habitual en Internet.
+- En **modo activo** el servidor abre la conexión de datos hacia el cliente (suele ser bloqueada por NAT y cortafuegos).
+- En **modo pasivo** es el cliente quien abre ambas conexiones, y es el modo habitual en Internet.
 - En servidores detrás de NAT o en la nube hay que configurar **la IP pública, un rango acotado de puertos pasivos y todos los cortafuegos**.
 - **FTPS** añade TLS a FTP (explícito con `AUTH TLS` por el puerto 21, implícito en desuso por el 990). **SFTP** es otro protocolo sobre **SSH** y usa solo el puerto 22. **SCP** está desaconsejado como protocolo.
 - La administración de un servidor incluye **usuarios y grupos**, **acceso anónimo** (solo lectura), **enjaulado**, **límites**, **bastionado de SSH** y **auditoría de logs**.
 - Los clientes deben **verificar la identidad del servidor** (huella SSH o certificado) para evitar ataques de intermediario.
 
-### 7.2 Glosario
+### 8.2 Glosario
 
 | Término | Definición |
-|---|---|
+|---||
 | **ALG** (*Application Layer Gateway*) | Función de un router o cortafuegos que inspecciona un protocolo (por ejemplo, FTP) y modifica los paquetes para que funcione con NAT |
 | **NAT / PAT** | Traducción de direcciones (y puertos) privadas a públicas |
 | **Canal de control / de datos** | Las dos conexiones de FTP: órdenes y respuestas, frente a ficheros y listados |
