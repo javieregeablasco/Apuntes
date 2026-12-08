@@ -151,261 +151,591 @@ schedule: 233h - 7h/w
 
 - Los bulos más habituales son alertas sobre virus incurables, falsedades sobre personas, instituciones o empresas, mensajes de temática religiosa, cadenas solidarias, cadenas de la suerte, métodos para hacerse millonario, supuestos regalos de grandes compañías, leyendas urbanas y otras cadenas similares.
 
-<!-- https://www.youtube.com/watch?v=BPL2slvnTEw -->
+## 8 - Tarea RA4 - Servicio de correo electrónico
 
+### 8.1 - Visión general
 
-Práctica: servidor de correo electrónico en AWS con Postfix, Dovecot y Amazon SES
-Servicios en red · duración orientativa: 4-6 horas · trabajo individual o por parejas
-1. Enunciado
-Escenario
-La empresa ficticia TuDominio necesita su propio servicio de correo. Tendrás que desplegar en AWS un servidor que reciba el correo del dominio directamente y lo entregue a los buzones de los usuarios, y que envíe el correo saliente a través de Amazon SES (relé), porque AWS bloquea por defecto el puerto 25 saliente de las instancias EC2 y las IP de la nube tienen mala reputación.
-Objetivos
-• Identificar y configurar los agentes del servicio: MTA (Postfix), MDA y acceso al buzón (Dovecot) y MUA (cliente de correo).
-• Configurar el DNS necesario (A, MX, SPF, DKIM, DMARC).
-• Proteger las comunicaciones con TLS y exigir autenticación.
-• Comprobar el recorrido de un mensaje analizando logs y cabeceras.
-Requisitos previos
-• Cuenta de AWS (o AWS Academy / Learner Lab, si tu centro lo ofrece; algunas funciones, como SES, pueden estar limitadas allí).
-• Un dominio propio con su DNS gestionado en Route 53 (en esta guía, tudominio.es). Sustituye tudominio.es y mail.tudominio.es por los tuyos en todos los pasos.
-• Cliente SSH y un cliente de correo (Thunderbird).
-• Conocimientos básicos de Linux y de DNS.
-Entregables
-1.  Diagrama de la arquitectura.
-2.  Capturas de cada fase (grupo de seguridad, registros DNS, estado de los servicios, pruebas).
-3.  Ficheros de configuración (main.cf, master.cf, ficheros de Dovecot) comentados.
-4.  Cabeceras completas de un correo enviado y otro recibido, con el análisis del recorrido (campos Received, SPF, DKIM, DMARC).
-5.  Breve informe con los problemas encontrados y su solución, y una estimación del coste.
-Rúbrica orientativa (10 puntos)
-• Infraestructura AWS y DNS correctos: 2 puntos.
-• Postfix y Dovecot funcionando (envío, recepción y lectura): 3 puntos.
-• TLS y autenticación: 1,5 puntos.
-• Envío mediante SES y SPF/DKIM/DMARC: 1,5 puntos.
-• Análisis de logs y cabeceras: 1 punto.
-• Documentación y limpieza de recursos: 1 punto.
-2. Arquitectura
-Correo entrante: servidor externo → registro MX de tudominio.es → EC2 (Postfix, puerto 25) → MDA/buzón Maildir → Dovecot (IMAP, puerto 993) → cliente de correo.
-Correo saliente: cliente de correo → EC2 (Postfix, puerto 587, con autenticación) → Amazon SES (SMTP, puerto 587) → servidor del destinatario.
-Componente
-Función
-Puerto
-Postfix
-MTA: recibe correo de otros servidores
-25
-Postfix (submission)
-Recibe el correo de nuestros usuarios
-587
-Dovecot
-Acceso al buzón por IMAP con TLS y autenticación SASL para Postfix
-993
-Amazon SES
-Relé de salida
-587 (saliente)
-Route 53
-DNS del dominio
--
-3. Fase 0: preparación y costes
-• Elige una región (en esta guía, eu-west-1, Irlanda) y úsala siempre la misma, sobre todo para EC2 y SES.
-• Para minimizar costes, usa una instancia pequeña (t3.small es razonable; t3.micro puede ir justo si activas antivirus o antispam) y destruye todo al terminar (fase 10). Una Elastic IP sin asociar a una instancia en ejecución genera cargos.
-• Los precios y los menús de la consola cambian con el tiempo: consulta la documentación actual de AWS si algún paso no coincide con lo que ves.
-4. Fase 1: instancia EC2 y red
-1.  En EC2, lanza una instancia con Ubuntu Server 24.04 LTS, tipo t3.small, con un par de claves nuevo y 10-20 GB de disco.
-2.  Crea un grupo de seguridad con estas reglas de entrada:
-Puerto
-Protocolo
-Origen
-Para qué
-22
-SSH
-Tu IP
-Administración
-25
-SMTP
-0.0.0.0/0
-Recibir correo de otros servidores
-587
-SMTP submission
-0.0.0.0/0
-Envío de tus usuarios
-993
-IMAPS
-0.0.0.0/0
-Lectura del correo
-80
-HTTP
-0.0.0.0/0
-Solo para emitir el certificado; ciérralo después
-3.  Reserva una Elastic IP y asóciala a la instancia. Anota la IP: la usarás en el DNS y en el SPF.
-4.  Conéctate por SSH y actualiza el sistema:
-ssh -i clave.pem ubuntu@IP_ELASTICA
-sudo apt update && sudo apt upgrade -y
-sudo hostnamectl set-hostname mail.tudominio.es
-5. Fase 2: DNS en Route 53
-En la zona alojada de tudominio.es crea:
-Nombre
-Tipo
-Valor
-mail.tudominio.es
-A
-IP elástica
-tudominio.es
-MX
-10 mail.tudominio.es
-Comprueba la propagación:
-dig +short A mail.tudominio.es
-dig +short MX tudominio.es
-El registro inverso (PTR) no es imprescindible en esta práctica, porque el envío sale por SES. Si quieres estudiarlo, se configura desde las Elastic IP de EC2 (acción Update reverse DNS) y requiere un registro A previo; en algunos casos hay que abrir un caso de soporte.
-6. Fase 3: certificado TLS
-Emite un certificado con Let's Encrypt (el puerto 80 debe estar abierto temporalmente y la instancia no debe tener ningún servicio en él):
-sudo apt install -y certbot
-sudo certbot certonly --standalone -d mail.tudominio.es \
-  --deploy-hook "systemctl reload postfix dovecot"
-sudo ls /etc/letsencrypt/live/mail.tudominio.es/
-Cuando termines, cierra el puerto 80 en el grupo de seguridad (la renovación automática vuelve a necesitarlo; para la práctica basta con comprobarla con sudo certbot renew --dry-run abriéndolo un momento).
-7. Fase 4: Postfix (MTA)
-sudo DEBIAN_FRONTEND=noninteractive apt install -y postfix mailutils swaks
-Edita /etc/postfix/main.cf y deja estas líneas (sustituye las que ya existan con el mismo nombre):
-myhostname = mail.tudominio.es
-mydomain = tudominio.es
-myorigin = $mydomain
-inet_interfaces = all
-inet_protocols = ipv4
-mydestination = $myhostname, localhost.$mydomain, localhost, $mydomain
-mynetworks = 127.0.0.0/8
-home_mailbox = Maildir/
+- En esta práctica seguiremos un mensaje desde que `alumno@edu.gva.es` lo envía hasta que `serenred@mre.es` lo lee.
+- El escenario de la práctica se instalará con una pila (stack) de **CloudFormation**.
+- La plantilla se puede descargar desde **Aules**.
+- El procedimiento para lanzar una pila se puede consultar [aquí](https://javieregeablasco.github.io/Apuntes/SMX/SMX_2/SX/apuntes/0_Plantillas/) .
+- El escenario se compone de **5 instancias** que representan cada paso visto anteriormente.
+- No hay que configurar nada: se trata de observar (registros, ficheros y protocolos) y explicar lo que ocurre.
+- Todo sucede en una red aislada, así que el correo no sale a Internet.
 
-# TLS
-smtpd_tls_cert_file = /etc/letsencrypt/live/mail.tudominio.es/fullchain.pem
-smtpd_tls_key_file = /etc/letsencrypt/live/mail.tudominio.es/privkey.pem
-smtpd_tls_security_level = may
+!!! note "Tabla resumen"
+    |Paso|Instancia|Función|Agente|Protocolo|
+    ||||||
+    |1|1-cliente-emisor|Redacta y envía el mensaje|MUA|SMTP 587, hacia la instancia 2|
+    |2|2-servidor-origen|Servidor de edu.gva.es|MTA|SMTP 25, hacia la instancia 3|
+    |3|3-servidor-destino|Servidor de mre.es|MTA|LMTP 24, hacia la instancia 4|
+    |4|4-buzon|Guarda el mensaje y da acceso a él|MDA + IMAP/POP3|IMAP 993 y POP3 995|
+    |5|5-cliente-receptor|Lee el correo|MUA|IMAP 993, hacia la instancia 4|
 
-# Autenticación a través de Dovecot
-smtpd_sasl_type = dovecot
-smtpd_sasl_path = private/auth
-smtpd_sasl_auth_enable = yes
+!!! tip "Recorrido del mensaje"
+    - `alumno@edu.gva.es` → (1) → SMTP 587 → (2) → SMTP 25 → (3) → LMTP 24 → (4) ← IMAP 993 ← (5) `serenred@mre.es`.
+    - Observar que el envío es **un empuje** (cada servidor entrega al siguiente) y la lectura es una consulta: el cliente receptor va a buscar el mensaje al buzón.
 
-# Nadie puede usar el servidor como relé sin autenticarse
-smtpd_relay_restrictions = permit_mynetworks, permit_sasl_authenticated, defer_unauth_destination
-Activa el puerto de envío 587 (submission) descomentando y ajustando en /etc/postfix/master.cf:
-submission inet n       -       y       -       -       smtpd
-  -o syslog_name=postfix/submission
-  -o smtpd_tls_security_level=encrypt
-  -o smtpd_tls_auth_only=yes
-  -o smtpd_sasl_auth_enable=yes
-  -o smtpd_relay_restrictions=permit_sasl_authenticated,reject
-Verifica la sintaxis y reinicia:
-sudo postfix check
-sudo systemctl restart postfix
+!!! tip "Conceptos clave"
+    | Concepto | Descripción |
+    |----------|-------------|
+    | MUA      | Agente de usuario: el cliente de correo que escribe y lee mensajes |
+    | MTA      | Agente de transferencia: el servidor que recibe y reenvía mensajes (Postfix) |
+    | MDA      | Agente de entrega: deposita el mensaje en el buzón (aquí, Dovecot por LMTP) |
+    | Registro MX | Registro del DNS que indica qué servidor recibe el correo de un dominio |
+    | SMTP, puerto 25 | Transferencia entre servidores, sin autenticar a los usuarios |
+    | Submission, puerto 587 | Envío de los usuarios a su servidor, con TLS y autenticación obligatorios |
+    | LMTP, puerto 24 | Variante de SMTP para entregar un mensaje en un buzón |
+    | IMAP y POP3 | Protocolos de acceso al buzón; IMAP mantiene los mensajes en el servidor|
+    | Maildir | Formato de buzón: un fichero por mensaje, en las carpetas new, cur y tmp |
+    | Identificador de cola | Número que Postfix da al mensaje en cada servidor; cambia en cada salto |
+    | Message-ID | Identificador del mensaje; es el mismo en todos los servidores |
+
+### 8.2 - Desarrollo de la práctica
+
+- Para la recopilación de logs, nos conectaremos a cada instancia desde la consola de AWS.
+- Mantendremos tantas pestañas abiertas como instancias tengamos.
+- En las instancias 2, 3 y 4 los registros están en /var/log/mail.log. Para conulstar los últimos eventos registrados en el log usaremos `sudo tail -f /var/log/mail.log`.
+
+### 8.3 - Paso 1 - El cliente emisor (instancia 1)
+
+- Un cliente de correo (MUA) entrega el mensaje a su servidor, no al del destinatario. Lo hace por el puerto 587, con cifrado y autenticándose.
+
+- Cómo se envía el correo desde la instancia 1:
+       ```bash
+       ./enviar-correo.sh
+       ```
+
+# hasta aqui
+
+<!--
+El script ejecuta swaks, un cliente de línea de comandos. El mismo envío escrito a mano:
+swaks --to serenred@mre.es --from alumno@edu.gva.es \
+  --server mail.edu.gva.es --port 587 --tls \
+  --auth LOGIN --auth-user alumno --auth-password 'TU_CONTRASEÑA'
+Qué observar (-> es lo que envía el cliente y <- lo que responde el servidor):
+• EHLO: el cliente se presenta y el servidor lista sus capacidades.
+• STARTTLS: la conexión pasa a ir cifrada.
+• AUTH LOGIN y la respuesta 235 ... Authentication successful.
+• MAIL FROM (remitente), RCPT TO (destinatario) y DATA (el mensaje).
+• La línea final 250 2.0.0 Ok: queued as XXXXXXXX: el servidor ha aceptado el mensaje y lo ha puesto en cola. Anota ese identificador, lo necesitarás en el paso 2.
+Variantes para entender el protocolo:
+• Quita --tls: el servidor no permite autenticarse sin cifrado.
+• Quita las tres opciones --auth...: el servidor rechaza el envío.
+Preguntas:
+1.  ¿Qué significa que el mensaje esté «en cola»? ¿Ha llegado ya al destinatario?
+2.  ¿Por qué el cliente se conecta a mail.edu.gva.es y no a mre.es?
+3.  ¿Qué diferencia hay entre MAIL FROM y la cabecera From del mensaje?
+4. Paso 2: el servidor de origen (instancia 2)
+Idea principal: el servidor del dominio de origen autentica al usuario, guarda el mensaje en una cola, busca en el DNS el servidor de destino y se lo entrega. Es la máquina donde más cosas ocurren.
+El registro del mensaje:
+sudo grep ID_DE_COLA /var/log/mail.log
+Verás varias líneas con el mismo identificador. Fíjate en:
+• sasl_username=alumno: el servidor sabe quién envía porque se autenticó.
+• La secuencia de programas smtpd, cleanup, qmgr y smtp: recepción, procesado, cola y reenvío.
+• relay=mail.mre.es[10.20.1.13]:25: el servidor de destino que ha elegido.
+• delays=a/b/c/d: los cuatro tiempos (espera antes de la cola, tiempo en cola, conexión y transmisión).
+• status=sent (250 ... queued as OTRO_ID): el servidor 3 ha aceptado el mensaje y le ha dado su propio identificador. Anótalo para el paso 3.
+• removed: el mensaje ya no está en esta cola.
+Cómo ha encontrado el destino (DNS):
+dig +short MX mre.es
+dig +short A mail.mre.es
+Los puertos y la configuración:
 sudo ss -tlnp | grep -E ':(25|587)'
-8. Fase 5: Dovecot (acceso al buzón) y usuarios
-sudo apt install -y dovecot-imapd
-Modifica estos ficheros (en /etc/dovecot/conf.d/):
-10-mail.conf
-mail_location = maildir:~/Maildir
-10-auth.conf
-disable_plaintext_auth = yes
-auth_mechanisms = plain login
-10-master.conf (dentro del bloque service auth, para que Postfix use Dovecot para autenticar):
-service auth {
-  unix_listener /var/spool/postfix/private/auth {
-    mode = 0660
-    user = postfix
-    group = postfix
-  }
-}
-10-ssl.conf
-ssl = required
-ssl_cert = </etc/letsencrypt/live/mail.tudominio.es/fullchain.pem
-ssl_key = </etc/letsencrypt/live/mail.tudominio.es/privkey.pem
-Reinicia y crea dos usuarios de prueba (cada uno tendrá su buzón en ~/Maildir):
-sudo systemctl restart dovecot
-sudo adduser bernat
-sudo adduser mar
-En esta práctica, los usuarios del sistema operativo son los usuarios de correo (bernat@tudominio.es y mar@tudominio.es). En un entorno real se usarían buzones virtuales, y puedes proponerlo como ampliación.
-9. Fase 6: Amazon SES como relé de salida
-1.  En la consola de SES (misma región), ve a Identidades verificadas → Crear identidad → Dominio → tudominio.es. Activa Easy DKIM. SES te dará tres registros CNAME; si el dominio está en Route 53, puede publicarlos automáticamente. Espera a que el estado sea Verificada.
-2.  En Configuración SMTP, anota el punto de enlace (por ejemplo, email-smtp.eu-west-1.amazonaws.com) y pulsa Crear credenciales SMTP. Se crea un usuario de IAM y se muestran un nombre de usuario y una contraseña SMTP. Guárdalos: la contraseña solo se muestra una vez. Son distintas de las claves de acceso de AWS.
-3.  Las cuentas nuevas de SES están en modo de pruebas (sandbox): solo puedes enviar a direcciones o dominios verificados y con un límite de volumen. Para la práctica, verifica en SES como identidad la dirección de correo externa a la que enviarás las pruebas (por ejemplo, tu Gmail). Solicitar el acceso a producción es opcional y requiere la aprobación de AWS.
-4.  Crea el fichero de credenciales de Postfix:
-sudo nano /etc/postfix/sasl_passwd
-[email-smtp.eu-west-1.amazonaws.com]:587 USUARIO_SMTP:CONTRASEÑA_SMTP
-sudo postmap /etc/postfix/sasl_passwd
-sudo chmod 600 /etc/postfix/sasl_passwd /etc/postfix/sasl_passwd.db
-5.  Añade a /etc/postfix/main.cf:
-relayhost = [email-smtp.eu-west-1.amazonaws.com]:587
-smtp_sasl_auth_enable = yes
-smtp_sasl_security_options = noanonymous
-smtp_sasl_password_maps = hash:/etc/postfix/sasl_passwd
-smtp_tls_security_level = encrypt
-smtp_tls_CAfile = /etc/ssl/certs/ca-certificates.crt
-sudo systemctl reload postfix
-Con esta configuración, todo el correo que Postfix envíe a dominios externos sale por SES; el correo dirigido a tudominio.es se entrega localmente.
-10. Fase 7: SPF, DKIM y DMARC
-Añade en Route 53 estos registros TXT:
-Nombre
-Tipo
-Valor
-tudominio.es
-TXT
-"v=spf1 ip4:IP_ELASTICA include:amazonses.com ~all"
-_dmarc.tudominio.es
-TXT
-"v=DMARC1; p=none; rua=mailto:dmarc@tudominio.es"
-• DKIM ya está resuelto: SES firma los mensajes con los CNAME de Easy DKIM (fase 6).
-• Empieza con p=none (solo informes). Como ampliación, sube la política a quarantine cuando verifiques que todo pasa.
-• Con el envío por SES, la alineación de DMARC se apoya sobre todo en DKIM.
-11. Fase 8: cliente de correo y pruebas
-Configuración de Thunderbird (para bernat@tudominio.es)
-• Entrada: IMAP, mail.tudominio.es, puerto 993, SSL/TLS, contraseña normal.
-• Salida: SMTP, mail.tudominio.es, puerto 587, STARTTLS, contraseña normal.
-Pruebas por línea de comandos
-# TLS de IMAP y de submission
-openssl s_client -connect mail.tudominio.es:993 -quiet
-openssl s_client -starttls smtp -connect mail.tudominio.es:587 -quiet
+postconf -n | grep -E 'myhostname|mydestination|mynetworks|smtpd_relay'
+postconf -M submission/inet
+El mismo programa escucha en dos puertos con reglas distintas: el 587 exige TLS y autenticación; el 25, no.
+Experimento 1: rechazo de quien no se autentica (desde la instancia 1):
+swaks --to serenred@mre.es --from alumno@edu.gva.es \
+  --server mail.edu.gva.es --port 25
+El servidor responde Relay access denied. En la instancia 2, busca la línea NOQUEUE: reject del registro. Un servidor que reenviara correo a cualquiera sería un relé abierto, y lo usarían los emisores de spam.
+Experimento 2: contraseña incorrecta. Repite el envío del paso 1 con una contraseña errónea. El servidor responde 535 authentication failed y en el registro aparece SASL LOGIN authentication failed.
+Experimento 3: el correo es asíncrono (la cola):
+1.  En la instancia 3: sudo systemctl stop postfix.
+2.  En la instancia 1: ./enviar-correo.sh. El cliente recibe un éxito igualmente.
+3.  En la instancia 2: postqueue -p. El mensaje está en cola; el registro muestra el motivo (Connection refused) y status=deferred.
+4.  En la instancia 3: sudo systemctl start postfix.
+5.  En la instancia 2: sudo postqueue -f y comprueba que la cola se vacía y el mensaje se entrega.
+Preguntas:
+1.  ¿Qué diferencia hay entre el puerto 25 y el 587 en este servidor?
+2.  ¿Cómo sabe el servidor a qué máquina entregar el mensaje?
+3.  En el experimento 3, ¿qué vio el usuario en el cliente? ¿Por qué?
+5. Paso 3: el servidor de destino (instancia 3)
+Idea principal: el servidor de mre.es recibe el correo de otros servidores sin autenticarlos, pero comprueba que el destinatario existe y solo acepta correo para su propio dominio. Después se lo entrega al buzón por LMTP.
+El registro del mensaje (con el identificador que te dio la instancia 2):
+sudo grep OTRO_ID /var/log/mail.log
+Fíjate en:
+• No hay sasl_username: entre servidores no hay autenticación.
+• El identificador de cola es distinto, pero el message-id es el mismo que en el servidor anterior.
+• postfix/lmtp y relay=buzon.mre.es[10.20.1.14]:24: la entrega al buzón es por LMTP y a otra máquina.
+• status=sent y Saved: el buzón ha confirmado que lo guardó.
+La tabla de buzones válidos:
+cat /etc/postfix/vmailbox
+postconf -n | grep -E 'virtual|mydestination'
+mre.es no está en mydestination: se gestiona como dominio virtual, con una lista de buzones y entrega por LMTP a otra máquina.
+Experimento 1: destinatario inexistente (desde la instancia 1, hablando directamente con el servidor 3):
+swaks --to nadie@mre.es --from alumno@edu.gva.es \
+  --server mail.mre.es --port 25
+El rechazo llega en el momento del RCPT TO (User unknown in virtual mailbox table). Es mejor rechazar en el acto que aceptar y devolver un rebote después.
+Experimento 2: este servidor no es un relé abierto:
+swaks --to alguien@gmail.com --from alumno@edu.gva.es \
+  --server mail.mre.es --port 25
+El servidor responde Relay access denied: solo acepta correo para su dominio.
+Experimento 3: suplantación del remitente (solo dentro del laboratorio):
+swaks --to serenred@mre.es --from director@edu.gva.es \
+  --server mail.mre.es --port 25
+El servidor lo acepta, aunque ese remitente no existe y nadie ha demostrado ser él. Más adelante podrás leer ese mensaje en la instancia 5. Esto es el spoofing, y el motivo de que existan SPF, DKIM y DMARC (aquí no están configurados).
+Experimento 4: la cola, un salto más adelante. En la instancia 4, sudo systemctl stop dovecot; en la 1, envía un correo; en la 3, postqueue -p muestra el mensaje retenido con status=deferred, mientras la cola de la instancia 2 está vacía. Después, sudo systemctl start dovecot en la 4 y sudo postqueue -f en la 3.
+Preguntas:
+1.  ¿Por qué este servidor no pide contraseña y el de la instancia 2 sí?
+2.  ¿Qué diferencia hay entre el identificador de cola y el message-id?
+3.  En el experimento 4, ¿qué máquina es responsable del mensaje y cuál ya no?
+4.  ¿Qué riesgo tiene que un servidor acepte cualquier remitente?
+6. Paso 4: el buzón (instancia 4)
+Idea principal: es la única máquina donde el mensaje se queda. Dovecot lo recibe por LMTP, lo guarda como un fichero y da acceso a él por IMAP y POP3.
+La entrega, en el registro:
+sudo tail -n 20 /var/log/mail.log
+Busca lmtp(serenred)... msgid=<...>: saved mail to INBOX. El msgid es el mismo message-id de las otras máquinas.
+El mensaje es un fichero:
+sudo ls -l /home/serenred/Maildir/new/
+sudo cat /home/serenred/Maildir/new/*
+Fíjate en:
+• Maildir tiene las carpetas new (sin leer), cur (leídos) y tmp (en entrega). Un mensaje es un fichero de texto.
+• Las cabeceras Received:, una por cada servidor. Se leen de abajo arriba y cuentan el recorrido.
+• Return-Path y Delivered-To, que añade el último eslabón.
+Lectura por IMAP, a mano:
+openssl s_client -connect localhost:993 -quiet
+a1 LOGIN serenred TU_CONTRASEÑA
+a2 LIST "" "*"
+a3 SELECT INBOX
+a4 FETCH 1 BODY[]
+a5 LOGOUT
+Después, comprueba sudo ls /home/serenred/Maildir/new/ /home/serenred/Maildir/cur/: el mensaje ha pasado de new a cur y su nombre termina en :2,S (leído). El estado se guarda en el propio nombre del fichero.
+IMAP frente a POP3:
+openssl s_client -connect localhost:995 -quiet
+USER serenred
+PASS TU_CONTRASEÑA
+STAT
+LIST
+RETR 1
+QUIT
+POP3 es más simple: lista y descarga, sin carpetas ni marcas de leído. No uses DELE, para no borrar el mensaje.
+Qué escucha este servidor:
+sudo ss -tlnp | grep dovecot
+Puertos 24 (LMTP), 143 y 993 (IMAP), 110 y 995 (POP3). El 24 no pide autenticación: solo es seguro porque la red lo limita al tráfico interno.
+Experimento: cifrado obligatorio:
+printf 'a1 LOGIN serenred x\r\na2 LOGOUT\r\n' | nc localhost 143
+El servidor responde que la autenticación en claro no está permitida: no deja ni probar la contraseña sin cifrado.
+Preguntas:
+1.  ¿Cuántas líneas Received: hay? ¿Por qué esa cantidad?
+2.  ¿Por qué cambia el fichero de new a cur?
+3.  Si leyeras el correo desde el móvil y el ordenador, ¿qué protocolo mantendría ambos al día?
+4.  ¿Necesita serenred estar conectado para recibir el mensaje?
+7. Paso 5: el cliente receptor (instancia 5)
+Idea principal: el mensaje no llega al cliente: es el cliente quien va a buscarlo al buzón, por IMAP y con TLS. Los clientes no guardan registros; la prueba de lo que hacen está en la instancia 4.
+Leer el correo:
+./leer-correo.sh
+Verás las carpetas del buzón y el mensaje completo. Localiza las tres líneas Received: y las cabeceras From, To, Subject, Date y Message-ID.
+Ver la conversación IMAP:
+curl -v -k -u serenred:TU_CONTRASEÑA "imaps://buzon.mre.es/INBOX;UID=1"
+Con -v aparece el diálogo: líneas > (lo que envía el cliente) y < (lo que responde el servidor). Reconocerás LOGIN, SELECT y FETCH, los mismos comandos que escribiste a mano en el paso 4. Un cliente de correo es, en esencia, un programa que habla IMAP.
+Cómo encuentra el servidor:
+dig +short A buzon.mre.es
+dig +short MX mre.es
+El cliente usa el registro A del buzón; el MX solo lo usan los servidores para decidir a dónde enviar.
+Experimentos:
+• Contraseña incorrecta: curl -sk -u serenred:mala "imaps://buzon.mre.es/"; echo $? termina con el código 67 (acceso denegado). En la instancia 4, busca auth failed en el registro.
+• Sin cifrar: curl -s -u serenred:TU_CONTRASEÑA "imap://buzon.mre.es/" es rechazado, porque el servidor exige TLS.
+• POP3 con el mismo cliente: curl -sk -u serenred:TU_CONTRASEÑA "pop3s://buzon.mre.es/" lista los mensajes. Compáralo con IMAP.
+• La prueba de la lectura, en la instancia 4: sudo grep -E 'imap-login|Logged out' /var/log/mail.log | tail. Aparece quién entró, desde qué IP y con TLS.
+Preguntas:
+1.  ¿Qué dos máquinas «empujan» el mensaje y cuál lo «consulta»?
+2.  ¿Por qué el cliente receptor no usa el registro MX?
+3.  ¿Dónde estuvo guardado el mensaje hasta que se leyó?
+8. Síntesis e informe
+Rellena la tabla con los datos de tu propio envío:
+Máquina
+Programa
+Identificador
+Protocolo y puerto
+¿Autenticación?
+1
+swaks
 
-# Envío autenticado de bernat a mar (mismo dominio, entrega local)
-swaks --to mar@tudominio.es --from bernat@tudominio.es \
-  --server mail.tudominio.es --port 587 --tls \
-  --auth LOGIN --auth-user bernat --auth-password 'CONTRASEÑA'
+SMTP 587
 
-# Envío a un buzón externo verificado en SES (sale por el relé)
-swaks --to tuusuario@gmail.com --from bernat@tudominio.es \
-  --server mail.tudominio.es --port 587 --tls \
-  --auth LOGIN --auth-user bernat --auth-password 'CONTRASEÑA'
-Pruebas de recepción y análisis
-1.  Desde tu cuenta externa, envía un correo a mar@tudominio.es y léelo en Thunderbird.
-2.  Revisa los registros:
-sudo journalctl -u postfix -u dovecot -f
-sudo tail -f /var/log/mail.log   # si existe rsyslog
-sudo postqueue -p                 # cola de correo
-3.  En el correo recibido, abre el código fuente y analiza las cabeceras Received (de abajo arriba), Authentication-Results (SPF, DKIM y DMARC) y Return-Path.
-4.  Opcional: comprueba la configuración con herramientas públicas como mail-tester.com y MXToolbox.
-5.  Comprueba que no eres un relé abierto: desde una máquina externa, intenta enviar un correo sin autenticarte a un dominio ajeno; debe ser rechazado.
-12. Problemas frecuentes
-Síntoma
-Causas habituales
-No llega correo de fuera
-Registro MX o A mal puesto, puerto 25 cerrado en el grupo de seguridad, Postfix escuchando solo en localhost
-Dovecot no autentica
-Socket private/auth sin permisos, disable_plaintext_auth sin TLS, usuario sin contraseña
-El envío a Gmail falla
-SES en modo sandbox y destinatario no verificado; credenciales SMTP incorrectas (hay que usar las de SES, no las claves de AWS)
-Error de certificado
-El certificado no coincide con el nombre del servidor, o Postfix/Dovecot no se reiniciaron tras emitirlo
-Correo recibido en spam
-Faltan SPF, DKIM o DMARC, o dominio nuevo sin reputación
-Correos duplicados o en bucle
-Dominio mal configurado en mydestination
-13. Ampliaciones opcionales
-• Buzones virtuales y alias.
-• Antispam (Rspamd o SpamAssassin) y antivirus (ClamAV).
-• fail2ban para proteger SMTP e IMAP.
-• Recibir también por SES (reglas de recepción con S3) y comparar con la recepción directa.
-• Automatizar el despliegue con CloudFormation, Terraform o un script de user data.
-• Registrar el DNS inverso (PTR) de la Elastic IP y estudiar cómo afecta a la reputación.
-14. Limpieza de recursos (obligatoria)
-Para evitar cargos, al terminar elimina:
-1.  La instancia EC2 (terminar) y su volumen.
-2.  La Elastic IP (liberar).
-3.  El usuario de IAM de las credenciales SMTP y las identidades de SES.
-4.  Los registros y la zona de Route 53 que ya no necesites.
-5.  El grupo de seguridad y el par de claves.
+2
+Postfix
+
+
+
+3
+Postfix
+
+
+
+4
+Dovecot
+
+
+
+5
+curl / openssl
+
+
+
+Entrega:
+1.  Un diagrama del recorrido, con el programa, el protocolo y el puerto en cada flecha.
+2.  La tabla anterior rellena.
+3.  Una captura de cada paso (la salida de swaks, los registros de las instancias 2, 3 y 4, el mensaje en el buzón y la lectura en la instancia 5).
+4.  Las respuestas a las preguntas de cada paso.
+5.  Respuestas a estas preguntas de síntesis:
+    ◦ ¿Por qué decimos que el correo es asíncrono? Usa lo que has visto en la cola y en el buzón.
+    ◦ ¿Qué diferencia hay entre SMTP, LMTP, IMAP y POP3?
+    ◦ ¿Qué has visto que demuestre que el correo, por sí solo, no garantiza quién envía?
+    ◦ ¿Qué falta para tener este servicio en producción? (cifrado entre servidores, SPF, DKIM y DMARC, antispam, copias de seguridad...)
+9. Resumen de comandos
+Para...
+Comando
+Enviar el correo de prueba
+./enviar-correo.sh (instancia 1)
+Leer el correo de prueba
+./leer-correo.sh (instancia 5)
+Seguir los registros
+sudo tail -f /var/log/mail.log
+Seguir un mensaje por su identificador
+sudo grep ID /var/log/mail.log
+Ver la cola de Postfix
+postqueue -p
+Forzar el reintento de la cola
+sudo postqueue -f
+Ver puertos a la escucha
+sudo ss -tlnp
+Ver la configuración de Postfix
+postconf -n
+Consultar el DNS
+dig +short MX mre.es
+Hablar IMAP a mano
+openssl s_client -connect localhost:993 -quiet
+10. Limpieza
+Al terminar, elimina la pila desde CloudFormation. Se borrarán las cinco instancias, la red, el DNS privado y los grupos de seguridad.
+
+-->
+---
+<!--
+
+Texto original
+
+Apuntes de la práctica: el servicio de correo electrónico en cinco pasos
+Servicios en red · práctica de 7 horas · cinco instancias EC2 en una red aislada
+1. Visión general
+En esta práctica seguirás un mensaje desde que alumno@edu.gva.es lo envía hasta que serenred@mre.es lo lee. Cada paso corresponde a una instancia. No hay que configurar nada: se trata de observar (registros, ficheros y protocolos) y explicar lo que ocurre. Todo sucede en una red aislada, así que el correo no sale a Internet.
+Paso
+Instancia
+Función
+Agente
+Protocolo
+1
+1-cliente-emisor
+Redacta y envía el mensaje
+MUA
+SMTP 587, hacia la instancia 2
+2
+2-servidor-origen
+Servidor de edu.gva.es
+MTA
+SMTP 25, hacia la instancia 3
+3
+3-servidor-destino
+Servidor de mre.es
+MTA
+LMTP 24, hacia la instancia 4
+4
+4-buzon
+Guarda el mensaje y da acceso a él
+MDA + IMAP/POP3
+IMAP 993 y POP3 995
+5
+5-cliente-receptor
+Lee el correo
+MUA
+IMAP 993, hacia la instancia 4
+Recorrido: alumno@edu.gva.es → (1) → SMTP 587 → (2) → SMTP 25 → (3) → LMTP 24 → (4) ← IMAP 993 ← (5) serenred@mre.es.
+Observa que el envío es un empuje (cada servidor entrega al siguiente) y la lectura es una consulta: el cliente receptor va a buscar el mensaje al buzón.
+Conceptos clave
+Concepto
+Qué es
+MUA
+Agente de usuario: el cliente de correo que escribe y lee mensajes
+MTA
+Agente de transferencia: el servidor que recibe y reenvía mensajes (Postfix)
+MDA
+Agente de entrega: deposita el mensaje en el buzón (aquí, Dovecot por LMTP)
+Registro MX
+Registro del DNS que indica qué servidor recibe el correo de un dominio
+SMTP, puerto 25
+Transferencia entre servidores, sin autenticar a los usuarios
+Submission, puerto 587
+Envío de los usuarios a su servidor, con TLS y autenticación obligatorios
+LMTP, puerto 24
+Variante de SMTP para entregar un mensaje en un buzón
+IMAP y POP3
+Protocolos de acceso al buzón; IMAP mantiene los mensajes en el servidor
+Maildir
+Formato de buzón: un fichero por mensaje, en las carpetas new, cur y tmp
+Identificador de cola
+Número que Postfix da al mensaje en cada servidor; cambia en cada salto
+Message-ID
+Identificador del mensaje; es el mismo en todos los servidores
+2. Planificación de las 7 horas
+Bloque
+Duración
+Contenido
+Introducción y despliegue
+40 min
+Repaso del esquema y de los conceptos mientras se instala la pila
+Paso 1: cliente emisor
+45 min
+Enviar el correo y leer la conversación SMTP
+Paso 2: servidor de origen
+70 min
+Registro, autenticación, DNS y cola
+Descanso
+15 min
+
+Paso 3: servidor de destino
+60 min
+Dominio virtual, usuario inexistente, relé y suplantación
+Paso 4: buzón
+60 min
+LMTP, Maildir, IMAP y POP3
+Paso 5: cliente receptor
+45 min
+Lectura por IMAP y consulta al DNS
+Síntesis e informe
+50 min
+Diagrama del recorrido, tabla y preguntas finales
+Limpieza
+10 min
+Eliminar la pila
+Margen
+25 min
+Imprevistos y repetición de pruebas
+Cómo trabajar: conéctate a cada instancia desde la consola de AWS (EC2, instancia, Conectar). Mantén abiertas varias pestañas, una por instancia. En las instancias 2, 3 y 4 los registros están en /var/log/mail.log; puedes seguirlos en directo con sudo tail -f /var/log/mail.log. En los comandos, sustituye TU_CONTRASEÑA por la contraseña de clase.
+Regla de oro: si un experimento detiene un servicio, vuelve a arrancarlo al terminar.
+3. Paso 1: el cliente emisor (instancia 1)
+Idea principal: un cliente de correo (MUA) entrega el mensaje a su servidor, no al del destinatario. Lo hace por el puerto 587, con cifrado y autenticándose.
+Cómo se envía:
+./enviar-correo.sh
+El script ejecuta swaks, un cliente de línea de comandos. El mismo envío escrito a mano:
+swaks --to serenred@mre.es --from alumno@edu.gva.es \
+  --server mail.edu.gva.es --port 587 --tls \
+  --auth LOGIN --auth-user alumno --auth-password 'TU_CONTRASEÑA'
+Qué observar (-> es lo que envía el cliente y <- lo que responde el servidor):
+• EHLO: el cliente se presenta y el servidor lista sus capacidades.
+• STARTTLS: la conexión pasa a ir cifrada.
+• AUTH LOGIN y la respuesta 235 ... Authentication successful.
+• MAIL FROM (remitente), RCPT TO (destinatario) y DATA (el mensaje).
+• La línea final 250 2.0.0 Ok: queued as XXXXXXXX: el servidor ha aceptado el mensaje y lo ha puesto en cola. Anota ese identificador, lo necesitarás en el paso 2.
+Variantes para entender el protocolo:
+• Quita --tls: el servidor no permite autenticarse sin cifrado.
+• Quita las tres opciones --auth...: el servidor rechaza el envío.
+Preguntas:
+1.  ¿Qué significa que el mensaje esté «en cola»? ¿Ha llegado ya al destinatario?
+2.  ¿Por qué el cliente se conecta a mail.edu.gva.es y no a mre.es?
+3.  ¿Qué diferencia hay entre MAIL FROM y la cabecera From del mensaje?
+4. Paso 2: el servidor de origen (instancia 2)
+Idea principal: el servidor del dominio de origen autentica al usuario, guarda el mensaje en una cola, busca en el DNS el servidor de destino y se lo entrega. Es la máquina donde más cosas ocurren.
+El registro del mensaje:
+sudo grep ID_DE_COLA /var/log/mail.log
+Verás varias líneas con el mismo identificador. Fíjate en:
+• sasl_username=alumno: el servidor sabe quién envía porque se autenticó.
+• La secuencia de programas smtpd, cleanup, qmgr y smtp: recepción, procesado, cola y reenvío.
+• relay=mail.mre.es[10.20.1.13]:25: el servidor de destino que ha elegido.
+• delays=a/b/c/d: los cuatro tiempos (espera antes de la cola, tiempo en cola, conexión y transmisión).
+• status=sent (250 ... queued as OTRO_ID): el servidor 3 ha aceptado el mensaje y le ha dado su propio identificador. Anótalo para el paso 3.
+• removed: el mensaje ya no está en esta cola.
+Cómo ha encontrado el destino (DNS):
+dig +short MX mre.es
+dig +short A mail.mre.es
+Los puertos y la configuración:
+sudo ss -tlnp | grep -E ':(25|587)'
+postconf -n | grep -E 'myhostname|mydestination|mynetworks|smtpd_relay'
+postconf -M submission/inet
+El mismo programa escucha en dos puertos con reglas distintas: el 587 exige TLS y autenticación; el 25, no.
+Experimento 1: rechazo de quien no se autentica (desde la instancia 1):
+swaks --to serenred@mre.es --from alumno@edu.gva.es \
+  --server mail.edu.gva.es --port 25
+El servidor responde Relay access denied. En la instancia 2, busca la línea NOQUEUE: reject del registro. Un servidor que reenviara correo a cualquiera sería un relé abierto, y lo usarían los emisores de spam.
+Experimento 2: contraseña incorrecta. Repite el envío del paso 1 con una contraseña errónea. El servidor responde 535 authentication failed y en el registro aparece SASL LOGIN authentication failed.
+Experimento 3: el correo es asíncrono (la cola):
+1.  En la instancia 3: sudo systemctl stop postfix.
+2.  En la instancia 1: ./enviar-correo.sh. El cliente recibe un éxito igualmente.
+3.  En la instancia 2: postqueue -p. El mensaje está en cola; el registro muestra el motivo (Connection refused) y status=deferred.
+4.  En la instancia 3: sudo systemctl start postfix.
+5.  En la instancia 2: sudo postqueue -f y comprueba que la cola se vacía y el mensaje se entrega.
+Preguntas:
+1.  ¿Qué diferencia hay entre el puerto 25 y el 587 en este servidor?
+2.  ¿Cómo sabe el servidor a qué máquina entregar el mensaje?
+3.  En el experimento 3, ¿qué vio el usuario en el cliente? ¿Por qué?
+5. Paso 3: el servidor de destino (instancia 3)
+Idea principal: el servidor de mre.es recibe el correo de otros servidores sin autenticarlos, pero comprueba que el destinatario existe y solo acepta correo para su propio dominio. Después se lo entrega al buzón por LMTP.
+El registro del mensaje (con el identificador que te dio la instancia 2):
+sudo grep OTRO_ID /var/log/mail.log
+Fíjate en:
+• No hay sasl_username: entre servidores no hay autenticación.
+• El identificador de cola es distinto, pero el message-id es el mismo que en el servidor anterior.
+• postfix/lmtp y relay=buzon.mre.es[10.20.1.14]:24: la entrega al buzón es por LMTP y a otra máquina.
+• status=sent y Saved: el buzón ha confirmado que lo guardó.
+La tabla de buzones válidos:
+cat /etc/postfix/vmailbox
+postconf -n | grep -E 'virtual|mydestination'
+mre.es no está en mydestination: se gestiona como dominio virtual, con una lista de buzones y entrega por LMTP a otra máquina.
+Experimento 1: destinatario inexistente (desde la instancia 1, hablando directamente con el servidor 3):
+swaks --to nadie@mre.es --from alumno@edu.gva.es \
+  --server mail.mre.es --port 25
+El rechazo llega en el momento del RCPT TO (User unknown in virtual mailbox table). Es mejor rechazar en el acto que aceptar y devolver un rebote después.
+Experimento 2: este servidor no es un relé abierto:
+swaks --to alguien@gmail.com --from alumno@edu.gva.es \
+  --server mail.mre.es --port 25
+El servidor responde Relay access denied: solo acepta correo para su dominio.
+Experimento 3: suplantación del remitente (solo dentro del laboratorio):
+swaks --to serenred@mre.es --from director@edu.gva.es \
+  --server mail.mre.es --port 25
+El servidor lo acepta, aunque ese remitente no existe y nadie ha demostrado ser él. Más adelante podrás leer ese mensaje en la instancia 5. Esto es el spoofing, y el motivo de que existan SPF, DKIM y DMARC (aquí no están configurados).
+Experimento 4: la cola, un salto más adelante. En la instancia 4, sudo systemctl stop dovecot; en la 1, envía un correo; en la 3, postqueue -p muestra el mensaje retenido con status=deferred, mientras la cola de la instancia 2 está vacía. Después, sudo systemctl start dovecot en la 4 y sudo postqueue -f en la 3.
+Preguntas:
+1.  ¿Por qué este servidor no pide contraseña y el de la instancia 2 sí?
+2.  ¿Qué diferencia hay entre el identificador de cola y el message-id?
+3.  En el experimento 4, ¿qué máquina es responsable del mensaje y cuál ya no?
+4.  ¿Qué riesgo tiene que un servidor acepte cualquier remitente?
+6. Paso 4: el buzón (instancia 4)
+Idea principal: es la única máquina donde el mensaje se queda. Dovecot lo recibe por LMTP, lo guarda como un fichero y da acceso a él por IMAP y POP3.
+La entrega, en el registro:
+sudo tail -n 20 /var/log/mail.log
+Busca lmtp(serenred)... msgid=<...>: saved mail to INBOX. El msgid es el mismo message-id de las otras máquinas.
+El mensaje es un fichero:
+sudo ls -l /home/serenred/Maildir/new/
+sudo cat /home/serenred/Maildir/new/*
+Fíjate en:
+• Maildir tiene las carpetas new (sin leer), cur (leídos) y tmp (en entrega). Un mensaje es un fichero de texto.
+• Las cabeceras Received:, una por cada servidor. Se leen de abajo arriba y cuentan el recorrido.
+• Return-Path y Delivered-To, que añade el último eslabón.
+Lectura por IMAP, a mano:
+openssl s_client -connect localhost:993 -quiet
+a1 LOGIN serenred TU_CONTRASEÑA
+a2 LIST "" "*"
+a3 SELECT INBOX
+a4 FETCH 1 BODY[]
+a5 LOGOUT
+Después, comprueba sudo ls /home/serenred/Maildir/new/ /home/serenred/Maildir/cur/: el mensaje ha pasado de new a cur y su nombre termina en :2,S (leído). El estado se guarda en el propio nombre del fichero.
+IMAP frente a POP3:
+openssl s_client -connect localhost:995 -quiet
+USER serenred
+PASS TU_CONTRASEÑA
+STAT
+LIST
+RETR 1
+QUIT
+POP3 es más simple: lista y descarga, sin carpetas ni marcas de leído. No uses DELE, para no borrar el mensaje.
+Qué escucha este servidor:
+sudo ss -tlnp | grep dovecot
+Puertos 24 (LMTP), 143 y 993 (IMAP), 110 y 995 (POP3). El 24 no pide autenticación: solo es seguro porque la red lo limita al tráfico interno.
+Experimento: cifrado obligatorio:
+printf 'a1 LOGIN serenred x\r\na2 LOGOUT\r\n' | nc localhost 143
+El servidor responde que la autenticación en claro no está permitida: no deja ni probar la contraseña sin cifrado.
+Preguntas:
+1.  ¿Cuántas líneas Received: hay? ¿Por qué esa cantidad?
+2.  ¿Por qué cambia el fichero de new a cur?
+3.  Si leyeras el correo desde el móvil y el ordenador, ¿qué protocolo mantendría ambos al día?
+4.  ¿Necesita serenred estar conectado para recibir el mensaje?
+7. Paso 5: el cliente receptor (instancia 5)
+Idea principal: el mensaje no llega al cliente: es el cliente quien va a buscarlo al buzón, por IMAP y con TLS. Los clientes no guardan registros; la prueba de lo que hacen está en la instancia 4.
+Leer el correo:
+./leer-correo.sh
+Verás las carpetas del buzón y el mensaje completo. Localiza las tres líneas Received: y las cabeceras From, To, Subject, Date y Message-ID.
+Ver la conversación IMAP:
+curl -v -k -u serenred:TU_CONTRASEÑA "imaps://buzon.mre.es/INBOX;UID=1"
+Con -v aparece el diálogo: líneas > (lo que envía el cliente) y < (lo que responde el servidor). Reconocerás LOGIN, SELECT y FETCH, los mismos comandos que escribiste a mano en el paso 4. Un cliente de correo es, en esencia, un programa que habla IMAP.
+Cómo encuentra el servidor:
+dig +short A buzon.mre.es
+dig +short MX mre.es
+El cliente usa el registro A del buzón; el MX solo lo usan los servidores para decidir a dónde enviar.
+Experimentos:
+• Contraseña incorrecta: curl -sk -u serenred:mala "imaps://buzon.mre.es/"; echo $? termina con el código 67 (acceso denegado). En la instancia 4, busca auth failed en el registro.
+• Sin cifrar: curl -s -u serenred:TU_CONTRASEÑA "imap://buzon.mre.es/" es rechazado, porque el servidor exige TLS.
+• POP3 con el mismo cliente: curl -sk -u serenred:TU_CONTRASEÑA "pop3s://buzon.mre.es/" lista los mensajes. Compáralo con IMAP.
+• La prueba de la lectura, en la instancia 4: sudo grep -E 'imap-login|Logged out' /var/log/mail.log | tail. Aparece quién entró, desde qué IP y con TLS.
+Preguntas:
+1.  ¿Qué dos máquinas «empujan» el mensaje y cuál lo «consulta»?
+2.  ¿Por qué el cliente receptor no usa el registro MX?
+3.  ¿Dónde estuvo guardado el mensaje hasta que se leyó?
+8. Síntesis e informe
+Rellena la tabla con los datos de tu propio envío:
+Máquina
+Programa
+Identificador
+Protocolo y puerto
+¿Autenticación?
+1
+swaks
+
+SMTP 587
+
+2
+Postfix
+
+
+
+3
+Postfix
+
+
+
+4
+Dovecot
+
+
+
+5
+curl / openssl
+
+
+
+Entrega:
+1.  Un diagrama del recorrido, con el programa, el protocolo y el puerto en cada flecha.
+2.  La tabla anterior rellena.
+3.  Una captura de cada paso (la salida de swaks, los registros de las instancias 2, 3 y 4, el mensaje en el buzón y la lectura en la instancia 5).
+4.  Las respuestas a las preguntas de cada paso.
+5.  Respuestas a estas preguntas de síntesis:
+    ◦ ¿Por qué decimos que el correo es asíncrono? Usa lo que has visto en la cola y en el buzón.
+    ◦ ¿Qué diferencia hay entre SMTP, LMTP, IMAP y POP3?
+    ◦ ¿Qué has visto que demuestre que el correo, por sí solo, no garantiza quién envía?
+    ◦ ¿Qué falta para tener este servicio en producción? (cifrado entre servidores, SPF, DKIM y DMARC, antispam, copias de seguridad...)
+9. Resumen de comandos
+Para...
+Comando
+Enviar el correo de prueba
+./enviar-correo.sh (instancia 1)
+Leer el correo de prueba
+./leer-correo.sh (instancia 5)
+Seguir los registros
+sudo tail -f /var/log/mail.log
+Seguir un mensaje por su identificador
+sudo grep ID /var/log/mail.log
+Ver la cola de Postfix
+postqueue -p
+Forzar el reintento de la cola
+sudo postqueue -f
+Ver puertos a la escucha
+sudo ss -tlnp
+Ver la configuración de Postfix
+postconf -n
+Consultar el DNS
+dig +short MX mre.es
+Hablar IMAP a mano
+openssl s_client -connect localhost:993 -quiet
+10. Limpieza
+Al terminar, elimina la pila desde CloudFormation. Se borrarán las cinco instancias, la red, el DNS privado y los grupos de seguridad.
+
+-->
