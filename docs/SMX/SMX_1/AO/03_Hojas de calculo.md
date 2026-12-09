@@ -925,10 +925,11 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
             ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-6.png){ .leftsietecinco .margintopbottom10}<br>
     
     !!! exercise "Hoja 2 - Pruebas de acceso a la universidad 3/3"
-    **Trabajos a realizar**  
-    Insertar una gráfica con un resultado similar al de la siguiente imagen.    
-    Sois libres de personalizar la imagen añadiendo, titulo, color de fondo, color de líneas, etc...
-    ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-7.png){ .leftsietecinco .margintopbottom10}<br>
+        !!! abstract "Trabajos a realizar"
+            - Insertar una gráfica con un resultado similar al de la siguiente imagen.    
+            - Sois libres de personalizar la imagen añadiendo, titulo, color de fondo, color de líneas, etc...
+        !!! success"Resultado final"
+            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-7.png){ .leftsietecinco .margintopbottom10}<br>
 
     !!! warning "Entrega de la tarea"
         Subir la tarea a AULES en el apartado correspondiente.  
