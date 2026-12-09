@@ -225,9 +225,9 @@ schedule: 233h - 7h/w
 
     !!! abstract "Variantes para entender el protocolo:
         - Quitar --tls: → Observar qué ocurre entonces.
-• Quita las tres opciones --auth...: el servidor rechaza el envío."
-    - Observa la conversación entre cliente y servidor, y anota el identificador de cola que te da el servidor.
-    - Comprueba que el mensaje ha llegado al buzón de serenred en la instancia 4.
+        - Quitar las tres opciones --auth...: → Observar qué ocurre entonces.
+        - Observar la conversación entre cliente y servidor, y anota el identificador de cola que te da el servidor.
+         
 
 # hasta aqui
 
