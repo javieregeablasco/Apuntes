@@ -11,7 +11,8 @@ schedule: 96h - 3h/s
 ---
 
 # **UT. 7 - Dockers y Cloud Formation**
-![Descripción de la imagen](../AWS/ut7/doc-1.webp){ .trescinco }
+<!-- ![Descripción de la imagen](../AWS/ut7/doc-1.webp){ .trescinco } -->
+![Descripción de la imagen](./ut7/docker/dock-25.jpg){ .trescinco }
 <br>
 
 **Resultados de aprendizaje y criterios de evaluacion que se evaluarán en esta unidad.**  

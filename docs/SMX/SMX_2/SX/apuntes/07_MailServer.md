@@ -10,7 +10,7 @@ keywords: SMX, SMR, SX, SR
 schedule: 233h - 7h/w
 ---
 
-![Descripción de la imagen](./img_6/img_6_1.png){ .img2 .marginbottom40}
+![Descripción de la imagen](./img_7/img-7-3.jpg){ .cien .marginbottom40}
 
 **Resultados de aprendizaje y criterios de evaluacion que se evaluarán en esta unidad.**  
 
@@ -173,7 +173,7 @@ schedule: 233h - 7h/w
     |5|5-cliente-receptor|Lee el correo|MUA|IMAP 993, hacia la instancia 4|
 
 !!! tip "Recorrido del mensaje"
-    - `alumno@edu.gva.es` → (1) → SMTP 587 → (2) → SMTP 25 → (3) → LMTP 24 → (4) ← IMAP 993 ← (5) `serenred@mre.es`.
+    - `alumno@edu.gva.es` → (1) → SMTP 587 → (2) → SMTP 25 → (3) → LMTP 24 → (4) → IMAP 993 → (5) → `serenred@mre.es`.
     - Observar que el envío es **un empuje** (cada servidor entrega al siguiente) y la lectura es una consulta: el cliente receptor va a buscar el mensaje al buzón.
 
 !!! tip "Conceptos clave"
@@ -208,53 +208,93 @@ schedule: 233h - 7h/w
 
 - El script ejecuta **swaks**, programa para enviar correos desde la línea de comandos.
 - El mismo envío escrito a mano:
-       ```bash
-       swaks --to serenred@mre.es --from alumno@edu.gva.es \
-       --server mail.edu.gva.es --port 587 --tls \
-       --auth LOGIN --auth-user alumno --auth-password 'TU_CONTRASEÑA'
-       ```
-  !!! note "Qué observar"
-      :one: -> es lo que envía el cliente y <- lo que responde el servidor.
-      :two: EHLO: el cliente se presenta y el servidor lista sus capacidades.
-      :three:STARTTLS: la conexión pasa a ir cifrada.
-      :four: AUTH LOGIN y la respuesta 235 ... Authentication successful.
-      :five: MAIL FROM (remitente), RCPT TO (destinatario) y DATA (el mensaje).
-      :six: La línea final 250 2.0.0 Ok: queued as XXXXXXXX: el servidor ha aceptado el mensaje y lo ha puesto en cola. Anota ese identificador, lo necesitarás en el paso 2.
+
+      ```bash
+      swaks --to serenred@mre.es \
+      --from alumno@edu.gva.es \
+      --server mail.edu.gva.es --port 587 --tls \
+      --auth LOGIN --auth-user alumno --auth-password <'TU_CONTRASEÑA'>
+      --header "Subject: Prueba de la practica" \
+      --body "Hola, este es un mensaje de prueba."
+      ```
+
+    !!! note "Qué observar"
+        :one: `->` es lo que envía el cliente y `<-` lo que responde el servidor.  
+        :two: **EHLO**: el cliente se presenta y el servidor lista sus capacidades.  
+        :three: **STARTTLS**: la conexión pasa a ir cifrada.  
+        :four: **AUTH LOGIN** y la respuesta 235 ... Authentication successful.  
+        :five: **MAIL FROM** (remitente), RCPT TO (destinatario) y DATA (el mensaje).  
+        :six: La línea final 250 2.0.0 Ok: queued as XXXXXXXX: el servidor ha aceptado el mensaje y lo ha puesto en cola. Anotar ese identificador, lo necesitarás en el paso 2.
 
 !!! tip "Tareas a realizar"
 
-    !!! abstract "Variantes para entender el protocolo:
-        - Quitar --tls: → Observar qué ocurre entonces.
-        - Quitar las tres opciones --auth...: → Observar qué ocurre entonces.
-        - Observar la conversación entre cliente y servidor, y anotar el identificador de cola que devuelve el servidor.
+    !!! abstract "Entender el protocolo:"
+        1. **Observar la conversación** entre cliente y servidor, y anotar el identificador de cola que devuelve el servidor.
+        1. **Quitar** `--tls`: → Observar qué ocurre entonces.
+        1. **Quitar** las tres opciones `--auth...`: → Observar qué ocurre entonces.
+        1. **Detener la instancia 2** → Observar qué ocurre entonces.
+    
+    !!! abstract "Modificar el script de la siguiente manera"
+        ```ini
+        swaks --to serenred@mre.es \
+              --from alumno@edu.gva.es \
+              --server mail.edu.gva.es --port 587 --tls \
+              --auth LOGIN --auth-user alumno --auth-password <'TU_CONTRASEÑA'>
+              --header "From: Sistemas <bulkmail@edu.gva.es>" \
+              --header "Subject: Prueba de la practica" \
+              --body "Hola, este es un mensaje de prueba."
+        ```      
          
+        - ¿Qué diferencia hay entre `MAIL FROM` y la cabecera `From` del mensaje? Comparar con el log anterior.
 
-# hasta aqui
+    !!! question "Preguntas a responder"
+        1. ¿Qué significa que el mensaje esté «en cola»? ¿Ha llegado ya al destinatario?
+        1. ¿Por qué el cliente se conecta a mail.edu.gva.es y no a mre.es?
+    
+
+### 8.4 - Paso 2 - El servidor de origen (instancia 2)
+
+- **Idea principal**: el servidor del dominio de origen autentica al usuario, guarda el mensaje en una cola, busca en el DNS el servidor de destino y se lo entrega.
+- En este caso **Postfix** hará de agente de transferencia de correo (MTA).
+
+!!! tip "Comando para consultar el log del servidor"
+    ```bash
+    sudo tail -f /var/log/mail.log
+    ```
+
+!!! tip "Seguir un mensaje por su identificador"
+    ```bash
+    sudo grep ID /var/log/mail.log
+    ```
+
+!!! tip "Tareas a realizar"
+    !!! abstract "Entender el protocolo:"
+        - **Acceder** al tratamiento de un mensaje por su identificador o leyendo el `log` de **Postfix**.  
+        :one: `postfix/submission/smtpd[PID]: ID:...`: Se ha establecido la conexión con el cliente y se ha recibido el mensaje.  
+        :two: `postfix/cleanup[PID]: ID:...`: Se ha procesado el mensaje y se ha puesto en cola.  
+        :three: `postfix/qmgr[PID]: ID:...`: Se ha sacado de la cola y se ha enviado al servidor de destino.  
+        :four: `postfix/smtp[PID]: ID:...`: Se ha establecido la conexión con el servidor de destino y se ha entregado el mensaje.  
+        :five: `postfix/qmgr[PID]`: Se ha eliminado el mensaje de la cola.  
+
+        - **Buscar** `sasl_username` y `sasl_method`     
+        :one: → **sasl_username=alumno**: el servidor sabe quién envía porque se autenticó.  
+        :two: → **sasl_method=LOGIN**: el método de autenticación usado.
+
+        
+    !!! question "Preguntas a responder"
+
+
+
+## hasta aqui
 
 <!--
 
-Variantes para entender el protocolo:
-• Quita --tls: el servidor no permite autenticarse sin cifrado.
-• Quita las tres opciones --auth...: el servidor rechaza el envío.
-Preguntas:
-1.  ¿Qué significa que el mensaje esté «en cola»? ¿Ha llegado ya al destinatario?
-2.  ¿Por qué el cliente se conecta a mail.edu.gva.es y no a mre.es?
-3.  ¿Qué diferencia hay entre MAIL FROM y la cabecera From del mensaje?
 
 
 
 
-4. Paso 2: el servidor de origen (instancia 2)
-Idea principal: el servidor del dominio de origen autentica al usuario, guarda el mensaje en una cola, busca en el DNS el servidor de destino y se lo entrega. Es la máquina donde más cosas ocurren.
-El registro del mensaje:
-sudo grep ID_DE_COLA /var/log/mail.log
-Verás varias líneas con el mismo identificador. Fíjate en:
-• sasl_username=alumno: el servidor sabe quién envía porque se autenticó.
-• La secuencia de programas smtpd, cleanup, qmgr y smtp: recepción, procesado, cola y reenvío.
-• relay=mail.mre.es[10.20.1.13]:25: el servidor de destino que ha elegido.
-• delays=a/b/c/d: los cuatro tiempos (espera antes de la cola, tiempo en cola, conexión y transmisión).
-• status=sent (250 ... queued as OTRO_ID): el servidor 3 ha aceptado el mensaje y le ha dado su propio identificador. Anótalo para el paso 3.
-• removed: el mensaje ya no está en esta cola.
+
+
 Cómo ha encontrado el destino (DNS):
 dig +short MX mre.es
 dig +short A mail.mre.es
@@ -262,6 +302,7 @@ Los puertos y la configuración:
 sudo ss -tlnp | grep -E ':(25|587)'
 postconf -n | grep -E 'myhostname|mydestination|mynetworks|smtpd_relay'
 postconf -M submission/inet
+
 El mismo programa escucha en dos puertos con reglas distintas: el 587 exige TLS y autenticación; el 25, no.
 Experimento 1: rechazo de quien no se autentica (desde la instancia 1):
 swaks --to serenred@mre.es --from alumno@edu.gva.es \
@@ -412,6 +453,7 @@ Entrega:
     ◦ ¿Qué diferencia hay entre SMTP, LMTP, IMAP y POP3?
     ◦ ¿Qué has visto que demuestre que el correo, por sí solo, no garantiza quién envía?
     ◦ ¿Qué falta para tener este servicio en producción? (cifrado entre servidores, SPF, DKIM y DMARC, antispam, copias de seguridad...)
+
 9. Resumen de comandos
 Para...
 Comando
