@@ -226,7 +226,7 @@ schedule: 233h - 7h/w
     !!! abstract "Variantes para entender el protocolo:
         - Quitar --tls: → Observar qué ocurre entonces.
         - Quitar las tres opciones --auth...: → Observar qué ocurre entonces.
-        - Observar la conversación entre cliente y servidor, y anota el identificador de cola que te da el servidor.
+        - Observar la conversación entre cliente y servidor, y anotar el identificador de cola que devuelve el servidor.
          
 
 # hasta aqui
