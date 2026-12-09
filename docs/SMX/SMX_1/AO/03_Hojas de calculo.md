@@ -842,7 +842,7 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
 
 ### Tarea RA3-CEd-2 - Gráficos
 
-!!! note "Tarea RA3-CEd-2 - Gráficos avanzados"
+!!! note "Tarea RA3-CEd-2 - Gráficos avanzados."
     !!! tip "Descargar el archivo"
         - Descargar y abrir el archivo 'RA3-CEd-2' pinchando en el enlace siguiente: [Descargar archivo](./03_hojas_de_calculo/tareas/RA3-CEd-2%20nombreapellidos.ods).  
 
