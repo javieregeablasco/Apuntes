@@ -840,7 +840,6 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
         1. A partir del momento de apertura de la tarea, dispondréis de **2 semanas** para subir vuestros trabajos.
         1. Pasado ese tiempo la tarea se cerrará y ya no será posible subir vuestras respuestas. 
 
-
 ### Tarea RA3-CEd-2 - Gráficos
 
 !!! note "Tarea RA3-CEd-2 - Gráficos avanzados"
@@ -855,7 +854,7 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
         - La columna **Completado** permite controlar qué parte del trabajo ya está realizado y qué parte queda pendiente.
         - Las  columnas  **Pendiente**  y  **Realizado se  calcularán**  en  función  de  la  Duración  y  el  porcentaje  de Completado.
         !!! success "Aspecto final de la hoja de cálculo."
-            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-4.png){ .left .margintopbottom10}<br>
+            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-4.png){ .left .margintopbottom10}
 
     !!! tip "Hoja 1 - Diagrama de Gantt 2/9."
         !!! abstract "Gráfico"  
@@ -865,13 +864,13 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
             - En **elementos del gráfico** dejamos todos los campos en blanco.
     
         !!! success "Aspecto de la gráfica."
-            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-1.png){ .left .margintopbottom10}<br>
+            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-1.png){ .left .margintopbottom10}
 
     !!! tip "Hoja 1 - Diagrama de Gantt 3/9."
         !!! abstract "Personalización gráfico."
             - Para poder acceder a los menús del gráfico, haremos doble click sobre el gráfico hasta que aparezcan cuadrados rellenos como delimitadores de la gráfica. 
             - Entonces nos aparecerá una barra de herramientas para seleccionar las partes del gráfico a personalizar.  
-            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-2.png){ .leftsietecinco .margintopbottom10}<br>
+            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-2.png){ .leftsietecinco .margintopbottom10}
     
     !!! tip "Hoja 1 - Diagrama de Gantt 4/9."
         !!! abstract "Eje X" 
@@ -892,7 +891,7 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
             - Cambiar los colores de las series al gusto de cada uno.
 
     !!! tip "Hoja 1 - Diagrama de Gantt 8/9."
-        !!! abstract "Para evitar que se vea en la leyenda la serie `Fecha de inicio` haremos:
+        !!! abstract "Para evitar que se vea en la leyenda la serie `Fecha de inicio` haremos:"
             - Ocultar **la entrada de leyenda** para la serie **Fecha de inicio** (pista → opciones).  
 
     !!! tip "Hoja 1 - Diagrama de Gantt 9/9."
