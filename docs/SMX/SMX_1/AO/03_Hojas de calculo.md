@@ -875,15 +875,13 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
             ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-2.png){ .leftsietecinco .margintopbottom10}<br>
     
     !!! exercise "Hoja 1 - Diagrama de Gantt 4/9"
-    **Eje X** 
-
-    - Pestaña escala → Cambiar el orden en que se presentan los elementos del eje X (marcar Dirección inversa). 
+        !!! abstract "Eje X" 
+            - Pestaña escala → Cambiar el orden en que se presentan los elementos del eje X (marcar Dirección inversa). 
     
     !!! exercise "Hoja 1 - Diagrama de Gantt 5/9"
-    **Eje Y**  
-
-    - Pestaña números → Desmarcar **Formato de origen**, en **Categoria** seleccionar **Fecha** y en **Formato**, **01/12/99**.
-    - Pestaña escala, ponemos **Mínimo** a 15/01/2025, **Máximo** a 24/04/2025 e **Intervalo principal** a 10.  
+        !!! abstract "Eje Y" 
+            - Pestaña números → Desmarcar **Formato de origen**, en **Categoria** seleccionar **Fecha** y en **Formato**, **01/12/99**.
+            - Pestaña escala, ponemos **Mínimo** a 15/01/2025, **Máximo** a 24/04/2025 e **Intervalo principal** a 10.  
 
     !!! exercise "Hoja 1 - Diagrama de Gantt 6/9"
     **Serie de datos Fecha inicio**
