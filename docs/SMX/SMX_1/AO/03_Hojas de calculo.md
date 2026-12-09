@@ -902,7 +902,7 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
 
     !!! tip "Hoja 2 - Pruebas de acceso a la universidad 1/3."
         - En la hoja 2 encontrareís una tabla con los resultados de las pruebas de acceso a la universidad de una serie de alumnos.  
-        !!! abstract "Trabajos previos a realizar"
+        !!! abstract "Trabajos previos a realizar."
             - Calcular la media de la parte 1 de las pruebas.
             - Calcular la media de la parte 2 de las pruebas.
             - Calcular la nota PAU que será la media de las partes 1 y 2.
@@ -913,20 +913,20 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
             ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-5.png){ .cien .margintopbottom10}
 
     !!! exercise "Hoja 2 - Pruebas de acceso a la universidad 2/3."
-        !!! abstract "Trabajos a realizar"
+        !!! abstract "Trabajos a realizar."
             - Calcular la media de las notas de la columna (formula → PROMEDIO())
             - Calcular la cantidad de alumnos que han sacado una nota inferior o igual a 3 (formula → CONTAR.SI(Intervalo(); condición)).
             - Calcular la cantidad de alumnos que han sacado la calificación de **NO APTO**. (fórmula → CONTAR.SI(Intervalo(); condición)).
             - Calcular la cantidad de alumnos que han sacado la calificación de "Insuficiente", "Sobresaliente", "Notable", "Bien", "Suficiente" e, "Insuficiente". (fórmula → CONTAR.SI(Intervalo(); condición)).
 
-        !!! success"Resultado final"
+        !!! success "Resultado final."
             ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-6.png){ .cien .margintopbottom10}
     
     !!! exercise "Hoja 2 - Pruebas de acceso a la universidad 3/3."
-        !!! abstract "Trabajos a realizar"
+        !!! abstract "Trabajos a realizar."
             - Insertar una gráfica con un resultado similar al de la siguiente imagen.    
             - Sois libres de personalizar la imagen añadiendo, titulo, color de fondo, color de líneas, etc...
-        !!! success "Resultado final"
+        !!! success "Resultado final."
             ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-7.png){ .cien .margintopbottom10}
 
     !!! warning "Entrega de la tarea."
@@ -941,7 +941,7 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
 
 ### Tarea RA3-CEe - Introducción a las macros
 
-Commo ya hemos visto en el tema sobre libreOffice writer, una macro es una secuencia de instrucciones que permite automatizar tareas repetitivas dentro de LibreOffice.
+- Commo ya hemos visto en el tema sobre libreOffice writer, una macro es una secuencia de instrucciones que permite automatizar tareas repetitivas dentro de LibreOffice.
 
 **¿Para qué sirven?**
 
@@ -956,7 +956,7 @@ Commo ya hemos visto en el tema sobre libreOffice writer, una macro es una secue
 
 !!! exercise "Tarea RA3-CEe"
     !!! exercise "Parte 1 - Grabación de una macro"
-        - Ir a **Herramientas** → **Macros** → **Grabar macros**    
+        - Ir a **Herramientas** → **Macros** → **Grabar macros**
         - Grabar una macro que crea una tabla con unos valores y aplique unos cuantos estilos. 
         - **Nota importante**. Con la versión actual de LibreOffice (25.8.1.1), la grabación de macro sigue siendo experimental. Por ese motivo es importante secuenciar las opraciones durante la grabación. Por ejemplo, primero, definir los datos, luego, la altura y anchura, luego, los colores. De lo contrario es probable que algunos procesos no se ejecuten durante la ejecución posterior de la macro.  
         **Ejemplo de tabla:**
