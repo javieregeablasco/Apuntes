@@ -854,7 +854,7 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
         - La columna **Completado** permite controlar qué parte del trabajo ya está realizado y qué parte queda pendiente.
         - Las  columnas  **Pendiente**  y  **Realizado se  calcularán**  en  función  de  la  Duración  y  el  porcentaje  de Completado.
         !!! success "Aspecto final de la hoja de cálculo."
-            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-4.png){ .left }
+            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-4.png){ .cien }
 
     !!! tip "Hoja 1 - Diagrama de Gantt 2/9."
         !!! abstract "Gráfico"  
@@ -864,7 +864,7 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
             - En **elementos del gráfico** dejamos todos los campos en blanco.
     
         !!! success "Aspecto de la gráfica."
-            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-1.png){ .left }
+            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-1.png){ .cien }
 
     !!! tip "Hoja 1 - Diagrama de Gantt 3/9."
         !!! abstract "Personalización gráfico."
@@ -910,7 +910,7 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
             - Las fórmulas para las celdas de las columnas **Nota final** y **Calificación** ya están puestas pero debereís poner **un formato condicional** que marque en **rojo** las celdas con **Insufiente** y **No apto**.
 
         !!! success "Resultado final hoja de notas."
-            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-5.png){ .leftsietecinco .margintopbottom10}<br>
+            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-5.png){ .cien .margintopbottom10}
 
     !!! exercise "Hoja 2 - Pruebas de acceso a la universidad 2/3"
         !!! abstract "Trabajos a realizar"
@@ -920,14 +920,14 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
             - Calcular la cantidad de alumnos que han sacado la calificación de "Insuficiente", "Sobresaliente", "Notable", "Bien", "Suficiente" e, "Insuficiente". (fórmula → CONTAR.SI(Intervalo(); condición)).
 
         !!! success"Resultado final"
-            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-6.png){ .leftsietecinco .margintopbottom10}<br>
+            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-6.png){ .cien .margintopbottom10}
     
     !!! exercise "Hoja 2 - Pruebas de acceso a la universidad 3/3"
         !!! abstract "Trabajos a realizar"
             - Insertar una gráfica con un resultado similar al de la siguiente imagen.    
             - Sois libres de personalizar la imagen añadiendo, titulo, color de fondo, color de líneas, etc...
         !!! success"Resultado final"
-            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-7.png){ .leftsietecinco .margintopbottom10}<br>
+            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-7.png){ .cien .margintopbottom10}
 
     !!! warning "Entrega de la tarea"
         1. Guardar vuestra tarea como **RA3-CEd-2-NombreApellidosAlumno**.
