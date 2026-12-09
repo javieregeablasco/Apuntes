@@ -352,7 +352,7 @@ Reúne todas las opciones para obtener asistencia, acceder a la documentación o
         - Para valores inferiores a 8 horas se aplicará el estilo Alerta (...).    
         ![Descripción de la imagen](./03_hojas_de_calculo/img/calc28.png){ .leftcincocero .margintop10 .marginbottom20 }<br>   
 
-    !!! tip "9. Aspecto final de la práctica""
+    !!! tip "9. Aspecto final de la práctica"
     ![Descripción de la imagen](./03_hojas_de_calculo/img/calc29.png){ .leftoriginal }<br>   
 
 
