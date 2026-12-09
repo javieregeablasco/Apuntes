@@ -900,7 +900,7 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
         !!! success "Ejemplo de gráfico de Gantt después de configurar estilos."
             ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-3.png){ .cien }
 
-    !!! tip "Hoja 2 - Pruebas de acceso a la universidad 1/3"
+    !!! tip "Hoja 2 - Pruebas de acceso a la universidad 1/3."
         - En la hoja 2 encontrareís una tabla con los resultados de las pruebas de acceso a la universidad de una serie de alumnos.  
         !!! abstract "Trabajos previos a realizar"
             - Calcular la media de la parte 1 de las pruebas.
@@ -912,7 +912,7 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
         !!! success "Resultado final hoja de notas."
             ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-5.png){ .cien .margintopbottom10}
 
-    !!! exercise "Hoja 2 - Pruebas de acceso a la universidad 2/3"
+    !!! exercise "Hoja 2 - Pruebas de acceso a la universidad 2/3."
         !!! abstract "Trabajos a realizar"
             - Calcular la media de las notas de la columna (formula → PROMEDIO())
             - Calcular la cantidad de alumnos que han sacado una nota inferior o igual a 3 (formula → CONTAR.SI(Intervalo(); condición)).
@@ -922,14 +922,14 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
         !!! success"Resultado final"
             ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-6.png){ .cien .margintopbottom10}
     
-    !!! exercise "Hoja 2 - Pruebas de acceso a la universidad 3/3"
+    !!! exercise "Hoja 2 - Pruebas de acceso a la universidad 3/3."
         !!! abstract "Trabajos a realizar"
             - Insertar una gráfica con un resultado similar al de la siguiente imagen.    
             - Sois libres de personalizar la imagen añadiendo, titulo, color de fondo, color de líneas, etc...
         !!! success"Resultado final"
             ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-7.png){ .cien .margintopbottom10}
 
-    !!! warning "Entrega de la tarea"
+    !!! warning "Entrega de la tarea."
         1. Guardar vuestra tarea como **RA3-CEd-2-NombreApellidosAlumno**.
         1. Subir vuestra tarea a la tarea correspondiente de aules.  
         1. Los archivos a subir deberán ser de tipo OpenDocument Spreasheet (.ods) (formato predeterminado de LibreOffice Calc).  
