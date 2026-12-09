@@ -201,18 +201,22 @@ schedule: 233h - 7h/w
 
 - Un cliente de correo (MUA) entrega el mensaje a su servidor, no al del destinatario. Lo hace por el puerto 587, con cifrado y autenticándose.
 
-- Cómo se envía el correo desde la instancia 1:
+- El correo se envía ejecutando, **desde la instancia 1**, el siguiente script.
        ```bash
        ./enviar-correo.sh
+       ```
+
+- El script ejecuta **swaks**, programa para enviar correos desde la línea de comandos. 
+- El mismo envío escrito a mano:
+       ```bash
+       swaks --to serenred@mre.es --from alumno@edu.gva.es \
+       --server mail.edu.gva.es --port 587 --tls \
+       --auth LOGIN --auth-user alumno --auth-password 'TU_CONTRASEÑA'
        ```
 
 # hasta aqui
 
 <!--
-El script ejecuta swaks, un cliente de línea de comandos. El mismo envío escrito a mano:
-swaks --to serenred@mre.es --from alumno@edu.gva.es \
-  --server mail.edu.gva.es --port 587 --tls \
-  --auth LOGIN --auth-user alumno --auth-password 'TU_CONTRASEÑA'
 Qué observar (-> es lo que envía el cliente y <- lo que responde el servidor):
 • EHLO: el cliente se presenta y el servidor lista sus capacidades.
 • STARTTLS: la conexión pasa a ir cifrada.
