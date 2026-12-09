@@ -854,7 +854,7 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
         - La columna **Completado** permite controlar qué parte del trabajo ya está realizado y qué parte queda pendiente.
         - Las  columnas  **Pendiente**  y  **Realizado se  calcularán**  en  función  de  la  Duración  y  el  porcentaje  de Completado.
         !!! success "Aspecto final de la hoja de cálculo."
-            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-4.png){ .left .margintopbottom10}
+            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-4.png){ .left }
 
     !!! tip "Hoja 1 - Diagrama de Gantt 2/9."
         !!! abstract "Gráfico"  
@@ -864,13 +864,13 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
             - En **elementos del gráfico** dejamos todos los campos en blanco.
     
         !!! success "Aspecto de la gráfica."
-            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-1.png){ .left .margintopbottom10}
+            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-1.png){ .left }
 
     !!! tip "Hoja 1 - Diagrama de Gantt 3/9."
         !!! abstract "Personalización gráfico."
             - Para poder acceder a los menús del gráfico, haremos doble click sobre el gráfico hasta que aparezcan cuadrados rellenos como delimitadores de la gráfica. 
             - Entonces nos aparecerá una barra de herramientas para seleccionar las partes del gráfico a personalizar.  
-            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-2.png){ .leftsietecinco .margintopbottom10}
+            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-2.png){ .leftsietecinco }
     
     !!! tip "Hoja 1 - Diagrama de Gantt 4/9."
         !!! abstract "Eje X" 
@@ -898,7 +898,7 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
         - Personalizar todos los elementos del gráfico al gusto de cada uno.
     
         !!! success "Ejemplo de gráfico de Gantt después de configurar estilos."
-            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-3.png){ .leftsietecinco .margintopbottom10}<br>
+            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-3.png){ .leftsietecinco }
 
     !!! tip "Hoja 2 - Pruebas de acceso a la universidad 1/3"
         - En la hoja 2 encontrareís una tabla con los resultados de las pruebas de acceso a la universidad de una serie de alumnos.  
