@@ -206,7 +206,7 @@ schedule: 233h - 7h/w
        ./enviar-correo.sh
        ```
 
-- El script ejecuta **swaks**, programa para enviar correos desde la línea de comandos. 
+- El script ejecuta **swaks**, programa para enviar correos desde la línea de comandos.
 - El mismo envío escrito a mano:
        ```bash
        swaks --to serenred@mre.es --from alumno@edu.gva.es \
@@ -223,6 +223,7 @@ Qué observar (-> es lo que envía el cliente y <- lo que responde el servidor):
 • AUTH LOGIN y la respuesta 235 ... Authentication successful.
 • MAIL FROM (remitente), RCPT TO (destinatario) y DATA (el mensaje).
 • La línea final 250 2.0.0 Ok: queued as XXXXXXXX: el servidor ha aceptado el mensaje y lo ha puesto en cola. Anota ese identificador, lo necesitarás en el paso 2.
+
 Variantes para entender el protocolo:
 • Quita --tls: el servidor no permite autenticarse sin cifrado.
 • Quita las tres opciones --auth...: el servidor rechaza el envío.
