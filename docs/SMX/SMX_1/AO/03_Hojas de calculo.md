@@ -842,30 +842,31 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
 
 ## HASTA AQUI
 
-### **Tarea RA3-CEd-2 - Gráficos**
-!!! exercice "Tarea RA3-CEd-2 - Gráficos avanzados"
-    !!! exercise "Descargar el archivo" 
-    Descargar y abrir el archivo 'RA3-CEd-2' pinchando en el enlace siguiente: [Descargar archivo](./03_hojas_de_calculo/tareas/RA3-CEd-2%20nombreapellidos.ods).  
-        
-    !!! exercise "Hoja 1 - Diagrama de Gantt 1/9"
-    Un diagrama de Gantt es una herramienta gráfica utilizada para planificar, programar y controlar proyectos. Es muy común en gestión de proyectos, ingeniería, desarrollo de software, educación y cualquier ámbito donde sea necesario organizar actividades en el tiempo.
+### Tarea RA3-CEd-2 - Gráficos
+
+!!! note "Tarea RA3-CEd-2 - Gráficos avanzados"
+    !!! tip "Descargar el archivo"
+        - Descargar y abrir el archivo 'RA3-CEd-2' pinchando en el enlace siguiente: [Descargar archivo](./03_hojas_de_calculo/tareas/RA3-CEd-2%20nombreapellidos.ods).  
+
+    !!! tip "Hoja 1 - Diagrama de Gantt 1/9"
+        - Un diagrama de Gantt es una herramienta gráfica utilizada para planificar, programar y controlar proyectos.
+        - Es muy común en gestión de proyectos, ingeniería, desarrollo de software, educación y cualquier ámbito donde sea necesario organizar actividades en el tiempo.
+        - Partimos de la tabla de la hoja 1.
+        - El proyecto consta de 4 fases, y cada una de ellas consta de 4 procesos que deben realizarse con una Fecha de inicio y durante un número de días determinado. **La Fecha de finalización prevista deberá ser calculada**: Es el resultado de sumar a la fecha de inicio con los días de duración del proceso.
+        - La columna **Completado** permite controlar qué parte del trabajo ya está realizado y qué parte queda pendiente.
+        - Las  columnas  **Pendiente**  y  **Realizado se  calcularán**  en  función  de  la  Duración  y  el  porcentaje  de Completado.
+        !!! success "Aspecto final de la hoja de cálculo."
+            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-4.png){ .left .margintopbottom10}<br>
+
+    !!! tip "Hoja 1 - Diagrama de Gantt 2/9"
+        !!! abstract "Gráfico"  
+            - Seleccionamos cualquier celda de la tabla y creamos un gráfico de barras **en pilas**.
+            - En **rango de datos** no tocamos nada.
+            - En **serie de datos** solo dejamos **Fecha inicio**, **Realizado** y **Pendiente**. 
+            - En **elementos del gráfico** dejamos todos los campos en blanco.
     
-    - Partimos de la tabla de la hoja 1.
-    - El proyecto consta de 4 fases, y cada una de ellas consta de 4 procesos que deben realizarse con una Fecha de inicio y durante un número de días determinado. **La Fecha de finalización prevista deberá ser calculada**: Es el resultado de sumar a la fecha de inicio con los días de duración del proceso.
-    - La columna **Completado** permite controlar qué parte del trabajo ya está realizado y qué parte queda pendiente.
-    - Las  columnas  **Pendiente**  y  **Realizado se  calcularán**  en  función  de  la  Duración  y  el  porcentaje  de Completado.
-    - Aspecto final de la hoja de cálculo.
-    ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-4.png){ .left .margintopbottom10}<br>
-
-    !!! exercise "Hoja 1 - Diagrama de Gantt 2/9"
-    **Gráfico**  
-
-    - Seleccionamos cualquier celda de la tabla y creamos un gráfico de barras **en pilas**.
-    - En **rango de datos** no tocamos nada.
-    - En **serie de datos** solo dejamos **Fecha inicio**, **Realizado** y **Pendiente**. 
-    - En **elementos del gráfico** dejamos todos los campos en blanco.
-    - Aspecto de la gráfica.
-    ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-1.png){ .left .margintopbottom10}<br>
+        !!! success "Aspecto de la gráfica"
+            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-1.png){ .left .margintopbottom10}<br>
 
     !!! exercise "Hoja 1 - Diagrama de Gantt 3/9"
     **Personalización gráfico**  
