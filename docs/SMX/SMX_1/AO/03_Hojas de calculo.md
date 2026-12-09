@@ -840,7 +840,6 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
         1. A partir del momento de apertura de la tarea, dispondréis de **2 semanas** para subir vuestros trabajos.
         1. Pasado ese tiempo la tarea se cerrará y ya no será posible subir vuestras respuestas. 
 
-## HASTA AQUI
 
 ### Tarea RA3-CEd-2 - Gráficos
 
@@ -932,9 +931,14 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
             ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-7.png){ .leftsietecinco .margintopbottom10}<br>
 
     !!! warning "Entrega de la tarea"
-        Subir la tarea a AULES en el apartado correspondiente.  
-        El archivo a subir deberá ser de tipo **.ods** (formato nativo de LibreOffice Calc).  
-        **No se aceptará ningún otro formato de archivo**.  
+        1. Guardar vuestra tarea como **RA3-CEd-2-NombreApellidosAlumno**.
+        1. Subir vuestra tarea a la tarea correspondiente de aules.  
+        1. Los archivos a subir deberán ser de tipo OpenDocument Spreasheet (.ods) (formato predeterminado de LibreOffice Calc).  
+        1. **No se aceptará ningún otro formato de archivo**.
+        1. A partir del momento de apertura de la tarea, dispondréis de **2 semanas** para subir vuestros trabajos.
+        1. Pasado ese tiempo la tarea se cerrará y ya no será posible subir vuestras respuestas. 
+
+## HASTA AQUI
 
 ### **Tarea RA3-CEe - Introducción a las macros**
 Commo ya hemos visto en el tema sobre libreOffice writer, una macro es una secuencia de instrucciones que permite automatizar tareas repetitivas dentro de LibreOffice.
