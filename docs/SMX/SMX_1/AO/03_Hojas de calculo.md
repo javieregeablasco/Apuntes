@@ -896,16 +896,15 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
         !!! abstract "Para evitar que se vea en la leyenda la serie `Fecha de inicio` haremos:
             - Ocultar **la entrada de leyenda** para la serie **Fecha de inicio** (pista → opciones).  
 
-    !!! exercise "Hoja 1 - Diagrama de Gantt 9/9"
-
-    - Personalizar todos los elementos del gráfico al gusto de cada uno.
+    !!! tip "Hoja 1 - Diagrama de Gantt 9/9"
+        - Personalizar todos los elementos del gráfico al gusto de cada uno.
     
-    **Ejemplo de gráfico de Gantt después de configurar estilos**
-    ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-3.png){ .leftsietecinco .margintopbottom10}<br>
+        !!! success "Ejemplo de gráfico de Gantt después de configurar estilos."
+            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-3.png){ .leftsietecinco .margintopbottom10}<br>
 
-    !!! exercise "Hoja 2 - Pruebas de acceso a la universidad 1/3"
-    En la hoja 2 encontrareís una tabla con los resultados de las pruebas de acceso a la universidad de una serie de alumnos.  
-    **Trabajos previos a realizar**
+    !!! tip "Hoja 2 - Pruebas de acceso a la universidad 1/3"
+        - En la hoja 2 encontrareís una tabla con los resultados de las pruebas de acceso a la universidad de una serie de alumnos.  
+        !!! abstract "Trabajos previos a realizar"
 
     - Calcular la media de la parte 1 de las pruebas.
     - Calcular la media de la parte 2 de las pruebas.
