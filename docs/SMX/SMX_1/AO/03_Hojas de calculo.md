@@ -898,7 +898,7 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
         - Personalizar todos los elementos del gráfico al gusto de cada uno.
     
         !!! success "Ejemplo de gráfico de Gantt después de configurar estilos."
-            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-3.png){ .leftsietecinco }
+            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-3.png){ .cien }
 
     !!! tip "Hoja 2 - Pruebas de acceso a la universidad 1/3"
         - En la hoja 2 encontrareís una tabla con los resultados de las pruebas de acceso a la universidad de una serie de alumnos.  
