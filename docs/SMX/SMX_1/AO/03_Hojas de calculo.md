@@ -848,7 +848,7 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
     !!! tip "Descargar el archivo"
         - Descargar y abrir el archivo 'RA3-CEd-2' pinchando en el enlace siguiente: [Descargar archivo](./03_hojas_de_calculo/tareas/RA3-CEd-2%20nombreapellidos.ods).  
 
-    !!! tip "Hoja 1 - Diagrama de Gantt 1/9"
+    !!! tip "Hoja 1 - Diagrama de Gantt 1/9."
         - Un diagrama de Gantt es una herramienta gráfica utilizada para planificar, programar y controlar proyectos.
         - Es muy común en gestión de proyectos, ingeniería, desarrollo de software, educación y cualquier ámbito donde sea necesario organizar actividades en el tiempo.
         - Partimos de la tabla de la hoja 1.
@@ -858,20 +858,21 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
         !!! success "Aspecto final de la hoja de cálculo."
             ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-4.png){ .left .margintopbottom10}<br>
 
-    !!! tip "Hoja 1 - Diagrama de Gantt 2/9"
+    !!! tip "Hoja 1 - Diagrama de Gantt 2/9."
         !!! abstract "Gráfico"  
             - Seleccionamos cualquier celda de la tabla y creamos un gráfico de barras **en pilas**.
             - En **rango de datos** no tocamos nada.
             - En **serie de datos** solo dejamos **Fecha inicio**, **Realizado** y **Pendiente**. 
             - En **elementos del gráfico** dejamos todos los campos en blanco.
     
-        !!! success "Aspecto de la gráfica"
+        !!! success "Aspecto de la gráfica."
             ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-1.png){ .left .margintopbottom10}<br>
 
-    !!! exercise "Hoja 1 - Diagrama de Gantt 3/9"
-    **Personalización gráfico**  
-    Para poder acceder a los menús del gráfico, haremos doble click sobre el gráfico hasta que aparezcan cuadrados rellenos como delimitadores de la gráfica. Entonces nos aparecerá una barra de herramientas para seleccionar las partes del gráfico a personalizar.  
-    ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-2.png){ .leftsietecinco .margintopbottom10}<br>
+    !!! exercise "Hoja 1 - Diagrama de Gantt 3/9."
+        !!! abstract "Personalización gráfico."
+            -Para poder acceder a los menús del gráfico, haremos doble click sobre el gráfico hasta que aparezcan cuadrados rellenos como delimitadores de la gráfica. 
+            - Entonces nos aparecerá una barra de herramientas para seleccionar las partes del gráfico a personalizar.  
+            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-2.png){ .leftsietecinco .margintopbottom10}<br>
     
     !!! exercise "Hoja 1 - Diagrama de Gantt 4/9"
     **Eje X** 
