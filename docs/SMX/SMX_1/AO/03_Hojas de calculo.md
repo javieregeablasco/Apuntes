@@ -869,33 +869,33 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
 
     !!! tip "Hoja 1 - Diagrama de Gantt 3/9."
         !!! abstract "Personalización gráfico."
-            -Para poder acceder a los menús del gráfico, haremos doble click sobre el gráfico hasta que aparezcan cuadrados rellenos como delimitadores de la gráfica. 
+            - Para poder acceder a los menús del gráfico, haremos doble click sobre el gráfico hasta que aparezcan cuadrados rellenos como delimitadores de la gráfica. 
             - Entonces nos aparecerá una barra de herramientas para seleccionar las partes del gráfico a personalizar.  
             ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-2.png){ .leftsietecinco .margintopbottom10}<br>
     
-    !!! tip "Hoja 1 - Diagrama de Gantt 4/9"
+    !!! tip "Hoja 1 - Diagrama de Gantt 4/9."
         !!! abstract "Eje X" 
             - Pestaña escala → Cambiar el orden en que se presentan los elementos del eje X (marcar Dirección inversa). 
     
-    !!! tip "Hoja 1 - Diagrama de Gantt 5/9"
+    !!! tip "Hoja 1 - Diagrama de Gantt 5/9."
         !!! abstract "Eje Y" 
             - Pestaña números → Desmarcar **Formato de origen**, en **Categoria** seleccionar **Fecha** y en **Formato**, **01/12/99**.
             - Pestaña escala, ponemos **Mínimo** a 15/01/2025, **Máximo** a 24/04/2025 e **Intervalo principal** a 10.  
 
-    !!! tip "Hoja 1 - Diagrama de Gantt 6/9"
+    !!! tip "Hoja 1 - Diagrama de Gantt 6/9."
         !!! abstract "Serie de datos `Fecha inicio`."
             - Haremos invisible esta serie seleccionando **Ninguno** en la pestaña **Area**.   
             - En la pestaña **Opciones** dejamos el espaciado en 50% (permite ajustar la altura de las barras).   
 
-    !!! tip "Hoja 1 - Diagrama de Gantt 7/9"
+    !!! tip "Hoja 1 - Diagrama de Gantt 7/9."
         !!! abstract "Serie de datos `Pendiente` y `Realizado`."    
             - Cambiar los colores de las series al gusto de cada uno.
 
-    !!! tip "Hoja 1 - Diagrama de Gantt 8/9"
+    !!! tip "Hoja 1 - Diagrama de Gantt 8/9."
         !!! abstract "Para evitar que se vea en la leyenda la serie `Fecha de inicio` haremos:
             - Ocultar **la entrada de leyenda** para la serie **Fecha de inicio** (pista → opciones).  
 
-    !!! tip "Hoja 1 - Diagrama de Gantt 9/9"
+    !!! tip "Hoja 1 - Diagrama de Gantt 9/9."
         - Personalizar todos los elementos del gráfico al gusto de cada uno.
     
         !!! success "Ejemplo de gráfico de Gantt después de configurar estilos."
