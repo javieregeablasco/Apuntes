@@ -214,12 +214,12 @@ schedule: 233h - 7h/w
        --auth LOGIN --auth-user alumno --auth-password 'TU_CONTRASEÑA'
        ```
   !!! note "Qué observar"
-      -> es lo que envía el cliente y <- lo que responde el servidor.
-      EHLO: el cliente se presenta y el servidor lista sus capacidades.
-      STARTTLS: la conexión pasa a ir cifrada.
-      AUTH LOGIN y la respuesta 235 ... Authentication successful.
-      MAIL FROM (remitente), RCPT TO (destinatario) y DATA (el mensaje).
-      La línea final 250 2.0.0 Ok: queued as XXXXXXXX: el servidor ha aceptado el mensaje y lo ha puesto en cola. Anota ese identificador, lo necesitarás en el paso 2.
+      :one: -> es lo que envía el cliente y <- lo que responde el servidor.
+      :two: EHLO: el cliente se presenta y el servidor lista sus capacidades.
+      :three:STARTTLS: la conexión pasa a ir cifrada.
+      :four: AUTH LOGIN y la respuesta 235 ... Authentication successful.
+      :five: MAIL FROM (remitente), RCPT TO (destinatario) y DATA (el mensaje).
+      :six: La línea final 250 2.0.0 Ok: queued as XXXXXXXX: el servidor ha aceptado el mensaje y lo ha puesto en cola. Anota ese identificador, lo necesitarás en el paso 2.
 
 !!! tip "Tareas a realizar"
 
