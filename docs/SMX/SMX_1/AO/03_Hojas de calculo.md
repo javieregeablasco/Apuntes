@@ -926,7 +926,7 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
         !!! abstract "Trabajos a realizar"
             - Insertar una gráfica con un resultado similar al de la siguiente imagen.    
             - Sois libres de personalizar la imagen añadiendo, titulo, color de fondo, color de líneas, etc...
-        !!! success"Resultado final"
+        !!! success "Resultado final"
             ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-7.png){ .cien .margintopbottom10}
 
     !!! warning "Entrega de la tarea."
@@ -939,7 +939,8 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
 
 ## HASTA AQUI
 
-### **Tarea RA3-CEe - Introducción a las macros**
+### Tarea RA3-CEe - Introducción a las macros
+
 Commo ya hemos visto en el tema sobre libreOffice writer, una macro es una secuencia de instrucciones que permite automatizar tareas repetitivas dentro de LibreOffice.
 
 **¿Para qué sirven?**
