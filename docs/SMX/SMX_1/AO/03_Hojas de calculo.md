@@ -843,7 +843,7 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
 ### Tarea RA3-CEd-2 - Gráficos
 
 !!! note "Tarea RA3-CEd-2 - Gráficos avanzados."
-    !!! tip "Descargar el archivo"
+    !!! tip "Descargar el archivo."
         - Descargar y abrir el archivo 'RA3-CEd-2' pinchando en el enlace siguiente: [Descargar archivo](./03_hojas_de_calculo/tareas/RA3-CEd-2%20nombreapellidos.ods).  
 
     !!! tip "Hoja 1 - Diagrama de Gantt 1/9."
@@ -912,7 +912,7 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
         !!! success "Resultado final hoja de notas."
             ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-5.png){ .cien .margintopbottom10}
 
-    !!! exercise "Hoja 2 - Pruebas de acceso a la universidad 2/3."
+    !!! tip "Hoja 2 - Pruebas de acceso a la universidad 2/3."
         !!! abstract "Trabajos a realizar."
             - Calcular la media de las notas de la columna (formula → PROMEDIO())
             - Calcular la cantidad de alumnos que han sacado una nota inferior o igual a 3 (formula → CONTAR.SI(Intervalo(); condición)).
@@ -922,7 +922,7 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
         !!! success "Resultado final."
             ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-6.png){ .cien .margintopbottom10}
     
-    !!! exercise "Hoja 2 - Pruebas de acceso a la universidad 3/3."
+    !!! tip "Hoja 2 - Pruebas de acceso a la universidad 3/3."
         !!! abstract "Trabajos a realizar."
             - Insertar una gráfica con un resultado similar al de la siguiente imagen.    
             - Sois libres de personalizar la imagen añadiendo, titulo, color de fondo, color de líneas, etc...
