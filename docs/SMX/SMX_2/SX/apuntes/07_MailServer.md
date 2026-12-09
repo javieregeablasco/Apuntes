@@ -213,16 +213,25 @@ schedule: 233h - 7h/w
        --server mail.edu.gva.es --port 587 --tls \
        --auth LOGIN --auth-user alumno --auth-password 'TU_CONTRASEÑA'
        ```
+  !!! note "Qué observar"
+      -> es lo que envía el cliente y <- lo que responde el servidor.
+      EHLO: el cliente se presenta y el servidor lista sus capacidades.
+      STARTTLS: la conexión pasa a ir cifrada.
+      AUTH LOGIN y la respuesta 235 ... Authentication successful.
+      MAIL FROM (remitente), RCPT TO (destinatario) y DATA (el mensaje).
+      La línea final 250 2.0.0 Ok: queued as XXXXXXXX: el servidor ha aceptado el mensaje y lo ha puesto en cola. Anota ese identificador, lo necesitarás en el paso 2.
+
+!!! tip "Tareas a realizar"
+
+    !!! abstract "Variantes para entender el protocolo:
+        - Quitar --tls: → Observar qué ocurre entonces.
+• Quita las tres opciones --auth...: el servidor rechaza el envío."
+    - Observa la conversación entre cliente y servidor, y anota el identificador de cola que te da el servidor.
+    - Comprueba que el mensaje ha llegado al buzón de serenred en la instancia 4.
 
 # hasta aqui
 
 <!--
-Qué observar (-> es lo que envía el cliente y <- lo que responde el servidor):
-• EHLO: el cliente se presenta y el servidor lista sus capacidades.
-• STARTTLS: la conexión pasa a ir cifrada.
-• AUTH LOGIN y la respuesta 235 ... Authentication successful.
-• MAIL FROM (remitente), RCPT TO (destinatario) y DATA (el mensaje).
-• La línea final 250 2.0.0 Ok: queued as XXXXXXXX: el servidor ha aceptado el mensaje y lo ha puesto en cola. Anota ese identificador, lo necesitarás en el paso 2.
 
 Variantes para entender el protocolo:
 • Quita --tls: el servidor no permite autenticarse sin cifrado.
@@ -231,6 +240,10 @@ Preguntas:
 1.  ¿Qué significa que el mensaje esté «en cola»? ¿Ha llegado ya al destinatario?
 2.  ¿Por qué el cliente se conecta a mail.edu.gva.es y no a mre.es?
 3.  ¿Qué diferencia hay entre MAIL FROM y la cabecera From del mensaje?
+
+
+
+
 4. Paso 2: el servidor de origen (instancia 2)
 Idea principal: el servidor del dominio de origen autentica al usuario, guarda el mensaje en una cola, busca en el DNS el servidor de destino y se lo entrega. Es la máquina donde más cosas ocurren.
 El registro del mensaje:
