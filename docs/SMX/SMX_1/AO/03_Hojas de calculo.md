@@ -905,28 +905,24 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
     !!! tip "Hoja 2 - Pruebas de acceso a la universidad 1/3"
         - En la hoja 2 encontrareís una tabla con los resultados de las pruebas de acceso a la universidad de una serie de alumnos.  
         !!! abstract "Trabajos previos a realizar"
+            - Calcular la media de la parte 1 de las pruebas.
+            - Calcular la media de la parte 2 de las pruebas.
+            - Calcular la nota PAU que será la media de las partes 1 y 2.
+            - El cáculo de la nota final se hará de la siguiente manera: SI (Y(Media PAU > 3; Expediente > 3); Entonces, Media PAU * 0.4 + Expediente * 0.6; de lo contrario, "-")
+            - Las fórmulas para las celdas de las columnas **Nota final** y **Calificación** ya están puestas pero debereís poner **un formato condicional** que marque en **rojo** las celdas con **Insufiente** y **No apto**.
 
-    - Calcular la media de la parte 1 de las pruebas.
-    - Calcular la media de la parte 2 de las pruebas.
-    - Calcular la nota PAU que será la media de las partes 1 y 2.
-    - El cáculo de la nota final se hará de la siguiente manera: SI (Y(Media PAU > 3; Expediente > 3); Entonces, Media PAU * 0.4 + Expediente * 0.6; de lo contrario, "-")
-    - Las fórmulas para las celdas de las columnas **Nota final** y **Calificación** ya están puestas pero debereís poner **un formato condicional** que marque en **rojo** las celdas con **Insufiente** y **No apto**.
-
-    **Resultado final hoja de notas**
-    ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-5.png){ .leftsietecinco .margintopbottom10}<br>
-
-    ---
+        !!! success "Resultado final hoja de notas."
+            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-5.png){ .leftsietecinco .margintopbottom10}<br>
 
     !!! exercise "Hoja 2 - Pruebas de acceso a la universidad 2/3"
-    **Trabajos a realizar**
+        !!! abstract "Trabajos a realizar"
+            - Calcular la media de las notas de la columna (formula → PROMEDIO())
+            - Calcular la cantidad de alumnos que han sacado una nota inferior o igual a 3 (formula → CONTAR.SI(Intervalo(); condición)).
+            - Calcular la cantidad de alumnos que han sacado la calificación de **NO APTO**. (fórmula → CONTAR.SI(Intervalo(); condición)).
+            - Calcular la cantidad de alumnos que han sacado la calificación de "Insuficiente", "Sobresaliente", "Notable", "Bien", "Suficiente" e, "Insuficiente". (fórmula → CONTAR.SI(Intervalo(); condición)).
 
-    - Calcular la media de las notas de la columna (formula → PROMEDIO())
-    - Calcular la cantidad de alumnos que han sacado una nota inferior o igual a 3 (formula → CONTAR.SI(Intervalo(); condición)).
-    - Calcular la cantidad de alumnos que han sacado la calificación de **NO APTO**. (fórmula → CONTAR.SI(Intervalo(); condición)).
-    - Calcular la cantidad de alumnos que han sacado la calificación de "Insuficiente", "Sobresaliente", "Notable", "Bien", "Suficiente" e, "Insuficiente". (fórmula → CONTAR.SI(Intervalo(); condición)).
-
-    **Resultado final**
-    ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-6.png){ .leftsietecinco .margintopbottom10}<br>
+        !!! success"Resultado final"
+            ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3ced-2-6.png){ .leftsietecinco .margintopbottom10}<br>
     
     !!! exercise "Hoja 2 - Pruebas de acceso a la universidad 3/3"
     **Trabajos a realizar**  
