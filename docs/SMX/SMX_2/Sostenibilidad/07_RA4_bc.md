@@ -135,7 +135,7 @@ reincorporen continuamente al proceso productivo.
     1. **Transición a Producto como Servicio (PaaS)**: Diseñen un modelo de negocio basado en la **servitización**, donde el usuario no compra la propiedad del bien, sino que paga por su uso o función (alquiler o suscripción).
     1. Establezcan una jerarquía de prioridades donde la reparación, reacondicionamiento y remanufactura se ejecuten antes de considerar el reciclaje como última opción.
 
-### 2.2 Taller de Ecodiseño y Aplicación de las 7R
+### 2.2 Taller de ecodiseño y aplicación de las 7R
 
 !!! tip "Objetivo:"
     Rediseñar un producto del modelo lineal para transformarlo en un bien de ciclo cerrado y evitar la generación de residuos desde su fase inicial.
@@ -148,7 +148,7 @@ reincorporen continuamente al proceso productivo.
 !!! success "Resultado esperado:"
     - Un esquema o prototipo de producto reparable y desmontable, donde la reparación y el reacondicionamiento tengan prioridad antes de recurrir al reciclaje como última opción.
 
-### 2.3 Simulación de Transición a Servitización (Producto como Servicio - PaaS)
+### 2.3 Simulación de transición a servitización (producto como servicio - PaaS)
 
 !!! tip "Objetivo:"
     Transformar un modelo de negocio basado en la venta de bienes en un esquema circular centrado en el uso y el servicio.
@@ -161,7 +161,7 @@ reincorporen continuamente al proceso productivo.
 !!! success "Resultado esperado:"
     Una propuesta de modelo de negocio que extienda la vida útil del producto, ahorre recursos y genere beneficios económicos sostenibles.
 
-### 2.4 Matriz de Impacto y Debate: Economía Lineal vs. Verde y Circular
+### 2.4 Matriz de impacto y debate: Economía lineal vs. verde y circular
 
 !!! tip "Objetivo:"
     Evaluar y contrastar los beneficios ambientales, económicos y sociales del modelo circular frente al sistema extractivo lineal.
