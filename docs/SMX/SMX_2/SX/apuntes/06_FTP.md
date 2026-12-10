@@ -1267,7 +1267,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
     !!! warning "Anónima"
         - Si se deja activada la autenticación anónima, cualquiera podría entrar sin usuario.
 
-1. Como no tenemos certificado, permitimos conexiones **sin SSL**. Si no, el cliente fallará al conectar.
+1. Como no tenemos certificado, permitiremos conexiones **sin SSL**. Si no, el cliente fallará al conectar.
 
        ```powershell
        Set-ItemProperty "IIS:\Sites\FTP-SMX2" -Name ftpServer.security.ssl.controlChannelPolicy -Value 0
@@ -1594,10 +1594,10 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
         sudo systemctl restart vsftpd
         ```
 
-1. Por último, **probamos el servicio**. Si todo ha ido bien, el usuario `alumno_SMX2` podrá entrar y subir y descargar archivos en la carpeta `documentos`. Desde otro equipo (con modo pasivo):
+1. Por último, **probamos el servicio**. Si todo ha ido bien, el usuario `alumno_SMX2` podrá, desde otro equipo (en modo pasivo), entrar y subir y descargar archivos en la carpeta `documentos`:
 
        ```powershell
-       curl.exe ftp://IP_PUBLICA/documentos/ --user alumno_SMX2
+       curl.exe -v ftp://IP_PUBLICA/documentos/ --user alumno_SMX2
        ```
 
     ==Realizar captura de pantalla==
@@ -1677,11 +1677,11 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 
     - Obtener listado de archivos de la carpeta `Public` y descargar contenido.
 
-            ```powershell
-            # Anónimo: puede listar y descargar
-            curl.exe ftp://13.217.25.109/Public/ --user anonymous:
-            curl.exe -o "C:\Users\titan\Desktop\Mi carpeta\documento-descargado.txt" ftp://13.217.25.109/Public/documento-publico.txt --user anonymous:       
-            ```
+          ```powershell
+          # Anónimo: puede listar y descargar
+          curl.exe ftp://13.217.25.109/Public/ --user anonymous:
+          curl.exe -o "C:\Users\titan\Desktop\Mi carpeta\documento-descargado.txt" ftp://13.217.25.109/Public/documento-publico.txt --user anonymous:       
+          ```
 
         ==Realizar captura de pantalla==
         ![img](./img_6/img-6-50.png){ .marginbottom20}
@@ -1782,7 +1782,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 - **Comprobación:** desde otro equipo, el usuario `anonymous` debe poder listar y descargar, y cualquier subida debe fallar. Antes de hacer las pruebas, crear archivos dentro de la carpeta `/srv/FTP_Usuarios_SMX"/Anonimous/Public`.
 
        ```powershell
-       # Listar y descargar (debe funcionar)
+       # Listar y descargar
        curl.exe ftp://35.153.200.124/ --user anonymous:
        curl.exe -O ftp://35.153.200.124/leeme.txt --user anonymous:
        ```
@@ -2030,12 +2030,16 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
         - Para separar también a los miembros entre sí, hace falta una carpeta por usuario.
 
 1. **Comprobación con WinSCP** desde otro equipo:
+
     - En este caso de nada servirá intentar subir carpetas. Nos quedaremos dentro de nuestra `jaula`.  
-    ==Realizar captura de pantalla==  
-    ![img](./img_6/img-6-67.png){.marginbottom20}
+
+        ==Realizar captura de pantalla==  
+        ![img](./img_6/img-6-67.png){.marginbottom20}  
+
     - Lo mismo para las conexiones anónimas.  
-    ==Realizar captura de pantalla==  
-    ![img](./img_6/img-6-68.png){.marginbottom20}
+
+        ==Realizar captura de pantalla==  
+        ![img](./img_6/img-6-68.png){.marginbottom20}
 
 #### 7.1.2 Enjaulado en Linux con `vsftpd` (`chroot`)
 
@@ -2122,29 +2126,29 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 
 1. **Comprobación con curl.exe** desde otro equipo:
 
-- Antes de nada crearemos varios archivos en las carpetas `/alumno_SMX2`, `/alumno_SMX2/compartida` y `/Anonimus` para evidenciar el enjualado.
+    - Antes de nada crearemos varios archivos en las carpetas `/alumno_SMX2`, `/alumno_SMX2/compartida` y `/Anonimus` para evidenciar el enjualado.
 
-       ```powershell
-       curl.exe -v ftp://52.90.197.72/ --user alumno_SMX2
-       curl.exe ftp://52.90.197.72/compartida/ --user alumno_SMX2
-       curl.exe ftp://52.90.197.72/ --user anonymous:
-       ```
+          ```powershell
+          curl.exe -v ftp://52.90.197.72/ --user alumno_SMX2
+          curl.exe ftp://52.90.197.72/compartida/ --user alumno_SMX2
+          curl.exe ftp://52.90.197.72/ --user anonymous:
+          ```
 
-        - En el `PWD` del `curl -v` debe aparecer `/` y no `/srv/FTP_Usuarios_SMX2/documentos`: es la mejora respecto a la configuración sin enjaular.
-        - El listado de `/` debe mostrar solo `compartida`, y la subida a `/compartida/` debe funcionar.
-        - Una subida directa a `/` debe fallar con `553 Could not create file`, porque la raíz de la jaula no es escribible.
+    - En el `PWD` del `curl -v` debe aparecer `/` y no `/srv/FTP_Usuarios_SMX2/documentos`: es la mejora respecto a la configuración sin enjaular.
+    - El listado de `/` debe mostrar solo `compartida`, y la subida a `/compartida/` debe funcionar.
+    - Una subida directa a `/` debe fallar con `553 Could not create file`, porque la raíz de la jaula no es escribible.
 
     !!! note "Límite del enfoque por grupos"
         - El enjaulado separa a los usuarios del resto del sistema, pero **no entre miembros del grupo**: todos comparten `compartida` y pueden modificar o borrar los archivos de los demás.
         - Para separarlos entre sí hace falta una carpeta por usuario, como en los apuntes de usuarios únicos.
 
 1. **Comprobación con WinSCP** desde otro equipo:
-    - En este caso de nada servirá intentar subir carpetas. Nos quedaremos dentro de nuestra `jaula`.
+    - En este caso de nada servirá intentar subir carpetas. Nos quedaremos dentro de nuestra `jaula`.  
     ==Realizar captura de pantalla==  
     ![img](./img_6/img-6-69.png){.marginbottom20}
-    - Lo mismo para las conexiones anónimas.
+    - Lo mismo para las conexiones anónimas.  
     ==Realizar captura de pantalla==  
-    ![img](./img_6/img-6-70.png){.marginbottom20}
+    ![img](./img_6/img-6-70.png){.marginbottom20}  
 
 ### 7.2 Cifrado de la transmisión (FTPS)
 
