@@ -133,7 +133,47 @@ reincorporen continuamente al proceso productivo.
     1. **Transición a Producto como Servicio (PaaS)**: Diseñen un modelo de negocio basado en la **servitización**, donde el usuario no compra la propiedad del bien, sino que paga por su uso o función (alquiler o suscripción).
     1. Establezcan una jerarquía de prioridades donde la reparación, reacondicionamiento y remanufactura se ejecuten antes de considerar el reciclaje como última opción.
 
-## 10 - Mapa mental de la unidad didáctica
+Aquí tienes 3 propuestas de actividades prácticas diseñadas a partir de los principios de la economía verde y circular:
 
-![imagen](./img_6/img-6-2.png){ width="100%" }
- -->
+### 1. Taller de Ecodiseño y Aplicación de las 7R
+
+!!! tip "Objetivo:"
+    Rediseñar un producto del modelo lineal para transformarlo en un bien de ciclo cerrado y evitar la generación de residuos desde su fase inicial.
+
+!!! abstract "Desarrollo:"
+    1. Los participantes eligen un producto cotidiano del modelo lineal habitual ("comprar-usar-tirar").
+    1. Aplican el marco de las **7R de la Economía Circular** (**Rediseñar, Reducir, Reutilizar, Reparar, Renovar, Recuperar y Reciclar**), enfocándose en la etapa de **ecodiseño**.
+    1. Aplican técnicas de **diseño para el desmontaje**: Sustituyen fijaciones permanentes (adhesivos o soldaduras) por uniones reversibles (tornillos o clips) y estandarizan componentes modulares.
+
+!!! success "Resultado esperado:"
+    - Un esquema o prototipo de producto reparable y desmontable, donde la reparación y el reacondicionamiento tengan prioridad antes de recurrir al reciclaje como última opción.
+
+### 2. Simulación de Transición a Servitización (Producto como Servicio - PaaS)
+
+!!! tip "Objetivo:"
+    Transformar un modelo de negocio basado en la venta de bienes en un esquema circular centrado en el uso y el servicio.
+
+!!! abstract "Desarrollo:"
+    1. Se analiza una empresa que venda la propiedad de bienes físicos (como equipos informáticos o iluminación).
+    1. Se diseña un modelo de **servitización (PaaS)**, en el que el cliente no compra la propiedad del bien, sino que paga por su uso, función o suscripción.
+    1. Se establece un plan logístico de retorno donde la empresa mantiene la propiedad del bien y asume la responsabilidad de su mantenimiento, **reacondicionamiento (*refurbishing*)** y reutilización al final de su ciclo de vida.
+
+!!! success "Resultado esperado:"
+    Una propuesta de modelo de negocio que extienda la vida útil del producto, ahorre recursos y genere beneficios económicos sostenibles.
+
+### 3. Matriz de Impacto y Debate: Economía Lineal vs. Verde y Circular
+
+!!! tip "Objetivo:"
+    Evaluar y contrastar los beneficios ambientales, económicos y sociales del modelo circular frente al sistema extractivo lineal.
+
+!!! abstract "Desarrollo:"
+    1. Los participantes analizan un sector productivo específico (como la tecnología, la agricultura ecológica o el turismo sostenible).
+    1. Elaboran una matriz comparativa identificando los impactos en tres áreas clave: **ambientales** (conservación de recursos y reducción de emisiones), **económicos** (creación de empleo verde e innovación) y **sociales** (mejora de la calidad de vida y equidad).
+    1. Incorporan los principios de la *Green Economy Coalition*, como el respeto a los **Límites del Planeta** y el **Principio de Eficiencia y Suficiencia**, para garantizar que las actividades no superen los umbrales ecológicos.
+
+!!! success "Resultado esperado:"
+    Un informe comparativo con soluciones concretas para minimizar residuos y fomentar empleos verdes cualificados.
+
+## 4 - Mapa mental de la unidad didáctica
+
+![imagen](./img_7/img-7-3.png){ width="100%" }
