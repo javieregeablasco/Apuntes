@@ -101,7 +101,7 @@ reincorporen continuamente al proceso productivo.
     - Menor consumo energético que la producción desde cero.
     - Crea empleo verde y fomenta la innovación.
 
-### 1.4 Beneficios de la economía verde y circular
+## 1.4 Beneficios de la economía verde y circular
 
 - La transición hacia estos modelos de producción y consumo ofrece ventajas significativas en tres ámbitos interconectados.
 
@@ -111,7 +111,7 @@ reincorporen continuamente al proceso productivo.
 |**Beneficios económicos**|• Generación de nuevos empleos verdes y cualificados.<br>• Fomento de la innovación y la competitividad empresarial.<br>• Ahorro económico por la eficiencia en el uso de recursos.<br>• Desarrollo de nuevos modelos de negocio sostenibles.|
 |**Beneficios sociales**|• Contribución a la erradicación de la pobreza y las desigualdades.<br>• Mejora de la salud y la calidad de vida de las personas al reducir la contaminación.<br>• Fomento de la justicia social y condiciones laborales dignas.|
 
-### 1.5 Economía lineal vs. verde y circular
+## 1.5 Economía lineal vs. verde y circular
 
 !!! tip "Comparativa resumida"
 
@@ -125,17 +125,17 @@ reincorporen continuamente al proceso productivo.
 
 ## 2 - Actividades
 
-### Actividad 4: Taller de rediseño circular
+### 2.1 Taller de rediseño circular
 
-- **Objetivo**: Aplicar principios de ecodiseño y servitización para transformar un producto o proceso lineal en un esquema de ciclo cerrado.
-- **Dinámica**:
-    1. Tomen el producto analizado en la Actividad 1 y apliquen técnicas de **diseño para el desmontaje**: sustituyan uniones permanentes (adhesivos o soldaduras) por uniones reversibles (tornillos o clips) y estandaricen componentes modulares.
+!!! tip "Objetivo"
+    Aplicar principios de ecodiseño y servitización para transformar un producto o proceso lineal en un esquema de ciclo cerrado.
+
+!!! abstract "Dinámica"
+    1. Tomen un producto tecnológico y apliquen técnicas de **diseño para el desmontaje**: Sustituyan uniones permanentes (adhesivos o soldaduras) por uniones reversibles (tornillos o clips) y estandaricen componentes modulares.
     1. **Transición a Producto como Servicio (PaaS)**: Diseñen un modelo de negocio basado en la **servitización**, donde el usuario no compra la propiedad del bien, sino que paga por su uso o función (alquiler o suscripción).
     1. Establezcan una jerarquía de prioridades donde la reparación, reacondicionamiento y remanufactura se ejecuten antes de considerar el reciclaje como última opción.
 
-Aquí tienes 3 propuestas de actividades prácticas diseñadas a partir de los principios de la economía verde y circular:
-
-### 1. Taller de Ecodiseño y Aplicación de las 7R
+### 2.2 Taller de Ecodiseño y Aplicación de las 7R
 
 !!! tip "Objetivo:"
     Rediseñar un producto del modelo lineal para transformarlo en un bien de ciclo cerrado y evitar la generación de residuos desde su fase inicial.
@@ -148,7 +148,7 @@ Aquí tienes 3 propuestas de actividades prácticas diseñadas a partir de los p
 !!! success "Resultado esperado:"
     - Un esquema o prototipo de producto reparable y desmontable, donde la reparación y el reacondicionamiento tengan prioridad antes de recurrir al reciclaje como última opción.
 
-### 2. Simulación de Transición a Servitización (Producto como Servicio - PaaS)
+### 2.3 Simulación de Transición a Servitización (Producto como Servicio - PaaS)
 
 !!! tip "Objetivo:"
     Transformar un modelo de negocio basado en la venta de bienes en un esquema circular centrado en el uso y el servicio.
@@ -161,7 +161,7 @@ Aquí tienes 3 propuestas de actividades prácticas diseñadas a partir de los p
 !!! success "Resultado esperado:"
     Una propuesta de modelo de negocio que extienda la vida útil del producto, ahorre recursos y genere beneficios económicos sostenibles.
 
-### 3. Matriz de Impacto y Debate: Economía Lineal vs. Verde y Circular
+### 2.4 Matriz de Impacto y Debate: Economía Lineal vs. Verde y Circular
 
 !!! tip "Objetivo:"
     Evaluar y contrastar los beneficios ambientales, económicos y sociales del modelo circular frente al sistema extractivo lineal.
@@ -174,6 +174,6 @@ Aquí tienes 3 propuestas de actividades prácticas diseñadas a partir de los p
 !!! success "Resultado esperado:"
     Un informe comparativo con soluciones concretas para minimizar residuos y fomentar empleos verdes cualificados.
 
-## 4 - Mapa mental de la unidad didáctica
+## 3 - Mapa mental de la unidad didáctica
 
 ![imagen](./img_7/img-7-3.png){ width="100%" }
