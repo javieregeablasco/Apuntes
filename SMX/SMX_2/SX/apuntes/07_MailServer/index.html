@@ -1,0 +1,3559 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+        <meta name="author" content="Javier Egea Blasco">
+      
+      
+        <link rel="canonical" href="https://javieregeablasco.github.io/Apuntes/SMX/SMX_2/SX/apuntes/07_MailServer/">
+      
+      
+        <link rel="prev" href="../06_FTP/">
+      
+      
+        <link rel="next" href="../../../Sostenibilidad/00_Temario/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Servicios en red - Javier Egea Blasco</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1-un-poco-de-historia" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../../../.." title="Javier Egea Blasco" class="md-header__button md-logo" aria-label="Javier Egea Blasco" data-md-component="logo">
+      
+  <img src="../../../../../assets/mre.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Javier Egea Blasco
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Servicios en red
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Compartir" aria-label="Compartir" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Pestañas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../SMX_1/AO/00_Temario/" class="md-tabs__link">
+          
+  
+  
+  Aplicaciones Ofimáticas
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../DAW/DAW_2/AWS/UT.%200-Temario/" class="md-tabs__link">
+          
+  
+  
+  Cloud Computing
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../00_Temario/" class="md-tabs__link">
+          
+  
+  
+  Servicios en redes
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../Sostenibilidad/00_Temario/" class="md-tabs__link">
+          
+  
+  
+  Sostenibilidad
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../../.." title="Javier Egea Blasco" class="md-nav__button md-logo" aria-label="Javier Egea Blasco" data-md-component="logo">
+      
+  <img src="../../../../../assets/mre.png" alt="logo">
+
+    </a>
+    Javier Egea Blasco
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aplicaciones Ofimáticas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Aplicaciones Ofimáticas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../SMX_1/AO/00_Temario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentación módulo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../SMX_1/AO/01_Instalacion%20de%20aplicaciones%20ofimaticas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT 1 - Instalación de aplicaciones Ofimáticas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_1_3" id="__nav_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT 2 - Procesadores de texto
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT 2 - Procesadores de texto
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../SMX_1/AO/02_Procesadores_de_texto/021_Procesadores_de_texto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Características de los procesadores de texto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../SMX_1/AO/02_Procesadores_de_texto/022_LibreOffice_Writer_Instalacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instalación de LibreOffice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../SMX_1/AO/02_Procesadores_de_texto/023_LibreOffice_Writer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LibreOffice Writer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../SMX_1/AO/03_Hojas%20de%20calculo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT 3 - Hojas de cálculo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud Computing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cloud Computing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../DAW/DAW_2/AWS/UT.%200-Temario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentación módulo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../DAW/DAW_2/AWS/UT.%201-Introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT 1 Introducción al Cloud Computing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../DAW/DAW_2/AWS/UT.%202-AWS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT 2 AWS - Amazon Web Services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../DAW/DAW_2/AWS/UT.%203-AWS%20Academy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT 3 AWS Academy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../DAW/DAW_2/AWS/UT.%204-Infraestructura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT 4 Infraestruturas en AWS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../DAW/DAW_2/AWS/UT.%205-Instancias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT 5 Instancias y grupos de seguridad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../DAW/DAW_2/AWS/UT.%206-ElasticLoadBalancing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT 6 Interconexión, balanceo y escalado de infraestruturas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Servicios en redes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Servicios en redes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../00_Temario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentación módulo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0_RedaccionTareas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Normas para la Presentación de Trabajos Escritos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0_Plantillas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Uso de plantillas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_Redes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Redes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_TCP-IP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocolo TCP/IP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_Conexiones-remotas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acceso y control remoto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_DHCP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocolo DHCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_DNS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocolo DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_FTP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocolo FTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Servicio de correo electrónico
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Servicio de correo electrónico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-un-poco-de-historia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1 - Un poco de historia
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-el-correo-electronico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2 - El correo electrónico
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-protocolos-de-correo-electronico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3 - Protocolos de correo electrónico
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-funcionamiento-del-servicio-de-correo-electronico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4 - Funcionamiento del servicio de correo electrónico
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-cuentas-de-correo-electronico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5 - Cuentas de correo electrónico
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-instalacion-de-un-servicio-de-correo-electronico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 - Instalación de un servicio de correo electrónico
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-seguridad-y-vulnerabilidades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7 - Seguridad y vulnerabilidades
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7 - Seguridad y vulnerabilidades">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-correo-basura-spam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Correo basura (spam)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-suplantacion-de-identidad-phishing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Suplantación de identidad (Phishing)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-bulos-hoax-y-cadenas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Bulos (hoax) y cadenas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-tarea-ra4-servicio-de-correo-electronico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8 - Tarea RA4 - Servicio de correo electrónico
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8 - Tarea RA4 - Servicio de correo electrónico">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-vision-general" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 - Visión general
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-desarrollo-de-la-practica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Desarrollo de la práctica
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#821-paso-1-el-cliente-emisor-instancia-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.1 Paso 1 - El cliente emisor (instancia 1)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.2.1 Paso 1 - El cliente emisor (instancia 1)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#822-paso-2-el-servidor-de-origen-instancia-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.2 Paso 2 - El servidor de origen (instancia 2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#823-paso-3-el-servidor-de-destino-instancia-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.3 Paso 3 - El servidor de destino (instancia 3)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#824-paso-4-el-buzon-instancia-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.4 Paso 4 - El buzón (instancia 4)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#825-paso-5-el-cliente-instancia-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.5 Paso 5 - El cliente (instancia 5)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#826-resumen-de-comandos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.6 Resumen de comandos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#827-limpieza-del-laboratorio-obligatorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.7 Limpieza del laboratorio: OBLIGATORIO
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sostenibilidad
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sostenibilidad
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Sostenibilidad/00_Temario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentación módulo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RA1
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    RA1
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Sostenibilidad/01_RA1_ab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ASG
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Sostenibilidad/02_RA1_cd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agenda 2030
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Sostenibilidad/03_RA1_ef/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Métricas de sostenibilidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RA2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    RA2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Sostenibilidad/04_RA2_ab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retos ambientales y sociales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Sostenibilidad/05_RA2_cd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Impacto ambiental y social
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RA3
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    RA3
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Sostenibilidad/06_RA3_ab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Criterios de sostenibilidad en las TIC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RA4
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    RA4
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Sostenibilidad/07_RA4_a/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelo de producción actual
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Sostenibilidad/07_RA4_bc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelo de economía verde y circular
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-un-poco-de-historia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1 - Un poco de historia
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-el-correo-electronico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2 - El correo electrónico
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-protocolos-de-correo-electronico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3 - Protocolos de correo electrónico
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-funcionamiento-del-servicio-de-correo-electronico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4 - Funcionamiento del servicio de correo electrónico
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-cuentas-de-correo-electronico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5 - Cuentas de correo electrónico
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-instalacion-de-un-servicio-de-correo-electronico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 - Instalación de un servicio de correo electrónico
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-seguridad-y-vulnerabilidades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7 - Seguridad y vulnerabilidades
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7 - Seguridad y vulnerabilidades">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-correo-basura-spam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Correo basura (spam)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-suplantacion-de-identidad-phishing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Suplantación de identidad (Phishing)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-bulos-hoax-y-cadenas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Bulos (hoax) y cadenas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-tarea-ra4-servicio-de-correo-electronico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8 - Tarea RA4 - Servicio de correo electrónico
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8 - Tarea RA4 - Servicio de correo electrónico">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-vision-general" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 - Visión general
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-desarrollo-de-la-practica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Desarrollo de la práctica
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#821-paso-1-el-cliente-emisor-instancia-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.1 Paso 1 - El cliente emisor (instancia 1)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.2.1 Paso 1 - El cliente emisor (instancia 1)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#822-paso-2-el-servidor-de-origen-instancia-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.2 Paso 2 - El servidor de origen (instancia 2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#823-paso-3-el-servidor-de-destino-instancia-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.3 Paso 3 - El servidor de destino (instancia 3)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#824-paso-4-el-buzon-instancia-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.4 Paso 4 - El buzón (instancia 4)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#825-paso-5-el-cliente-instancia-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.5 Paso 5 - El cliente (instancia 5)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#826-resumen-de-comandos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.6 Resumen de comandos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#827-limpieza-del-laboratorio-obligatorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.7 Limpieza del laboratorio: OBLIGATORIO
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>Servicio de correo electrónico</h1>
+
+<p><img alt="Descripción de la imagen" class="cien marginbottom40" src="../img_7/img-7-3.jpg" /></p>
+<p><strong>Resultados de aprendizaje y criterios de evaluacion que se evaluarán en esta unidad.</strong>  </p>
+<table>
+<thead>
+<tr>
+<th><strong>Resultados de aprendizaje de la unidad didáctica:</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RA4. Gestiona servidores de correo electrónico identificando requerimientos de utilización y aplicando criterios de configuración.</strong></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th><strong>Criterios de evaluación de la unidad didáctica:</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a) Se han descrito los diferentes protocolos que intervienen en el envío y recogida del correo electrónico.</td>
+</tr>
+<tr>
+<td><strong>b) Se ha instalado un servidor de correo electrónico.</strong></td>
+</tr>
+<tr>
+<td><strong>c) Se han creado cuentas de usuario y verificado el acceso de las mismas.</strong></td>
+</tr>
+<tr>
+<td><strong>d) Se han definido alias para las cuentas de correo.</strong></td>
+</tr>
+<tr>
+<td>e) Se han aplicado métodos para impedir usos indebidos del servidor de correo electrónico.</td>
+</tr>
+<tr>
+<td>f) Se han instalado servicios para permitir la recogida remota del correo existente en los buzones de usuario.</td>
+</tr>
+<tr>
+<td>g) Se han usado clientes de correo electrónico para enviar y recibir correo.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Nota:</p>
+<p>Los criterios de evaluación en negrita será evaluados durante la FCT.</p>
+</div>
+<h2 id="1-un-poco-de-historia">1 - Un poco de historia</h2>
+<ul>
+<li>Fue durante una profunda reforma del servicio de correos británico, impulsada por Rowland Hill y James Chalmers, cuando, en 1840, se emitió el primer sello postal (Penny Black).</li>
+<li>Hasta entonces, el destinatario era quien pagaba el envío.</li>
+<li>Hill propuso que el precio se calculara según el peso y que lo pagara el remitente, y el sello adhesivo sirvió como comprobante de ese pago previo.</li>
+<li>Aunque los sellos se implantaron a mediados del siglo XIX, el formato carta es mucho más antiguo (hacia el 3200 a. C.).</li>
+<li>Entre las cartas antiguas más célebres se encuentra la del faraón Pepi II (hacia el 2200 a. C.) dirigida al gobernador Harkhuf, cuyo texto se conserva inscrito en la tumba de este en Asuán.</li>
+<li>Con todo, el uso privado de la carta y de los sellos fue perdiendo terreno de forma progresiva con la aparición del correo electrónico por la facilidad y la inmediatez con que permiten enviar y recibir mensajes.</li>
+</ul>
+<h2 id="2-el-correo-electronico">2 - El correo electrónico</h2>
+<ul>
+<li>Inicialmente, el correo electrónico, nació como herramienta de comunicación interna entre organismos oficiales estadounidenses.</li>
+<li>En 1971, el ingeniero informático <strong>Ray Tomlinson</strong> envió el primer mensaje de correo electrónico entre dos ordenadores conectados en red.</li>
+<li>Para ello adaptó dos programas que ya había desarrollado: <strong>SNDMSG</strong>, que permitía dejar mensajes a otros usuarios de una misma máquina, y <strong>CPYNET</strong>, un programa de transferencia de archivos entre equipos.</li>
+<li>Tomlinson trabajaba en la empresa Bolt Beranek and Newman (BBN), contratada por el Departamento de Defensa de Estados Unidos para desarrollar una red de comunicación entre ordenadores para la Agencia de Proyectos de Investigación Avanzada (ARPA, Advanced Research Projects Agency, hoy DARPA).</li>
+<li>Esa red se llamó ARPANET y muchos la consideran el origen de la actual Internet.</li>
+<li>Hasta entonces, la comunicación entre usuarios de una misma máquina consistía en depositar en un directorio predeterminado el archivo con el mensaje; el destinatario, cuando quería saber si tenía correo, accedía a ese directorio y miraba su contenido.</li>
+<li>La creación de Tomlinson no solo permitió enviar mensajes entre ordenadores distintos, sino que planteó una nueva cuestión: la necesidad de identificar la máquina emisora y la receptora.</li>
+<li>Para separar el nombre del usuario del de la máquina desde la que se enviaba o recibía el correo, Tomlinson eligió el símbolo de la arroba (@), un carácter que no aparecía en los nombres propios de las personas y que en inglés se lee <code>at</code>.</li>
+<li>El esquema de las direcciones de correo electrónico es <strong>usuario@servidor</strong> (p.e. <code>serviciosenred@edu.gva.es</code>).</li>
+</ul>
+<h2 id="3-protocolos-de-correo-electronico">3 - Protocolos de correo electrónico</h2>
+<p><img alt="img" class="marco cien" src="../img_7/img-7-1.png" /></p>
+<ul>
+<li>Años después, se creó <strong>el protocolo simple de transferencia de correo (SMTP, Simple Mail Transfer Protocol)</strong>, un protocolo estándar (RFC 821, de 1982) para intercambiar mensajes entre servidores mediante conexiones punto a punto.</li>
+<li>Los usuarios que querían consultar su correo debían conectarse desde su ordenador a un servidor y solicitar la descarga de los mensajes recibidos.</li>
+<li>Durante los años 80, ante el notable aumento de usuarios con acceso a las redes, surgió la necesidad de un protocolo que permitiera a los usuarios recuperar su correo desde un servidor de forma sencilla.</li>
+<li>Así nació <strong>el protocolo de oficina de correos (POP, Post Office Protocol)</strong>, dedicado a la recepción del correo electrónico (e-mail, electronic mail).</li>
+<li>Este protocolo evolucionó con versiones mejoradas, como <strong>POP2</strong> (1985) y <strong>POP3</strong> (1988), que ofrecían una mejor gestión de los mensajes.</li>
+<li>Con SMTP y POP quedó resuelta la transmisión de correos por Internet, aunque estos protocolos solo permitían enviar mensajes en texto ASCII.</li>
+<li>Durante un tiempo se usaron programas que codificaban y descodificaban los archivos adjuntos, hasta que a principios de los años 90 aparecieron las <strong>extensiones multipropósito de correo de Internet (MIME, Multipurpose Internet Mail Extensions)</strong>, que permiten enviar <strong>caracteres no ASCII, imágenes, audio, documentos y otros archivos adjuntos</strong>.</li>
+<li>Por último, a mediados de los años 90 se difundió el protocolo de acceso a <strong>mensajes de Internet (IMAP, Internet Message Access Protocol)</strong>, que ofrecía muchas más funciones que POP: los mensajes permanecen en el servidor, se pueden organizar en carpetas y se sincronizan entre varios dispositivos. <strong>Esto lo hizo especialmente adecuado para el webmail y para quienes consultan su correo desde varios equipos</strong>.</li>
+<li>En la actualidad, <strong>SMTP se usa para el envío de correos electrónicos</strong>. Para la <strong>recepción se emplean POP3 (que normalmente descarga los mensajes al equipo) e IMAP (el más habitual hoy, por su sincronización entre dispositivos)</strong>. Las comunicaciones suelen protegerse con <strong>cifrado TLS</strong>, y los servidores usan <strong>mecanismos de autenticación como SPF, DKIM y DMARC</strong> para combatir la suplantación y el spam.</li>
+</ul>
+<h2 id="4-funcionamiento-del-servicio-de-correo-electronico">4 - Funcionamiento del servicio de correo electrónico</h2>
+<p><img alt="img" class="marco cien" src="../img_7/img-7-2.png" /></p>
+<ul>
+<li>Como hemos visto, el servidio de correo electrónico requiere de <strong>más de un protocolo de aplicación</strong> y, por tanto, de <strong>más de un tipo de servidor</strong>.</li>
+<li>
+<p>Esta separación se debe a que la comunicación por correo electrónico entre dos usuarios <strong>no es un proceso cliente-servidor síncrono</strong>. Es decir, cuando un usuario envía un correo no tiene la certeza de que el destinatario esté conectado, por lo que el mensaje debe almacenarse para poder leerse más adelante (es un sistema de almacenamiento y reenvío, store-and-forward).</p>
+</li>
+<li>
+<p>En esta comunicación asíncrona intervienen varios componentes bien diferenciados: <strong>el agente de transferencia de correo (MTA, Mail Transfer Agent), el agente de entrega de correo (MDA, Mail Delivery Agent) y el agente de usuario de correo (MUA, Mail User Agent)</strong>. A ellos se suma <strong>el servidor de acceso al buzón (POP3 o IMAP)</strong>, con el que el usuario consulta sus mensajes.</p>
+</li>
+<li>
+<p><strong>Los agentes de transferencia de correo (MTA)</strong> utilizan <strong>el protocolo simple de transferencia de correo (SMTP, Simple Mail Transfer Protocol)</strong> para comunicarse con otros MTA y para recibir los mensajes de los clientes de correo. Se los conoce habitualmente como «servidores de correo», ya que se encargan de recibir el correo y de hacerlo llegar a donde corresponda.</p>
+</li>
+<li>
+<p><strong>Los agentes de entrega de correo (MDA)</strong> son los encargados de depositar los mensajes recibidos por el MTA en el buzón del usuario destinatario (por ejemplo, Dovecot LDA o procmail), y pueden aplicar filtros, reglas o análisis antispam. Los protocolos POP3 e IMAP no son agentes MDA: son protocolos de acceso al buzón, que permiten a los clientes de correo recoger los mensajes almacenados en un servidor remoto. Los servidores que los implementan (como Dovecot o Cyrus) a veces se denominan «servidores de recogida de correo».</p>
+</li>
+<li>
+<p><strong>Por último, los agentes de usuario de correo (MUA)</strong> son los programas que el usuario emplea para leer el correo entrante y para redactar y enviar mensajes. Para enviar, el MUA se comunica con el MTA mediante SMTP (en el puerto de envío o submission, con autenticación y cifrado) y, para recibir, mediante IMAP o POP3. Estos programas, llamados clientes de correo, ofrecen una interfaz que facilita la redacción, la recepción y el envío de mensajes. Algunos ejemplos actuales son Outlook, Thunderbird y Apple Mail, así como las aplicaciones móviles y los clientes web (webmail) como Gmail o Outlook.com. Clientes más antiguos, como Pegasus o Eudora, han caído en desuso.</p>
+</li>
+</ul>
+<h2 id="5-cuentas-de-correo-electronico">5 - Cuentas de correo electrónico</h2>
+<ul>
+<li>Las cuentas de correo más populares pertenecen a servicios web de empresas privadas que ofrecen espacio en sus servidores para que cualquiera pueda crear una cuenta y almacenar sus mensajes.</li>
+<li>Compañías como Microsoft, Google o Yahoo, y también otras centradas en la privacidad, como Proton, ofrecen almacenamiento y gestionan el envío y la recepción sin coste directo para el usuario. <strong>Financian este servicio principalmente con publicidad y análisis de datos</strong>, con planes de pago que amplían el espacio y las funciones, y con servicios para empresas.</li>
+<li>Esta práctica ha sido muy criticada por motivos de privacidad. Google, por ejemplo, dejó de analizar el contenido de los correos de Gmail para personalizar anuncios en 2017.</li>
+<li>Otros proveedores aplican políticas distintas, por lo que conviene revisar su <strong>política de privacidad</strong>. En cualquier caso, el objetivo de estas acciones es ofrecer a los anunciantes una segmentación más precisa de los usuarios.</li>
+</ul>
+<h2 id="6-instalacion-de-un-servicio-de-correo-electronico">6 - Instalación de un servicio de correo electrónico</h2>
+<ol>
+<li>
+<p>Antes de instalar un servidor de correo conviene entender cómo se organizan las direcciones y cómo viaja un mensaje, porque de ello depende qué hay que configurar.</p>
+</li>
+<li>
+<p><strong>Conceptos previos</strong></p>
+<ul>
+<li>Una dirección de correo electrónico consta de <strong>dos partes fundamentales, el usuario y el dominio</strong>, separadas por el símbolo <code>@</code> (por ejemplo, <code>alumno@alu.edu.gva.es</code>).</li>
+<li><strong>La parte del usuario</strong> identifica el buzón en el servidor, por lo que habrá que crear una cuenta o un buzón por cada usuario.</li>
+<li><strong>El dominio</strong> identifica el servidor o conjunto de servidores que gestionan el correo de esos usuarios. Se localiza mediante los <strong>registros MX del DNS</strong>, así que es necesario configurarlos para que otros servidores sepan dónde entregar el correo destinado al dominio.</li>
+<li>Cuando un usuario envía un mensaje, este queda almacenado en el servidor donde está el buzón del destinatario. Más tarde, el destinatario se conecta a ese servidor y lee los mensajes desde el navegador o los descarga a su equipo con un cliente de correo. Por eso el servicio debe estar siempre disponible, aunque emisor y receptor no coincidan ni en el espacio ni en el tiempo.</li>
+</ul>
+</li>
+<li>
+<p><strong>Componentes que hay que instalar y configurar</strong></p>
+<ul>
+<li><strong>Un servidor SMTP (MTA)</strong>, como Postfix o Exim, para enviar y recibir correo entre servidores y aceptar los mensajes de los clientes.</li>
+<li><strong>Un servidor de acceso al buzón (IMAP y/o POP3)</strong>, como Dovecot, para que los usuarios consulten sus mensajes. Hoy se suele preferir IMAP porque sincroniza los mensajes entre dispositivos.</li>
+<li><strong>El MDA</strong>, que deposita los mensajes recibidos en el buzón de cada usuario (Dovecot incluye uno).</li>
+<li><strong>Los buzones y cuentas de usuario</strong>, con sus contraseñas y, si procede, sus límites de espacio.</li>
+</ul>
+</li>
+<li>
+<p><strong>Pasos básicos de la instalación</strong></p>
+<ol>
+<li>Elegir el dominio y configurar su DNS: registro MX, y registros SPF, DKIM y DMARC contra la suplantación y el <em>spam</em>.</li>
+<li>Instalar y configurar el MTA, y limitar el envío a usuarios autenticados para evitar que se use como relé de <em>spam</em>.</li>
+<li>Instalar y configurar el servidor IMAP/POP3 y el MDA.</li>
+<li>Activar el cifrado TLS y la autenticación en todos los servicios.</li>
+<li>Crear los buzones de los usuarios.</li>
+<li>Configurar un cliente de correo y probar el envío y la recepción.</li>
+</ol>
+</li>
+<li>
+<p>Con todo esto en marcha, el sistema de correo gestionará principalmente SMTP para el envío y IMAP o POP3 para el acceso a los buzones.</p>
+</li>
+</ol>
+<h2 id="7-seguridad-y-vulnerabilidades">7 - Seguridad y vulnerabilidades</h2>
+<ul>
+<li>
+<p>En la transmisión de correo electrónico entre usuarios <strong>no hay ninguna garantía de que se realice con éxito y de forma segura</strong>: puede ocurrir que el destinatario no sea quien pretendíamos, que otros usuarios lean el mensaje antes de que llegue a su destino, que junto con el mensaje viaje algún tipo de software malicioso (virus, <em>ransomware</em>, etc.) o que el remitente no sea quien dice ser.</p>
+</li>
+<li>
+<p>Para responder a estas necesidades han surgido sistemas que permiten cifrar y descifrar mensajes, crear firmas digitales, etc., de forma rápida, sencilla y segura. Uno de ellos es <strong>PGP</strong> (<em>Pretty Good Privacy</em>), que ofrece confidencialidad, autenticación e integridad del correo electrónico. Es independiente del cliente de correo que se utilice, aunque normalmente se integra mediante complementos, y existen versiones para Windows, Linux y macOS. Su estándar abierto, <strong>OpenPGP</strong>, cuenta con implementaciones libres y gratuitas como <strong>GnuPG</strong>. Otra alternativa muy extendida, sobre todo en entornos corporativos, es <strong>S/MIME</strong>, basado en certificados digitales.</p>
+</li>
+<li>
+<p>Además, la conexión entre el cliente y el servidor, y entre servidores, suele protegerse con <strong>TLS</strong>. Conviene saber que TLS protege el mensaje durante el trayecto, pero no impide que los servidores intermedios lo almacenen o lo lean. <strong>Solo el cifrado de extremo a extremo (PGP, S/MIME) protege el contenido frente a ellos</strong>.</p>
+</li>
+</ul>
+<h3 id="71-correo-basura-spam">7.1 Correo basura (<code>spam</code>)</h3>
+<ul>
+<li>
+<p>Otro de los problemas habituales en el uso diario del correo electrónico es el correo basura (<em>spam</em>): correo no solicitado, normalmente publicitario, que llega a nuestra bandeja sin que lo hayamos pedido. En ocasiones es además un vehículo para fraudes (<em>phishing</em>) o para distribuir <em>malware</em>.</p>
+</li>
+<li>
+<p>Por tanto, al elegir un cliente o un proveedor de correo conviene informarse sobre los filtros antispam que ofrece y sobre cómo protege la privacidad de sus usuarios.</p>
+</li>
+<li>
+<p>Hoy en día, la mayoría de los clientes y servicios de correo incorporan estas opciones para garantizar la seguridad y la confidencialidad del correo. Los servidores, por su parte, usan mecanismos de autenticación como <strong>SPF, DKIM y DMARC</strong> para detectar remitentes falsificados.</p>
+</li>
+</ul>
+<h3 id="72-suplantacion-de-identidad-phishing">7.2 Suplantación de identidad (<code>Phishing</code>)</h3>
+<ul>
+<li>
+<p>El <em>phishing</em>, es un término informático que designa un tipo de fraude que se comete mediante <strong>ingeniería social</strong> y que consiste en intentar obtener información confidencial de forma fraudulenta (contraseñas, datos de tarjetas de crédito u otra información bancaria).</p>
+</li>
+<li>
+<p>El ciberdelincuente, llamado <em>phisher</em>, se hace pasar por una persona o empresa de confianza en una aparente comunicación oficial, habitualmente un correo electrónico, aunque también puede usar <strong>mensajes de texto (SMS)</strong>, <strong>aplicaciones de mensajería instantánea</strong>, <strong>redes sociales o incluso llamadas telefónicas (<code>vishing</code>)</strong>.</p>
+</li>
+<li>
+<p>Existen variantes dirigidas a una persona u organización concreta (<em>spear phishing</em>), en las que el mensaje está muy personalizado y resulta más creíble. Para protegerse conviene desconfiar de los mensajes que generan urgencia, no abrir enlaces ni archivos adjuntos sospechosos, comprobar la dirección real del remitente y activar la verificación en dos pasos en las cuentas importantes.</p>
+</li>
+</ul>
+<h3 id="73-bulos-hoax-y-cadenas">7.3 Bulos (<code>hoax</code>) y cadenas</h3>
+<ul>
+<li>
+<p>Un bulo es un mensaje de correo electrónico con un contenido falso o engañoso, pero llamativo.</p>
+</li>
+<li>
+<p>Suele difundirse en cadena entre sus sucesivos receptores, bien porque su contenido impactante parece proceder de una fuente seria y fiable, bien porque el propio mensaje pide ser reenviado. Hoy este tipo de contenido circula sobre todo por aplicaciones de mensajería y redes sociales, además de por correo.</p>
+</li>
+<li>
+<p>Quienes crean estas falsas noticias suelen perseguir alguno de estos objetivos: recopilar direcciones de correo electrónico (para enviar correo masivo, virus, mensajes de suplantación de identidad o más rumores a gran escala), engañar al destinatario para que revele su contraseña o abra un archivo malicioso, o confundir y manipular a la opinión pública.</p>
+</li>
+<li>
+<p>Los bulos más habituales son alertas sobre virus incurables, falsedades sobre personas, instituciones o empresas, mensajes de temática religiosa, cadenas solidarias, cadenas de la suerte, métodos para hacerse millonario, supuestos regalos de grandes compañías, leyendas urbanas y otras cadenas similares.</p>
+</li>
+</ul>
+<h2 id="8-tarea-ra4-servicio-de-correo-electronico">8 - Tarea RA4 - Servicio de correo electrónico</h2>
+<h3 id="81-vision-general">8.1 - Visión general</h3>
+<ul>
+<li>En esta práctica seguiremos un mensaje desde que <code>alumno@edu.gva.es</code> lo envía hasta que <code>serenred@mre.es</code> lo lee.</li>
+<li>El escenario de la práctica se instalará con una pila (stack) de <strong>CloudFormation</strong>.</li>
+<li>La plantilla se puede descargar desde <strong>Aules</strong>.</li>
+<li>El procedimiento para lanzar una pila se puede consultar <a href="https://javieregeablasco.github.io/Apuntes/SMX/SMX_2/SX/apuntes/0_Plantillas/">aquí</a> .</li>
+<li>El escenario se compone de <strong>5 instancias</strong> que representan cada paso visto anteriormente.</li>
+<li>No hay que configurar nada: se trata de observar (registros, ficheros y protocolos) y explicar lo que ocurre.</li>
+<li>Todo sucede en una red aislada, así que el correo no sale a Internet.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Tabla resumen</p>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Instancia</th>
+<th>Función</th>
+<th>Agente</th>
+<th>Protocolo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1-cliente-emisor</td>
+<td>Redacta y envía el mensaje</td>
+<td>MUA</td>
+<td>SMTP 587, hacia la instancia 2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2-servidor-origen</td>
+<td>Servidor de edu.gva.es</td>
+<td>MTA</td>
+<td>SMTP 25, hacia la instancia 3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3-servidor-destino</td>
+<td>Servidor de mre.es</td>
+<td>MTA</td>
+<td>LMTP 24, hacia la instancia 4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4-buzon</td>
+<td>Guarda el mensaje y da acceso a él</td>
+<td>MDA + IMAP/POP3</td>
+<td>IMAP 993 y POP3 995</td>
+</tr>
+<tr>
+<td>5</td>
+<td>5-cliente-receptor</td>
+<td>Lee el correo</td>
+<td>MUA</td>
+<td>IMAP 993, hacia la instancia 4</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Recorrido del mensaje</p>
+<ul>
+<li><code>alumno@edu.gva.es</code> → (1) → SMTP 587 → (2) → SMTP 25 → (3) → LMTP 24 → (4) → IMAP 993 → (5) → <code>serenred@mre.es</code>.</li>
+<li>Observar que el envío es <strong>un empuje</strong> (cada servidor entrega al siguiente) y la lectura es una consulta: el cliente receptor va a buscar el mensaje al buzón.</li>
+</ul>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Conceptos clave</p>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MUA</td>
+<td>Agente de usuario: el cliente de correo que escribe y lee mensajes</td>
+</tr>
+<tr>
+<td>MTA</td>
+<td>Agente de transferencia: el servidor que recibe y reenvía mensajes (Postfix)</td>
+</tr>
+<tr>
+<td>MDA</td>
+<td>Agente de entrega: deposita el mensaje en el buzón (aquí, Dovecot por LMTP)</td>
+</tr>
+<tr>
+<td>Registro MX</td>
+<td>Registro del DNS que indica qué servidor recibe el correo de un dominio</td>
+</tr>
+<tr>
+<td>SMTP, puerto 25</td>
+<td>Transferencia entre servidores, sin autenticar a los usuarios</td>
+</tr>
+<tr>
+<td>Submission, puerto 587</td>
+<td>Envío de los usuarios a su servidor, con TLS y autenticación obligatorios</td>
+</tr>
+<tr>
+<td>LMTP, puerto 24</td>
+<td>Variante de SMTP para entregar un mensaje en un buzón</td>
+</tr>
+<tr>
+<td>IMAP y POP3</td>
+<td>Protocolos de acceso al buzón; IMAP mantiene los mensajes en el servidor</td>
+</tr>
+<tr>
+<td>Maildir</td>
+<td>Formato de buzón: un fichero por mensaje, en las carpetas new, cur y tmp</td>
+</tr>
+<tr>
+<td>Identificador de cola</td>
+<td>Número que Postfix da al mensaje en cada servidor; cambia en cada salto</td>
+</tr>
+<tr>
+<td>Message-ID</td>
+<td>Identificador del mensaje; es el mismo en todos los servidores</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="82-desarrollo-de-la-practica">8.2 Desarrollo de la práctica</h3>
+<ul>
+<li>Para la recopilación de logs, nos conectaremos a cada instancia desde la consola de AWS.</li>
+<li>Mantendremos tantas pestañas abiertas como instancias tengamos.</li>
+<li>En las instancias 2, 3 y 4 los registros están en <code>/var/log/mail.log</code>.</li>
+<li>Para consultar los últimos eventos registrados en el log usaremos <code>sudo tail -f /var/log/mail.log</code>.</li>
+</ul>
+<h3 id="821-paso-1-el-cliente-emisor-instancia-1">8.2.1 Paso 1 - El cliente emisor (instancia 1)</h3>
+<ul>
+<li>
+<p>Un cliente de correo (MUA) entrega el mensaje a su servidor, no al del destinatario. Lo hace por el puerto 587, con cifrado y autenticándose.</p>
+</li>
+<li>
+<p>El correo se envía ejecutando, <strong>desde la instancia 1</strong>, el siguiente script.
+       <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>./enviar-correo.sh
+</span></code></pre></div></p>
+</li>
+<li>
+<p>El script ejecuta <strong>swaks</strong>, popular programa utilizado en entornos de pruebas y depuración para enviar correos desde la línea de comandos.</p>
+</li>
+<li>
+<p>Contenido del script:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>swaks<span class="w"> </span>--to<span class="w"> </span>serenred@mre.es<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>--from<span class="w"> </span>alumno@edu.gva.es<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>--server<span class="w"> </span>mail.edu.gva.es<span class="w"> </span>--port<span class="w"> </span><span class="m">587</span><span class="w"> </span>--tls<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>--auth<span class="w"> </span>LOGIN<span class="w"> </span>--auth-user<span class="w"> </span>alumno<span class="w"> </span>--auth-password<span class="w"> </span>&lt;<span class="s1">'TU_CONTRASEÑA'</span>&gt;
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>--header<span class="w"> </span><span class="s2">"Subject: Prueba de la practica"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>--body<span class="w"> </span><span class="s2">"Hola, este es un mensaje de prueba."</span>
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Qué observar</p>
+<ul>
+<li>Después de ejecutar el script buscaremos:
+<img alt="1⃣" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/31-20e3.svg" title=":one:" /> <code>-&gt;</code> es lo que envía el cliente y <code>&lt;-</code> lo que responde el servidor.<br />
+<img alt="2⃣" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/32-20e3.svg" title=":two:" /> <strong>EHLO</strong>: el cliente se presenta y el servidor lista sus capacidades.<br />
+<img alt="3⃣" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/33-20e3.svg" title=":three:" /> <strong>STARTTLS</strong>: la conexión pasa a ir cifrada.<br />
+<img alt="4⃣" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/34-20e3.svg" title=":four:" /> <strong>AUTH LOGIN</strong> y la respuesta 235 ... Authentication successful.<br />
+<img alt="5⃣" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/35-20e3.svg" title=":five:" /> <strong>MAIL FROM</strong> (remitente), RCPT TO (destinatario) y DATA (el mensaje).<br />
+<img alt="6⃣" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/36-20e3.svg" title=":six:" /> La línea final 250 2.0.0 Ok: queued as <code>XXXXXXXX</code>: el servidor ha aceptado el mensaje y lo ha puesto en cola. <strong>Anotar ese identificador</strong> ya que lo necesitaremos en los siguientes pasos.</li>
+</ul>
+</div>
+</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tareas a realizar</p>
+<div class="admonition abstract">
+<p class="admonition-title">Entender el protocolo:</p>
+<ol>
+<li><strong>Observar la conversación</strong> entre cliente y servidor, y anotar el identificador de cola que devuelve el servidor.</li>
+<li><strong>Quitar</strong> <code>--tls</code>: → <strong>Observar y documentar</strong> qué ocurre entonces.</li>
+<li><strong>Quitar</strong> las tres opciones <code>--auth...</code>: → <strong>Observar y documentar</strong> qué ocurre entonces.</li>
+<li><strong>Detener la instancia 2</strong> → <strong>Observar y documentar</strong> qué ocurre entonces.</li>
+</ol>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Modificar el script de la siguiente manera</p>
+<div class="admonition info">
+<p class="admonition-title">Prueba 1</p>
+<p><div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="na">swaks --to serenred@mre.es \</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">      </span><span class="na">--from alumno@edu.gva.es \</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">      </span><span class="na">--server mail.edu.gva.es --port 587 --tls \</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">      </span><span class="na">--auth LOGIN --auth-user alumno --auth-password &lt;'TU_CONTRASEÑA'&gt;</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">      </span><span class="na">--header "From</span><span class="o">:</span><span class="w"> </span><span class="s">Sistemas &lt;bulkmail@edu.gva.es&gt;" </span>\
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">      </span><span class="s">--header "Subject: Prueba de la practica" </span>\
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">      </span><span class="s">--body "Hola, este es un mensaje de prueba."</span>
+</span></code></pre></div>
+- <mark>Pregunta a responder</mark> ¿Qué diferencia hay entre <code>MAIL FROM</code> y la cabecera <code>From</code> del mensaje? Comparar con el log anterior.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Prueba 2</p>
+<p><div class="language-ini highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="na">swaks --to serenred@mre.es \</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">      </span><span class="na">--from javier@edu.gva.es \</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">      </span><span class="na">--server mail.edu.gva.es --port 587 --tls \</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">      </span><span class="na">--auth LOGIN --auth-user alumno --auth-password &lt;'TU_CONTRASEÑA'&gt;</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">      </span><span class="na">--header "From</span><span class="o">:</span><span class="w"> </span><span class="s">Sistemas &lt;bulkmail@edu.gva.es&gt;" </span>\
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">      </span><span class="s">--header "Subject: Prueba de la practica" </span>\
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">      </span><span class="s">--body "Hola, este es un mensaje de prueba."</span>
+</span></code></pre></div>
+- <mark>Pregunta a responder</mark> ¿El correo se ha enviado correctamente?
+- <mark>Pregunta a responder</mark> ¿Qué mecanismo usa el servidor <code>MTA</code> para aceptar el correo?</p>
+</div>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Preguntas a responder</p>
+<ol>
+<li>¿Qué significa que el mensaje esté «en cola»? ¿Ha llegado ya al destinatario?</li>
+<li>¿Por qué el cliente se conecta a mail.edu.gva.es y no a mre.es?</li>
+</ol>
+</div>
+</div>
+<h4 id="822-paso-2-el-servidor-de-origen-instancia-2">8.2.2 Paso 2 - El servidor de origen (instancia 2)</h4>
+<div class="admonition note">
+<p class="admonition-title">Idea principal</p>
+<ul>
+<li>El servidor del dominio de origen autentica al usuario, guarda el mensaje en una cola, <strong>busca en el DNS el servidor de destino</strong> y se lo entrega.</li>
+<li>En el servidor de origen entre en juego 2 aplicaciones:<ul>
+<li><strong>Postfix</strong>, que recibe el mensaje del cliente y lo entrega al siguiente servidor.</li>
+<li><strong>Dovecot</strong>, que autentica al usuario y deposita el mensaje en su buzón.  </li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Como funciona la autenticación</p>
+<ol>
+<li><strong>swaks</strong> se identifica con <strong>AUTH LOGIN</strong> usando el <strong>usuario</strong> <code>alumno</code> (sin dominio) y la contraseña.</li>
+<li><strong>Postfix</strong>, que no tiene lista de usuarios, pregunta a Dovecot por un socket interno (/var/spool/postfix/private/auth).</li>
+<li><strong>Dovecot</strong> comprueba esas credenciales con el sistema operativo (PAM). En la instancia 2 existe un usuario Linux llamado alumno que se creó durante el lanzamiento de la plantilla de AWS en CloudFormation.</li>
+<li><strong>Si coincide</strong>, Dovecot responde que es válido y Postfix contesta <code>235 2.7.0 Authentication successful</code>.</li>
+<li>El cliente ya ha terminado su trabajo: a partir de aquí, es <strong>Postfix</strong> quien se encarga de que el mensaje llegue a su destino, aunque el cliente se desconecte.</li>
+</ol>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Lo que hace Postfix, en orden:</p>
+<ol>
+<li>Recibe el mensaje del cliente por el puerto 587 y comprueba que el usuario está autenticado.</li>
+<li>Le asigna un identificador de cola y lo guarda en la cola.</li>
+<li><strong>Consulta el DNS</strong>: busca el registro <strong>MX</strong> del dominio de destino (<code>mre.es</code>) para saber a qué servidor debe entregarlo.</li>
+<li>Se conecta a ese servidor por el puerto 25 y le entrega el mensaje.</li>
+<li>Si la entrega tiene éxito, borra el mensaje de la cola. Si no, lo deja en cola y lo reintentará más tarde.</li>
+</ol>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Comando para consultar el log del servidor</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sudo<span class="w"> </span>tail<span class="w"> </span>-f<span class="w"> </span>/var/log/mail.log
+</span></code></pre></div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Seguir un mensaje por su identificador</p>
+<p><div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>sudo<span class="w"> </span>grep<span class="w"> </span>ID<span class="w"> </span>/var/log/mail.log
+</span></code></pre></div>
+- Sustituir <code>&lt;ID&gt;</code> por el identificador de cola que anotaste en el paso 1, por ejemplo <code>4A1B2C3D4E</code>.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tareas a realizar</p>
+<div class="admonition abstract">
+<p class="admonition-title">Entender el protocolo:</p>
+<ul>
+<li><strong>Enviar</strong> un correo desde la instancia 1 y <strong>anotar</strong> su identificador de cola.</li>
+<li><strong>Acceder</strong> al tratamiento de un mensaje por su identificador o leyendo el <code>log</code> de <strong>Postfix</strong>.  </li>
+<li>
+<p><strong>Seguir</strong> ese mensaje en el log de la instancia 2. Se debería ver, en este orden:
+<img alt="1⃣" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/31-20e3.svg" title=":one:" /> <code>postfix/submission/smtpd[PID]: ID:...</code>: Se ha establecido la conexión con el cliente y se ha recibido el mensaje.<br />
+<img alt="2⃣" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/32-20e3.svg" title=":two:" /> <code>postfix/cleanup[PID]: ID:...</code>: Se ha procesado el mensaje y se ha puesto en cola.<br />
+<img alt="3⃣" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/33-20e3.svg" title=":three:" /> <code>postfix/qmgr[PID]: ID:...</code>: Se ha sacado de la cola y se ha enviado al servidor de destino.<br />
+<img alt="4⃣" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/34-20e3.svg" title=":four:" /> <code>postfix/smtp[PID]: ID:...</code>: Se ha establecido la conexión con el servidor de destino y se ha entregado el mensaje.<br />
+<img alt="5⃣" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/35-20e3.svg" title=":five:" /> <code>postfix/qmgr[PID]</code>: Se ha eliminado el mensaje de la cola.  </p>
+</li>
+<li>
+<p><strong>Buscar</strong> <code>sasl_username</code> y <code>sasl_method</code>   <br />
+<img alt="1⃣" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/31-20e3.svg" title=":one:" /> → <strong>sasl_username=alumno</strong>: el servidor sabe quién envía porque se ha autenticado.<br />
+<img alt="2⃣" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/32-20e3.svg" title=":two:" /> → <strong>sasl_method=LOGIN</strong>: el método de autenticación que ha usado.</p>
+</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Experimento: La cola permite que el envío del correo sea asíncrono</p>
+<ol>
+<li>En la instancia 3, detener el servicio postfix con <code>sudo systemctl stop postfix</code>.</li>
+<li>En la instancia 1, ejecutar <code>./enviar-correo.sh</code>. El cliente recibe un éxito igualmente.</li>
+<li>En la instancia 2, <mark>Realizar captura de pantalla</mark> del mensaje retenido (encola) con <code>postqueue -p</code>. El registro muestra el motivo (<code>Connection refused</code>) y <code>status=deferred</code>.</li>
+<li>En la instancia 3, <strong>lanzar de nuevo el servicio postfix</strong> con <code>sudo systemctl start postfix</code>.</li>
+<li>En la instancia 2, <mark>Realizar captura de pantalla</mark> del envío del correo con <code>sudo postqueue -f</code> y comprobar que la cola se ha vaciado y que el mensaje se ha entregado.</li>
+</ol>
+<p><strong>Nota:</strong>
+- <code>postqueue -p</code> muestra los mensajes que están en cola.
+- <code>postqueue -f</code> fuerza a Postfix a reintentar la entrega inmediatamente, sin esperar al siguiente intento automático.</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Preguntas a responder</p>
+<ol>
+<li>¿Qué diferencia hay entre el puerto 25 y el 587 en este servidor?</li>
+<li>¿Cómo sabe el servidor a qué máquina entregar el mensaje?</li>
+<li>En el experimento, ¿qué vió el usuario en el cliente? ¿Por qué?</li>
+</ol>
+</div>
+</div>
+<!-- 
+Cómo ha encontrado el destino (DNS):
+dig +short MX mre.es
+dig +short A mail.mre.es
+Los puertos y la configuración:
+sudo ss -tlnp | grep -E ':(25|587)'
+postconf -n | grep -E 'myhostname|mydestination|mynetworks|smtpd_relay'
+postconf -M submission/inet
+El mismo programa escucha en dos puertos con reglas distintas: el 587 exige TLS y autenticación; el 25, no. 
+-->
+
+<h4 id="823-paso-3-el-servidor-de-destino-instancia-3">8.2.3 Paso 3 - El servidor de destino (instancia 3)</h4>
+<div class="admonition note">
+<p class="admonition-title">Idea principal</p>
+<ul>
+<li>El servidor de destino <code>mre.es</code> recibe el correo de otros servidores <strong>sin autenticarlos</strong>, pero comprueba que el destinatario existe y <strong>solo acepta correo para su propio dominio</strong>.</li>
+<li>Después se lo entrega al buzón por LMTP.</li>
+<li>En el servidor de destino entre en juego 2 aplicaciones:<ul>
+<li><strong>Postfix</strong>, que recibe el mensaje de otros servidores y lo entrega al buzón.</li>
+<li><strong>Dovecot</strong>, que deposita el mensaje en el buzón del destinatario.</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tareas a realizar</p>
+<div class="admonition abstract">
+<p class="admonition-title">Entender el protocolo:</p>
+<ul>
+<li>Recuperar el registro del mensaje (con el identificador generado en la instancia 2) con <code>sudo grep OTRO_ID /var/log/mail.log</code>.</li>
+<li><strong>Observar que:</strong><ol>
+<li><strong>No hay sasl_username</strong>: entre servidores no hay autenticación.</li>
+<li><strong>El identificador de cola es distinto</strong>, pero el message-id es el mismo que en el servidor anterior.</li>
+<li><strong>postfix/lmtp y relay=buzon.mre.es[10.20.1.14]:24:</strong> muestra que la entrega al buzón es por LMTP y a otra máquina.</li>
+<li><strong>status=sent y Saved</strong>: el buzón ha confirmado que lo guardó.</li>
+</ol>
+</li>
+<li>Observar la tabla de buzones válidos con:
+    <div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>cat<span class="w"> </span>/etc/postfix/vmailbox
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>postconf<span class="w"> </span>-n<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'virtual|mydestination'</span>
+</span></code></pre></div>
+    En este caso <code>mre.es</code> no está en mydestination: se gestiona como dominio virtual, con una lista de buzones y entrega por LMTP a otra máquina.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Experimento <img alt="1⃣" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/31-20e3.svg" title=":one:" />: Destinatario inexistente.</p>
+<ul>
+<li>Desde la instancia 1 enviar un correo al destinatario <code>TU-NOMBRE@mre.es</code> con <code>--server mail.mre.es --port 25</code></li>
+<li>Buscar la línea donde aparece el rechazo en la instancia 3 y <mark>realizar captura de pantalla</mark>.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Experimento <img alt="2⃣" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/32-20e3.svg" title=":two:" /> El servidor no es un relé abierto, solo acepta correos para su dominio</p>
+<ul>
+<li>Lanzar un script con:<br />
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>swaks<span class="w"> </span>--to<span class="w"> </span>alumno@gmail.com<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>--from<span class="w"> </span>alumno@edu.gva.es<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>--server<span class="w"> </span>mail.mre.es<span class="w"> </span>--port<span class="w"> </span><span class="m">25</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>...
+</span></code></pre></div></li>
+<li>Observar y <mark>Realizar captura de pantalla</mark> de como el servidor responde <code>Relay access denied</code>: Solo acepta correo para su dominio.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Experimento <img alt="3⃣" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/33-20e3.svg" title=":three:" /> Suplantación del remitente:</p>
+<ul>
+<li>Lanzar un script con
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>swaks<span class="w"> </span>--to<span class="w"> </span>serenred@mre.es<span class="w"> </span>--from<span class="w"> </span>director@edu.gva.es<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>--server<span class="w"> </span>mail.mre.es<span class="w"> </span>--port<span class="w"> </span><span class="m">25</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>...
+</span></code></pre></div></li>
+<li>Comprobar y <mark>Realizar captura de pantalla</mark> de como el servidor lo acepta, aunque <strong>ese remitente no exista</strong> y nadie ha demostrado ser él. </li>
+<li>Esto es el spoofing, y el motivo de que existan <strong>SPF</strong>, <strong>DKIM</strong> y <strong>DMARC</strong> (aquí no están configurados).</li>
+</ul>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Preguntas a responder</p>
+<ol>
+<li>¿Por qué este servidor no pide contraseña y el de la instancia 2 sí?</li>
+<li>¿Qué diferencia hay entre el identificador de cola y el message-id?</li>
+<li>¿Qué riesgo tiene que un servidor acepte cualquier remitente?</li>
+</ol>
+</div>
+</div>
+<h4 id="824-paso-4-el-buzon-instancia-4">8.2.4 Paso 4 - El buzón (instancia 4)</h4>
+<div class="admonition note">
+<p class="admonition-title">Idea principal</p>
+<ul>
+<li>Es la única máquina donde el mensaje se queda. Dovecot lo recibe por LMTP, lo guarda como un fichero y da acceso a él por IMAP y POP3.</li>
+<li>En el buzón de destino entre en juego <strong>Dovecot</strong> que realiza 2 funciones:<ul>
+<li><strong>Dovecot</strong>, recibe el mensaje por LMTP y lo guarda en el buzón.</li>
+<li><strong>Dovecot</strong>, permite a los clientes de correo leerlo por IMAP o POP3.</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Cómo funciona la entrega</p>
+<ul>
+<li>Observar con <code>sudo tail -n 20 /var/log/mail.log</code> la cola de entrega por LMTP desde <strong>Dovecot</strong> de la instancia 3.</li>
+<li>El msgid es el mismo message-id de las otras máquinas.</li>
+</ul>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Lo que hace Postfix:</p>
+<ul>
+<li>El mensaje es un fichero de texto que se guarda en la carpeta <code>new</code> del buzón del usuario.</li>
+<li>El buzón está en <code>/home/serenred/Maildir/</code> y tiene tres carpetas: <code>new</code> (mensajes sin leer), <code>cur</code> (mensajes leídos) y <code>tmp</code> (mensajes en entrega).</li>
+</ul>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tareas a realizar</p>
+<div class="admonition abstract">
+<p class="admonition-title">Ficheros de correo en Maildir</p>
+<ul>
+<li>Abrir un fichero y <mark>Realizar captura de pantalla de su contenido</mark>.</li>
+<li>Observar la estructura del fichero:<ol>
+<li><strong>Las cabeceras Received</strong>: Una por cada servidor. Se leen de abajo arriba y cuentan el recorrido.</li>
+<li><strong>Return-Path y Delivered-To</strong>, que añade el último eslabón.</li>
+<li>Si miramos la estructura del nombre del nombre del fichero, veremos que termina en <code>:2,S</code> (leído) o <code>:2,</code> (sin leer). El estado se guarda en el propio nombre del fichero.</li>
+</ol>
+</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Lectura por IMAP, a mano:</p>
+<ul>
+<li>Utiliza <code>openssl s_client</code> para conectarte al servidor IMAP:
+  <div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>openssl<span class="w"> </span>s_client<span class="w"> </span>-connect<span class="w"> </span>localhost:993<span class="w"> </span>-quiet
+</span></code></pre></div></li>
+<li>Realiza el login:
+  <div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>a1<span class="w"> </span>LOGIN<span class="w"> </span>serenred<span class="w"> </span>TU_CONTRASEÑA
+</span></code></pre></div></li>
+<li>Lista las carpetas:
+  <div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>a2<span class="w"> </span>LIST<span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="s2">"*"</span>
+</span></code></pre></div></li>
+<li>Selecciona el buzón de entrada:
+  <div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>a3<span class="w"> </span>SELECT<span class="w"> </span>INBOX
+</span></code></pre></div></li>
+<li>Recupera el contenido del primer mensaje:
+  <div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>a4<span class="w"> </span>FETCH<span class="w"> </span><span class="m">1</span><span class="w"> </span>BODY<span class="o">[]</span>
+</span></code></pre></div></li>
+<li>Salir de la aplicación:
+  <div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>a5<span class="w"> </span>LOGOUT
+</span></code></pre></div></li>
+<li>Después, comprueba:
+  <div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>sudo<span class="w"> </span>ls<span class="w"> </span>/home/serenred/Maildir/new/<span class="w"> </span>/home/serenred/Maildir/cur/
+</span></code></pre></div>
+  El mensaje ha pasado de new a cur y su nombre termina en :2,S (leído). El estado se guarda en el propio nombre del fichero.</li>
+<li>IMAP frente a POP3:
+  <div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>openssl<span class="w"> </span>s_client<span class="w"> </span>-connect<span class="w"> </span>localhost:995<span class="w"> </span>-quiet
+</span></code></pre></div>
+  <div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>USER<span class="w"> </span>serenred
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>PASS<span class="w"> </span>TU_CONTRASEÑA
+</span></code></pre></div></li>
+</ul>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Preguntas a responder</p>
+<ol>
+<li>¿Cuántas líneas Received: hay? ¿Por qué esa cantidad?</li>
+<li>¿Por qué cambia el fichero de new a cur?</li>
+<li>Si leyeras el correo desde el móvil y el ordenador, ¿qué protocolo mantendría ambos al día?</li>
+<li>¿Necesita serenred estar conectado para recibir el mensaje?</li>
+</ol>
+</div>
+</div>
+<h4 id="825-paso-5-el-cliente-instancia-5">8.2.5 Paso 5 - El cliente (instancia 5)</h4>
+<!-- ## hasta aqui
+Idea principal: el mensaje no llega al cliente: es el cliente quien va a buscarlo al buzón, por IMAP y con TLS. Los clientes no guardan registros; la prueba de lo que hacen está en la instancia 4.
+Leer el correo:
+./leer-correo.sh
+Verás las carpetas del buzón y el mensaje completo. Localiza las tres líneas Received: y las cabeceras From, To, Subject, Date y Message-ID.
+Ver la conversación IMAP:
+curl -v -k -u serenred:TU_CONTRASEÑA "imaps://buzon.mre.es/INBOX;UID=1"
+Con -v aparece el diálogo: líneas > (lo que envía el cliente) y < (lo que responde el servidor). Reconocerás LOGIN, SELECT y FETCH, los mismos comandos que escribiste a mano en el paso 4. Un cliente de correo es, en esencia, un programa que habla IMAP.
+Cómo encuentra el servidor:
+dig +short A buzon.mre.es
+dig +short MX mre.es
+El cliente usa el registro A del buzón; el MX solo lo usan los servidores para decidir a dónde enviar.
+Experimentos:
+• Contraseña incorrecta: curl -sk -u serenred:mala "imaps://buzon.mre.es/"; echo $? termina con el código 67 (acceso denegado). En la instancia 4, busca auth failed en el registro.
+• Sin cifrar: curl -s -u serenred:TU_CONTRASEÑA "imap://buzon.mre.es/" es rechazado, porque el servidor exige TLS.
+• POP3 con el mismo cliente: curl -sk -u serenred:TU_CONTRASEÑA "pop3s://buzon.mre.es/" lista los mensajes. Compáralo con IMAP.
+• La prueba de la lectura, en la instancia 4: sudo grep -E 'imap-login|Logged out' /var/log/mail.log | tail. Aparece quién entró, desde qué IP y con TLS.
+Preguntas:
+1.  ¿Qué dos máquinas «empujan» el mensaje y cuál lo «consulta»?
+2.  ¿Por qué el cliente receptor no usa el registro MX?
+3.  ¿Dónde estuvo guardado el mensaje hasta que se leyó?
+8. Síntesis e informe
+Rellena la tabla con los datos de tu propio envío:
+Máquina
+Programa
+Identificador
+Protocolo y puerto
+¿Autenticación?
+1
+swaks
+
+SMTP 587
+
+2
+Postfix
+
+
+
+3
+Postfix
+
+
+
+4
+Dovecot
+
+
+
+5
+curl / openssl -->
+
+<h4 id="826-resumen-de-comandos">8.2.6 Resumen de comandos</h4>
+<table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Comando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enviar el correo de prueba</td>
+<td>./enviar-correo.sh (instancia 1)</td>
+</tr>
+<tr>
+<td>Leer el correo de prueba</td>
+<td>./leer-correo.sh (instancia 5)</td>
+</tr>
+<tr>
+<td>Seguir los registros</td>
+<td>sudo tail -f /var/log/mail.log</td>
+</tr>
+<tr>
+<td>Seguir un mensaje por su identificador</td>
+<td>sudo grep ID /var/log/mail.log</td>
+</tr>
+<tr>
+<td>Ver la cola de Postfix</td>
+<td>postqueue -p</td>
+</tr>
+<tr>
+<td>Forzar el reintento de la cola</td>
+<td>sudo postqueue -f</td>
+</tr>
+<tr>
+<td>Ver puertos a la escucha</td>
+<td>sudo ss -tlnp</td>
+</tr>
+<tr>
+<td>Ver la configuración de Postfix</td>
+<td>postconf -n</td>
+</tr>
+<tr>
+<td>Consultar el DNS</td>
+<td>dig +short MX mre.es</td>
+</tr>
+<tr>
+<td>Hablar IMAP a mano</td>
+<td>openssl s_client -connect localhost:993 -quiet</td>
+</tr>
+</tbody>
+</table>
+<h4 id="827-limpieza-del-laboratorio-obligatorio">8.2.7 Limpieza del laboratorio: OBLIGATORIO</h4>
+<ul>
+<li>Esta práctica requiere del <strong>servicio DNS Route 53 de AWS</strong> que tiene un coste importante.</li>
+<li>Al terminar la práctica, eliminar la pila desde CloudFormation.</li>
+<li>Se borrarán las cinco instancias, la red, el DNS privado y los grupos de seguridad.</li>
+</ul>
+<!--
+
+Texto original
+
+Apuntes de la práctica: el servicio de correo electrónico en cinco pasos
+Servicios en red · práctica de 7 horas · cinco instancias EC2 en una red aislada
+1. Visión general
+En esta práctica seguirás un mensaje desde que alumno@edu.gva.es lo envía hasta que serenred@mre.es lo lee. Cada paso corresponde a una instancia. No hay que configurar nada: se trata de observar (registros, ficheros y protocolos) y explicar lo que ocurre. Todo sucede en una red aislada, así que el correo no sale a Internet.
+Paso
+Instancia
+Función
+Agente
+Protocolo
+1
+1-cliente-emisor
+Redacta y envía el mensaje
+MUA
+SMTP 587, hacia la instancia 2
+2
+2-servidor-origen
+Servidor de edu.gva.es
+MTA
+SMTP 25, hacia la instancia 3
+3
+3-servidor-destino
+Servidor de mre.es
+MTA
+LMTP 24, hacia la instancia 4
+4
+4-buzon
+Guarda el mensaje y da acceso a él
+MDA + IMAP/POP3
+IMAP 993 y POP3 995
+5
+5-cliente-receptor
+Lee el correo
+MUA
+IMAP 993, hacia la instancia 4
+Recorrido: alumno@edu.gva.es → (1) → SMTP 587 → (2) → SMTP 25 → (3) → LMTP 24 → (4) ← IMAP 993 ← (5) serenred@mre.es.
+Observa que el envío es un empuje (cada servidor entrega al siguiente) y la lectura es una consulta: el cliente receptor va a buscar el mensaje al buzón.
+Conceptos clave
+Concepto
+Qué es
+MUA
+Agente de usuario: el cliente de correo que escribe y lee mensajes
+MTA
+Agente de transferencia: el servidor que recibe y reenvía mensajes (Postfix)
+MDA
+Agente de entrega: deposita el mensaje en el buzón (aquí, Dovecot por LMTP)
+Registro MX
+Registro del DNS que indica qué servidor recibe el correo de un dominio
+SMTP, puerto 25
+Transferencia entre servidores, sin autenticar a los usuarios
+Submission, puerto 587
+Envío de los usuarios a su servidor, con TLS y autenticación obligatorios
+LMTP, puerto 24
+Variante de SMTP para entregar un mensaje en un buzón
+IMAP y POP3
+Protocolos de acceso al buzón; IMAP mantiene los mensajes en el servidor
+Maildir
+Formato de buzón: un fichero por mensaje, en las carpetas new, cur y tmp
+Identificador de cola
+Número que Postfix da al mensaje en cada servidor; cambia en cada salto
+Message-ID
+Identificador del mensaje; es el mismo en todos los servidores
+2. Planificación de las 7 horas
+Bloque
+Duración
+Contenido
+Introducción y despliegue
+40 min
+Repaso del esquema y de los conceptos mientras se instala la pila
+Paso 1: cliente emisor
+45 min
+Enviar el correo y leer la conversación SMTP
+Paso 2: servidor de origen
+70 min
+Registro, autenticación, DNS y cola
+Descanso
+15 min
+
+Paso 3: servidor de destino
+60 min
+Dominio virtual, usuario inexistente, relé y suplantación
+Paso 4: buzón
+60 min
+LMTP, Maildir, IMAP y POP3
+Paso 5: cliente receptor
+45 min
+Lectura por IMAP y consulta al DNS
+Síntesis e informe
+50 min
+Diagrama del recorrido, tabla y preguntas finales
+Limpieza
+10 min
+Eliminar la pila
+Margen
+25 min
+Imprevistos y repetición de pruebas
+Cómo trabajar: conéctate a cada instancia desde la consola de AWS (EC2, instancia, Conectar). Mantén abiertas varias pestañas, una por instancia. En las instancias 2, 3 y 4 los registros están en /var/log/mail.log; puedes seguirlos en directo con sudo tail -f /var/log/mail.log. En los comandos, sustituye TU_CONTRASEÑA por la contraseña de clase.
+Regla de oro: si un experimento detiene un servicio, vuelve a arrancarlo al terminar.
+3. Paso 1: el cliente emisor (instancia 1)
+Idea principal: un cliente de correo (MUA) entrega el mensaje a su servidor, no al del destinatario. Lo hace por el puerto 587, con cifrado y autenticándose.
+Cómo se envía:
+./enviar-correo.sh
+El script ejecuta swaks, un cliente de línea de comandos. El mismo envío escrito a mano:
+swaks --to serenred@mre.es --from alumno@edu.gva.es \
+  --server mail.edu.gva.es --port 587 --tls \
+  --auth LOGIN --auth-user alumno --auth-password 'TU_CONTRASEÑA'
+Qué observar (-> es lo que envía el cliente y <- lo que responde el servidor):
+• EHLO: el cliente se presenta y el servidor lista sus capacidades.
+• STARTTLS: la conexión pasa a ir cifrada.
+• AUTH LOGIN y la respuesta 235 ... Authentication successful.
+• MAIL FROM (remitente), RCPT TO (destinatario) y DATA (el mensaje).
+• La línea final 250 2.0.0 Ok: queued as XXXXXXXX: el servidor ha aceptado el mensaje y lo ha puesto en cola. Anota ese identificador, lo necesitarás en el paso 2.
+Variantes para entender el protocolo:
+• Quita --tls: el servidor no permite autenticarse sin cifrado.
+• Quita las tres opciones --auth...: el servidor rechaza el envío.
+Preguntas:
+1.  ¿Qué significa que el mensaje esté «en cola»? ¿Ha llegado ya al destinatario?
+2.  ¿Por qué el cliente se conecta a mail.edu.gva.es y no a mre.es?
+3.  ¿Qué diferencia hay entre MAIL FROM y la cabecera From del mensaje?
+4. Paso 2: el servidor de origen (instancia 2)
+Idea principal: el servidor del dominio de origen autentica al usuario, guarda el mensaje en una cola, busca en el DNS el servidor de destino y se lo entrega. Es la máquina donde más cosas ocurren.
+El registro del mensaje:
+sudo grep ID_DE_COLA /var/log/mail.log
+Verás varias líneas con el mismo identificador. Fíjate en:
+• sasl_username=alumno: el servidor sabe quién envía porque se autenticó.
+• La secuencia de programas smtpd, cleanup, qmgr y smtp: recepción, procesado, cola y reenvío.
+• relay=mail.mre.es[10.20.1.13]:25: el servidor de destino que ha elegido.
+• delays=a/b/c/d: los cuatro tiempos (espera antes de la cola, tiempo en cola, conexión y transmisión).
+• status=sent (250 ... queued as OTRO_ID): el servidor 3 ha aceptado el mensaje y le ha dado su propio identificador. Anótalo para el paso 3.
+• removed: el mensaje ya no está en esta cola.
+Cómo ha encontrado el destino (DNS):
+dig +short MX mre.es
+dig +short A mail.mre.es
+Los puertos y la configuración:
+sudo ss -tlnp | grep -E ':(25|587)'
+postconf -n | grep -E 'myhostname|mydestination|mynetworks|smtpd_relay'
+postconf -M submission/inet
+El mismo programa escucha en dos puertos con reglas distintas: el 587 exige TLS y autenticación; el 25, no.
+Experimento 1: rechazo de quien no se autentica (desde la instancia 1):
+swaks --to serenred@mre.es --from alumno@edu.gva.es \
+  --server mail.edu.gva.es --port 25
+El servidor responde Relay access denied. En la instancia 2, busca la línea NOQUEUE: reject del registro. Un servidor que reenviara correo a cualquiera sería un relé abierto, y lo usarían los emisores de spam.
+Experimento 2: contraseña incorrecta. Repite el envío del paso 1 con una contraseña errónea. El servidor responde 535 authentication failed y en el registro aparece SASL LOGIN authentication failed.
+Experimento 3: el correo es asíncrono (la cola):
+1.  En la instancia 3: sudo systemctl stop postfix.
+2.  En la instancia 1: ./enviar-correo.sh. El cliente recibe un éxito igualmente.
+3.  En la instancia 2: postqueue -p. El mensaje está en cola; el registro muestra el motivo (Connection refused) y status=deferred.
+4.  En la instancia 3: sudo systemctl start postfix.
+5.  En la instancia 2: sudo postqueue -f y comprueba que la cola se vacía y el mensaje se entrega.
+Preguntas:
+1.  ¿Qué diferencia hay entre el puerto 25 y el 587 en este servidor?
+2.  ¿Cómo sabe el servidor a qué máquina entregar el mensaje?
+3.  En el experimento 3, ¿qué vio el usuario en el cliente? ¿Por qué?
+5. Paso 3: el servidor de destino (instancia 3)
+Idea principal: el servidor de mre.es recibe el correo de otros servidores sin autenticarlos, pero comprueba que el destinatario existe y solo acepta correo para su propio dominio. Después se lo entrega al buzón por LMTP.
+El registro del mensaje (con el identificador que te dio la instancia 2):
+sudo grep OTRO_ID /var/log/mail.log
+Fíjate en:
+• No hay sasl_username: entre servidores no hay autenticación.
+• El identificador de cola es distinto, pero el message-id es el mismo que en el servidor anterior.
+• postfix/lmtp y relay=buzon.mre.es[10.20.1.14]:24: la entrega al buzón es por LMTP y a otra máquina.
+• status=sent y Saved: el buzón ha confirmado que lo guardó.
+La tabla de buzones válidos:
+cat /etc/postfix/vmailbox
+postconf -n | grep -E 'virtual|mydestination'
+mre.es no está en mydestination: se gestiona como dominio virtual, con una lista de buzones y entrega por LMTP a otra máquina.
+Experimento 1: destinatario inexistente (desde la instancia 1, hablando directamente con el servidor 3):
+swaks --to nadie@mre.es --from alumno@edu.gva.es \
+  --server mail.mre.es --port 25
+El rechazo llega en el momento del RCPT TO (User unknown in virtual mailbox table). Es mejor rechazar en el acto que aceptar y devolver un rebote después.
+Experimento 2: este servidor no es un relé abierto:
+swaks --to alguien@gmail.com --from alumno@edu.gva.es \
+  --server mail.mre.es --port 25
+El servidor responde Relay access denied: solo acepta correo para su dominio.
+Experimento 3: suplantación del remitente (solo dentro del laboratorio):
+swaks --to serenred@mre.es --from director@edu.gva.es \
+  --server mail.mre.es --port 25
+El servidor lo acepta, aunque ese remitente no existe y nadie ha demostrado ser él. Más adelante podrás leer ese mensaje en la instancia 5. Esto es el spoofing, y el motivo de que existan SPF, DKIM y DMARC (aquí no están configurados).
+Experimento 4: la cola, un salto más adelante. En la instancia 4, sudo systemctl stop dovecot; en la 1, envía un correo; en la 3, postqueue -p muestra el mensaje retenido con status=deferred, mientras la cola de la instancia 2 está vacía. Después, sudo systemctl start dovecot en la 4 y sudo postqueue -f en la 3.
+Preguntas:
+1.  ¿Por qué este servidor no pide contraseña y el de la instancia 2 sí?
+2.  ¿Qué diferencia hay entre el identificador de cola y el message-id?
+3.  En el experimento 4, ¿qué máquina es responsable del mensaje y cuál ya no?
+4.  ¿Qué riesgo tiene que un servidor acepte cualquier remitente?
+6. Paso 4: el buzón (instancia 4)
+Idea principal: es la única máquina donde el mensaje se queda. Dovecot lo recibe por LMTP, lo guarda como un fichero y da acceso a él por IMAP y POP3.
+La entrega, en el registro:
+sudo tail -n 20 /var/log/mail.log
+Busca lmtp(serenred)... msgid=<...>: saved mail to INBOX. El msgid es el mismo message-id de las otras máquinas.
+El mensaje es un fichero:
+sudo ls -l /home/serenred/Maildir/new/
+sudo cat /home/serenred/Maildir/new/*
+Fíjate en:
+• Maildir tiene las carpetas new (sin leer), cur (leídos) y tmp (en entrega). Un mensaje es un fichero de texto.
+• Las cabeceras Received:, una por cada servidor. Se leen de abajo arriba y cuentan el recorrido.
+• Return-Path y Delivered-To, que añade el último eslabón.
+Lectura por IMAP, a mano:
+openssl s_client -connect localhost:993 -quiet
+a1 LOGIN serenred TU_CONTRASEÑA
+a2 LIST "" "*"
+a3 SELECT INBOX
+a4 FETCH 1 BODY[]
+a5 LOGOUT
+Después, comprueba sudo ls /home/serenred/Maildir/new/ /home/serenred/Maildir/cur/: el mensaje ha pasado de new a cur y su nombre termina en :2,S (leído). El estado se guarda en el propio nombre del fichero.
+IMAP frente a POP3:
+openssl s_client -connect localhost:995 -quiet
+USER serenred
+PASS TU_CONTRASEÑA
+STAT
+LIST
+RETR 1
+QUIT
+POP3 es más simple: lista y descarga, sin carpetas ni marcas de leído. No uses DELE, para no borrar el mensaje.
+Qué escucha este servidor:
+sudo ss -tlnp | grep dovecot
+Puertos 24 (LMTP), 143 y 993 (IMAP), 110 y 995 (POP3). El 24 no pide autenticación: solo es seguro porque la red lo limita al tráfico interno.
+Experimento: cifrado obligatorio:
+printf 'a1 LOGIN serenred x\r\na2 LOGOUT\r\n' | nc localhost 143
+El servidor responde que la autenticación en claro no está permitida: no deja ni probar la contraseña sin cifrado.
+Preguntas:
+1.  ¿Cuántas líneas Received: hay? ¿Por qué esa cantidad?
+2.  ¿Por qué cambia el fichero de new a cur?
+3.  Si leyeras el correo desde el móvil y el ordenador, ¿qué protocolo mantendría ambos al día?
+4.  ¿Necesita serenred estar conectado para recibir el mensaje?
+7. Paso 5: el cliente receptor (instancia 5)
+Idea principal: el mensaje no llega al cliente: es el cliente quien va a buscarlo al buzón, por IMAP y con TLS. Los clientes no guardan registros; la prueba de lo que hacen está en la instancia 4.
+Leer el correo:
+./leer-correo.sh
+Verás las carpetas del buzón y el mensaje completo. Localiza las tres líneas Received: y las cabeceras From, To, Subject, Date y Message-ID.
+Ver la conversación IMAP:
+curl -v -k -u serenred:TU_CONTRASEÑA "imaps://buzon.mre.es/INBOX;UID=1"
+Con -v aparece el diálogo: líneas > (lo que envía el cliente) y < (lo que responde el servidor). Reconocerás LOGIN, SELECT y FETCH, los mismos comandos que escribiste a mano en el paso 4. Un cliente de correo es, en esencia, un programa que habla IMAP.
+Cómo encuentra el servidor:
+dig +short A buzon.mre.es
+dig +short MX mre.es
+El cliente usa el registro A del buzón; el MX solo lo usan los servidores para decidir a dónde enviar.
+Experimentos:
+• Contraseña incorrecta: curl -sk -u serenred:mala "imaps://buzon.mre.es/"; echo $? termina con el código 67 (acceso denegado). En la instancia 4, busca auth failed en el registro.
+• Sin cifrar: curl -s -u serenred:TU_CONTRASEÑA "imap://buzon.mre.es/" es rechazado, porque el servidor exige TLS.
+• POP3 con el mismo cliente: curl -sk -u serenred:TU_CONTRASEÑA "pop3s://buzon.mre.es/" lista los mensajes. Compáralo con IMAP.
+• La prueba de la lectura, en la instancia 4: sudo grep -E 'imap-login|Logged out' /var/log/mail.log | tail. Aparece quién entró, desde qué IP y con TLS.
+Preguntas:
+1.  ¿Qué dos máquinas «empujan» el mensaje y cuál lo «consulta»?
+2.  ¿Por qué el cliente receptor no usa el registro MX?
+3.  ¿Dónde estuvo guardado el mensaje hasta que se leyó?
+8. Síntesis e informe
+Rellena la tabla con los datos de tu propio envío:
+Máquina
+Programa
+Identificador
+Protocolo y puerto
+¿Autenticación?
+1
+swaks
+
+SMTP 587
+
+2
+Postfix
+
+
+
+3
+Postfix
+
+
+
+4
+Dovecot
+
+
+
+5
+curl / openssl
+
+
+
+Entrega:
+1.  Un diagrama del recorrido, con el programa, el protocolo y el puerto en cada flecha.
+2.  La tabla anterior rellena.
+3.  Una captura de cada paso (la salida de swaks, los registros de las instancias 2, 3 y 4, el mensaje en el buzón y la lectura en la instancia 5).
+4.  Las respuestas a las preguntas de cada paso.
+5.  Respuestas a estas preguntas de síntesis:
+    ◦ ¿Por qué decimos que el correo es asíncrono? Usa lo que has visto en la cola y en el buzón.
+    ◦ ¿Qué diferencia hay entre SMTP, LMTP, IMAP y POP3?
+    ◦ ¿Qué has visto que demuestre que el correo, por sí solo, no garantiza quién envía?
+    ◦ ¿Qué falta para tener este servicio en producción? (cifrado entre servidores, SPF, DKIM y DMARC, antispam, copias de seguridad...)
+9. Resumen de comandos
+Para...
+Comando
+Enviar el correo de prueba
+./enviar-correo.sh (instancia 1)
+Leer el correo de prueba
+./leer-correo.sh (instancia 5)
+Seguir los registros
+sudo tail -f /var/log/mail.log
+Seguir un mensaje por su identificador
+sudo grep ID /var/log/mail.log
+Ver la cola de Postfix
+postqueue -p
+Forzar el reintento de la cola
+sudo postqueue -f
+Ver puertos a la escucha
+sudo ss -tlnp
+Ver la configuración de Postfix
+postconf -n
+Consultar el DNS
+dig +short MX mre.es
+Hablar IMAP a mano
+openssl s_client -connect localhost:993 -quiet
+10. Limpieza
+Al terminar, elimina la pila desde CloudFormation. Se borrarán las cinco instancias, la red, el DNS privado y los grupos de seguridad.
+
+-->
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href="../06_FTP/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Protocolo FTP">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Protocolo FTP
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../../Sostenibilidad/00_Temario/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: Presentación módulo">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                Presentación módulo
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2025 - Javier Egea Blasco
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../../..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress - navigation.expand - navigation.path", "navigation.instant.progress", "navigation.instant.preview", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.follow", "navigation.footer", "navigation.top", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
