@@ -517,7 +517,7 @@ curl / openssl -->
 
 #### 8.2.6 Resumen de comandos
 
-|Para...|Comando|
+|Función|Comando|
 |-------|-------|
 |Enviar el correo de prueba|./enviar-correo.sh (instancia 1)|
 |Leer el correo de prueba|./leer-correo.sh (instancia 5)|
@@ -530,7 +530,7 @@ curl / openssl -->
 |Consultar el DNS|dig +short MX mre.es|
 |Hablar IMAP a mano|openssl s_client -connect localhost:993 -quiet|
 
-#### 8.2.7 Limpieza OBLIGATORIO
+#### 8.2.7 Limpieza del laboratorio: OBLIGATORIO
 
 - Esta práctica requiere del **servicio DNS Route 53 de AWS** que tiene un coste importante.
 - Al terminar la práctica, eliminar la pila desde CloudFormation.
