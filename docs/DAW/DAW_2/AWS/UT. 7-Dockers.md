@@ -302,7 +302,7 @@ Amazon EKS permite desplegar contenedores utilizando Kubernetes, el estándar de
 
 ## 4 - ECS
 
-### 4.1 - Introducción
+### 4.1 Introducción
 
 - Amazon ECS (Elastic Container Service) es el servicio de AWS para ejecutar y orquestar contenedores Docker de forma gestionada.
 
@@ -310,531 +310,530 @@ Amazon EKS permite desplegar contenedores utilizando Kubernetes, el estándar de
 
 - Las aplicaciones se ejecutan dentro de **clusters**, utilizando **infraestructura EC2** (con mayor control) o **Fargate (modelo serverless)**.
 
-### **4.2 - Acceder a ECS**
-Nos dirigimos a **ECS** pero primero deberemos crear **un clúster**.  
-En Amazon ECS (Elastic Container Service), **un cluster** es el **contenedor lógico** donde AWS agrupa y gestiona **los recursos de cómputo** que van a ejecutar contenedores Docker.
+### 4.2 Acceder a ECS
 
-![Descripción de la imagen](../AWS/ut7/ECS-1.png){ .nuevezero .marco }
+- Nos dirigimos a **ECS** pero primero deberemos crear **un clúster**.  
+- En Amazon ECS (Elastic Container Service), **un cluster** es el **contenedor lógico** donde AWS agrupa y gestiona **los recursos de cómputo** que van a ejecutar contenedores Docker.
 
-### **4.3 - Crear un clúster**
-Creamos nuestro clúster usando la opción **Solo Fargate**, que suele ser la más flexible para la mayoría de los servicios.
+    ![Descripción de la imagen](../AWS/ut7/ECS-1.png){ .cien .marco }
 
-![Descripción de la imagen](../AWS/ut7/ECS-2.png){ .nuevezero .marco }
+### 4.3 Crear un clúster
 
-A los pocos instantes tendremos nuestro cluster disponible.
+- Creamos nuestro clúster usando la opción **Solo Fargate**, que suele ser la más flexible para la mayoría de los servicios.
 
-![Descripción de la imagen](../AWS/ut7/ECS-3.png){ .nuevezero .marco }
+    ![Descripción de la imagen](../AWS/ut7/ECS-2.png){ .cien .marco .marginbottom20 }
 
-### **4.4 - Crear una tarea**
+- A los pocos instantes tendremos nuestro cluster disponible.
 
-Una **tarea (Task)** es la **ejecución en tiempo real** de una **definición de tarea (Task Definition)**, que actúa como plantilla.
+    ![Descripción de la imagen](../AWS/ut7/ECS-3.png){ .cien .marco .marginbottom20}
 
-La definición de tarea especifica:
+### 4.4 Crear una tarea
 
-- La imagen del contenedor a ejecutar.
-- Los recursos asignados (CPU y memoria).
-- Los puertos, variables de entorno y otros parámetros.
+- Una **tarea (Task)** es la **ejecución en tiempo real** de una **definición de tarea (Task Definition)**, que actúa como plantilla.
 
-Cuando una tarea se lanza:
+- La definición de tarea especifica:
 
-- Se ejecuta en un **clúster ECS**.
-- Pone en funcionamiento **uno o varios contenedores** según lo definido.
-- Permite ejecutar aplicaciones como **microservicios**, **aplicaciones web** o procesos puntuales.
+    1. La imagen del contenedor a ejecutar.
+    1. Los recursos asignados (CPU y memoria).
+    1. Los puertos, variables de entorno y otros parámetros.
 
-Una tarea puede ejecutarse:
+- Cuando una tarea se lanza:
 
-- De forma **puntual** (por ejemplo, una tarea batch).
-- O ser gestionada por un **servicio ECS**, que se encarga de mantenerla activa y escalada.
+    1. Se ejecuta en un **clúster ECS**.
+    1. Pone en funcionamiento **uno o varios contenedores** según lo definido.
+    1. Permite ejecutar aplicaciones como **microservicios**, **aplicaciones web** o procesos puntuales.
 
+- Una tarea puede ejecutarse:
+
+    1. De forma **puntual** (por ejemplo, una tarea batch).
+    1. O ser gestionada por un **servicio ECS**, que se encarga de mantenerla activa y escalada.
 
 !!! tip "Crear una nueva definición de tarea"
-![Descripción de la imagen](../AWS/ut7/ECS-4.png){ .nuevezero .marco }
+    - Creamos una nueva definición de tarea.
+    ![Descripción de la imagen](../AWS/ut7/ECS-4.png){ .cien .marco .marginbottom20 .margintop10}
 
-Bajamos:
+    - Bajamos:
+    ![Descripción de la imagen](../AWS/ut7/ECS-5.png){ .cien .marco .marginbottom20 .margintop10}
 
-![Descripción de la imagen](../AWS/ut7/ECS-5.png){ .nuevezero .marco }
+    - Bajamos: Tendremos que buscar la imagen que hemos subido a nuestro repositorio.
+    ![Descripción de la imagen](../AWS/ut7/ECS-6.png){ .cien .marco .margintop10}
 
-Bajamos: Tendremos que buscar la imagen que hemos subido a nuestro repositorio.
+### 4.5 Desplegar un servicio nuevo
 
-![Descripción de la imagen](../AWS/ut7/ECS-6.png){ .nuevezero .marco }
+- Para ello creamos un servicio nuevo.
 
-### **4.5 - Desplegar un servicio nuevo**
-Para ello creamos un servicio nuevo.
-Vamos a Clústeres → Servicios → Crear  
+- Vamos a Clústeres → Servicios → Crear  
 
-![Descripción de la imagen](../AWS/ut7/ECS-7.png){ .nuevezero .marco }
+    ![Descripción de la imagen](../AWS/ut7/ECS-7.png){ .cien .marco .marginbottom20}
 
-Seleccionamos la VPC sobre la cual se desplegará el servicio.
+- Seleccionamos la VPC sobre la cual se desplegará el servicio.
 
-![Descripción de la imagen](../AWS/ut7/ECS-8.png){ .nuevezero .marco }
+    ![Descripción de la imagen](../AWS/ut7/ECS-8.png){ .cien .marco .marginbottom20 }
 
-Al cabo de varios minutos ya tendremos nuestro servicio desplegado.
+- Al cabo de varios minutos ya tendremos nuestro servicio desplegado.
 
-![Descripción de la imagen](../AWS/ut7/ECS-9.png){ .nuevezero .marco }
+    ![Descripción de la imagen](../AWS/ut7/ECS-9.png){ .cien .marco }
 
+### 4.6 Comprobación del grupo de seguridad
 
-### **4.6 - Comprobación del grupo de seguridad**
-Si el servicio se ha levantado correctamente **pero** no es posible acceder a él, posiblemente hay **un problema de configuración del grupo de seguridad de la tarea**.
+- Si el servicio se ha levantado correctamente **pero** no es posible acceder a él, posiblemente hay **un problema de configuración del grupo de seguridad de la tarea**.
 
 !!! tip "Acceder al grupo de la seguridad de la tarea"
 
-![Descripción de la imagen](../AWS/ut7/docker/dock-23.png){ .original .marco  }
+    ![Descripción de la imagen](../AWS/ut7/docker/dock-23.png){ .original .marco  }
 
 !!! tip "Comprobar que los puertos necesarios al servicio están abiertos"
 
-![Descripción de la imagen](../AWS/ut7/docker/dock-24.png){ .original .marco   }
+    ![Descripción de la imagen](../AWS/ut7/docker/dock-24.png){ .original .marco   }
 
-### **4.7 - Comprobación del servicio**
-Si vamos a Clústeres → Tareas → Nuestra tarea → Redes podremos acceder al servicio por la IP pública.   
+### 4.7 Comprobación del servicio
 
-![Descripción de la imagen](../AWS/ut7/ECS-10.png){ .nuevezero .marco }
+- Si vamos a Clústeres → Tareas → Nuestra tarea → Redes podremos acceder al servicio por la IP pública.
 
-![Descripción de la imagen](../AWS/ut7/ECS-11.png){ .nuevezero   }
+    ![Descripción de la imagen](../AWS/ut7/ECS-10.png){ .cien .marco .marginbottom20 }
 
-### **4.8 - Tarea RA4-CEd**
-!!! warning "Tarea"
-    1. Montar el ejemplo anterior.
-    1. Realizar capturas de la imagen subida al repositorio.
-    1. Realizar capturas del cluster y del servicio.
-    1. Realizar capturas del cluster y de la tarea.
-    1. Realizar capturas de los detalles de la tarea.
-    1. Realizar capturas del servicio levantado.
-    1. Adjuntar las capturas a un documento, y comentar brevemente cada captura.
-    1. Subir el documento a AULES en la tarea correspondiente. 
+    ![Descripción de la imagen](../AWS/ut7/ECS-11.png){ .cien   }
 
-### **4.9 – Creación de una nueva revisión de la definición de tarea**
-En este apartado se creará una **nueva revisión de la definición de tarea**, utilizando una versión modificada del contenedor **nginx** empleado anteriormente.
+### 4.8 Tarea RA4-CEd
 
-Para ello, se partirá de un **Dockerfile actualizado**, se generará una nueva imagen del contenedor y se publicará en el repositorio correspondiente. A continuación, se registrará una nueva revisión de la Task Definition que referencie dicha imagen, la cual podrá utilizarse para lanzar una nueva tarea o actualizar un servicio existente.
+!!! warning "Entrega de la tarea"
+    - Montar el ejemplo anterior.
+    - **Realizar capturas de pantalla de los momentos clave de la realización de la tarea**.
+    - Comentar las captura de pantalla explicando el trabajo realizado para llegar a ese punto y el resultado obtenido.
+    - Guardar el documento con RA3-CEc-NombreApellidos y subirlo a la tarea correspondiente de Aules.
+    - A partir de momento de apertura de la tarea, dispondréis de **2 semanas** para subir vuestros trabajos.
+    - Pasado ese tiempo la tarea se cerrará y ya no será posible subir vuestras respuestas.
 
-#### **4.9.1 - Crear y subir el Dockerfile**
-Para crear el Dockerfile usaremos un archivo index.html específico y subiremos los archivos a la consola de AWS.  
+    !!! note "Capturas de pantalla mínimas a adjuntar"
+        - Realizar capturas de la imagen subida al repositorio.
+        - Realizar capturas del cluster y del servicio.
+        - Realizar capturas del cluster y de la tarea.
+        - Realizar capturas de los detalles de la tarea.
+        - Realizar capturas del servicio levantado.
+        
+### 4.9 Creación de una nueva revisión de la definición de tarea
 
-**Ejemplo de Dockerfile**
-```bash
-FROM nginx:latest
+- En este apartado se creará una **nueva revisión de la definición de tarea**, utilizando una versión modificada del contenedor **nginx** empleado anteriormente.
 
-COPY index.html /usr/share/nginx/html
-```
+- Para ello, se partirá de un **Dockerfile actualizado**, se generará una nueva imagen del contenedor y se publicará en el repositorio correspondiente. 
 
-**Resultado después de subir el Dockerfile y el index.html a AWS**
+- A continuación, se registrará una nueva revisión de la Task Definition que referencie dicha imagen, la cual podrá utilizarse para lanzar una nueva tarea o actualizar un servicio existente.
 
-![Descripción de la imagen](../AWS/ut7/docker/dock-1.png){ .original   }
+#### 4.9.1 - Crear y subir el Dockerfile
 
-#### **4.9.2 - Subir la imagen a ECR**
+- Para crear el Dockerfile usaremos un archivo index.html específico y subiremos los archivos a la consola de AWS.  
+
+!!! tip "Ejemplo de Dockerfile"
+    ```bash
+    FROM nginx:latest
+
+    COPY index.html /usr/share/nginx/html
+    ```
+
+!!! success "Resultado después de subir el Dockerfile y el index.html a la consola de AWS"
+
+    ![Descripción de la imagen](../AWS/ut7/docker/dock-1.png){ .leftcuatrocero   }
+
+#### 4.9.2 Subir la imagen a ECR
 
 !!! tip "Obtener un token de autenticación"
-    Para ello vamos **ECR → Registro privado → Repositorios → Imágenes → Ver comandos de envío** y ejecutamos la primera linea de comando.
+    - Para ello vamos **ECR → Registro privado → Repositorios → Imágenes → Ver comandos de envío** y ejecutamos la primera linea de comando.
 
 !!! tip "Crear la imagen"
-    Ejecutamos la segunda línea de comando.  
+    - Ejecutamos la segunda línea de comando.  
 
-    ![Descripción de la imagen](../AWS/ut7/docker/dock-2-1.png){ .original   }
+        ![Descripción de la imagen](../AWS/ut7/docker/dock-2-1.png){ .original   }
 
 !!! tip "Etiquetar la imagen y subir la imagen al ECR"
-    Cambiamos la etiqueta de la imagen que hemos creado.
+    - Cambiamos la etiqueta de la imagen que hemos creado.
 
-    ![Descripción de la imagen](../AWS/ut7/docker/dock-3.png){ .original   }
+        ![Descripción de la imagen](../AWS/ut7/docker/dock-3.png){ .original .marginbottom20  }
     
-    Subimos la imagen a nuestro repositorio. 
+    - Subimos la imagen a nuestro repositorio. 
 
-    ![Descripción de la imagen](../AWS/ut7/docker/dock-4.png){ .original   }
+        ![Descripción de la imagen](../AWS/ut7/docker/dock-4.png){ .original .marginbottom20  }
 
-**Nota IMPORTANTE**  
-Es posible que no sea posible subir más de una imagen al repositorio por limitaciones del **labrole**.  
-Para seguir con la práctica, **borrar la imagen anterior**.
-
-ECR con la nueva imagen subida.  
-
-![Descripción de la imagen](../AWS/ut7/docker/dock-4-1.png){ .nuevezero .marco   }
-
----
+!!! warning "Nota IMPORTANTE"
+    - Es posible que no sea posible subir más de una imagen al repositorio por limitaciones del **labrole**.  
+    - Para seguir con la práctica, **borrar la imagen anterior**.
+    - ECR con la nueva imagen subida.  
+        ![Descripción de la imagen](../AWS/ut7/docker/dock-4-1.png){ .cien .marco .margintop10}
 
 #### **4.9.2 - Crear una revisión de nuestra tarea**
 
-Accedemos a ECS → Definiciones de tareas y creamos una nueva revisión de nuestra definición de tarea.
+- Accedemos a ECS → Definiciones de tareas y creamos una nueva revisión de nuestra definición de tarea.
 
-En ECS, cualquier modificación de una definición genera automáticamente una nueva revisión. 
-El servicio no se ve afectado hasta que se actualiza para utilizar dicha revisión.
+- En ECS, cualquier modificación de una definición genera automáticamente una nueva revisión.
+- El servicio no se ve afectado hasta que se actualiza para utilizar dicha revisión.
 
-Una vez actualizamos el servicio, ECS reemplaza progresivamente las tareas que usan la revisión anterior por las nuevas, según la estrategia de despliegue configurada.
+- Una vez actualizamos el servicio, ECS reemplaza progresivamente las tareas que usan la revisión anterior por las nuevas, según la estrategia de despliegue configurada.
 
-![Descripción de la imagen](../AWS/ut7/docker/dock-5.png){ .nuevezero .marco   }
+    ![Descripción de la imagen](../AWS/ut7/docker/dock-5.png){ .cien .marco .marginbottom20 }
 
-<br>
+- Una vez hemos pinchado en el enlace, revisamos que las opciones son las correctas:  
 
-Una vez hemos pinchado en el enlace, revisamos que las opciones son las correctas:  
+    1. Tipo de infraestructura (Fargate)
 
-- Tipo de infraestructura (Fargate)
+        ![Descripción de la imagen](../AWS/ut7/docker/dock-6.png){ .cien .marco .marginbottom20 }
 
-![Descripción de la imagen](../AWS/ut7/docker/dock-6.png){ .nuevezero .marco   }
+    1. Imagen utilizada para la revisión  
 
-- Imagen utilizada para la revisión  
+        ![Descripción de la imagen](../AWS/ut7/docker/dock-7.png){ .cien .marco .marginbottom20 }
 
-![Descripción de la imagen](../AWS/ut7/docker/dock-7.png){ .seiscinco .marco   }
+    1. Revisión creada
 
-- Revisión creada
+        ![Descripción de la imagen](../AWS/ut7/docker/dock-8.png){ .cien .marco }
 
-![Descripción de la imagen](../AWS/ut7/docker/dock-8.png){ .nuevezero .marco   }
-
----
-
-#### **4.9.3 - Actualizar el servicio**
+#### 4.9.3 Actualizar el servicio
 
 - Actualizaremos el servicio para que use la nueva revisión de nuestra tarea.
 
-![Descripción de la imagen](../AWS/ut7/docker/dock-9.png){ .nuevezero .marco   }
+    ![Descripción de la imagen](../AWS/ut7/docker/dock-9.png){ .cien .marco  .marginbottom20 }
 
 - Seleccionamos la nueva definición de tarea.
 
-![Descripción de la imagen](../AWS/ut7/docker/dock-10.png){ .nuevezero .marco   }
+    ![Descripción de la imagen](../AWS/ut7/docker/dock-10.png){ .cien .marco .marginbottom20   }
 
----
+#### 4.9.4 Comprobar el estado de las tareas
 
-#### **4.9.4 - Comprobar el estado de las tareas**
-Si vamos a **cluster → Tareas** veremos como la nueva tarea se va creando y una vez levantada, la anterior tarea se detiene. 
+- Si vamos a **cluster → Tareas** veremos como la nueva tarea se va creando y una vez levantada, la anterior tarea se detiene. 
 
-![Descripción de la imagen](../AWS/ut7/docker/dock-11.png){ .nuevezero .marco   }
+    ![Descripción de la imagen](../AWS/ut7/docker/dock-11.png){ .cien .marco .marginbottom20   }
+    ![Descripción de la imagen](../AWS/ut7/docker/dock-12.png){ .cien .marco .marginbottom20  }
+    ![Descripción de la imagen](../AWS/ut7/docker/dock-13.png){ .cien .marco   }  
 
-![Descripción de la imagen](../AWS/ut7/docker/dock-12.png){ .nuevezero .marco   }
+#### 4.9.5 Estado del servicio
 
-![Descripción de la imagen](../AWS/ut7/docker/dock-13.png){ .nuevezero .marco   }  
+- Una vez que el servicion está levantado, vamos **Redes**, recuperamos la IP del contenedor y comprobamos el resultado.  
 
----
+    ![Descripción de la imagen](../AWS/ut7/docker/dock-14.png){ .cien .marco .marginbottom20  }
 
-#### **4.9.5 - Estado del servicio**
-Una vez que el servicion está levantado, vamos **Redes**, recuperamos la IP del contenedor y comprobamos el resultado.  
+    ![Descripción de la imagen](../AWS/ut7/docker/dock-15.png){ .cien   }
 
-![Descripción de la imagen](../AWS/ut7/docker/dock-14.png){ .nuevezero .marco   }
+#### 4.9.6 Registros del contenedor
 
-![Descripción de la imagen](../AWS/ut7/docker/dock-15.png){ .nuevezero   }
+- En la pestaña **Registros** podremos supervisar todo el tráfico de red desde y hacia nuestro contenedor.
 
----
+    ![Descripción de la imagen](../AWS/ut7/docker/dock-16.png){ .original .cien .marco}
 
-#### **4.9.6 - Registros del contenedor**
-En la pestaña **Registros** podremos supervisar todo el tráfico de red desde y hacia nuestro contenedor. 
+#### 4.9.7 Pilas
 
-![Descripción de la imagen](../AWS/ut7/docker/dock-16.png){ .original   }
+- Como podemos ver el despliegue del servicio ha generado una **pila (stack)** que veremos en el siguiente capítulo.
 
----
+- Una pila de **CloudFormation** es una unidad lógica de despliegue que agrupa un conjunto de recursos de AWS (EC2, VPC, subredes, IAM, RDS, etc.) que se crean, actualizan y eliminan conjuntamente a partir de **una plantilla (template)** de CloudFormation.
 
-#### **4.9.7 - Pilas**
-Como podemos ver el despliegue del servicio ha generado una **pila (stack)** que veremos en el siguiente capítulo.
+- Dicho de otra manera: una pila es **la instanciación de una plantilla de CloudFormation**.
 
-Una pila de **CloudFormation** es una unidad lógica de despliegue que agrupa un conjunto de recursos de AWS (EC2, VPC, subredes, IAM, RDS, etc.) que se crean, actualizan y eliminan conjuntamente a partir de **una plantilla (template)** de CloudFormation.
-
-Dicho de otra manera: una pila es **la instanciación de una plantilla de CloudFormation**.
-
-![Descripción de la imagen](../AWS/ut7/docker/dock-17.png){ .original .marco   }<br>
+    ![Descripción de la imagen](../AWS/ut7/docker/dock-17.png){ .original .marco .marginbottom20  }
 
 - Si eliminamos la pila, **eliminaremos el servicio**.
 
-![Descripción de la imagen](../AWS/ut7/docker/dock-18.png){ .original .marco  }<br>
+    ![Descripción de la imagen](../AWS/ut7/docker/dock-18.png){ .original .marco .marginbottom20 }
 
-- El archivo de la plantilla con la que se ha creado la pila, puede cargarse y descargarse y tiene 2 formatos: **YAML o JSON** 
+- El archivo de la plantilla con la que se ha creado la pila, puede cargarse y descargarse y tiene 2 formatos: **YAML o JSON**
 
-![Descripción de la imagen](../AWS/ut7/docker/dock-19.png){ .original .marco  }<br>
+    ![Descripción de la imagen](../AWS/ut7/docker/dock-19.png){ .original .marco .marginbottom20 }
 
 - JSON
 
-![Descripción de la imagen](../AWS/ut7/docker/dock-20.png){ .original .marco  }<br>  
+    ![Descripción de la imagen](../AWS/ut7/docker/dock-20.png){ .original .marco .marginbottom20 }
 
 - YAML
 
-![Descripción de la imagen](../AWS/ut7/docker/dock-21.png){ .original .marco  }<br>  
+    ![Descripción de la imagen](../AWS/ut7/docker/dock-21.png){ .original .marco .marginbottom20 }
 
 - También se puede crear una plantilla nueva o modificar una existente con **Infraestructure Composer**
 
-![Descripción de la imagen](../AWS/ut7/docker/dock-21-1.png){ .original .marco  }<br>
+    ![Descripción de la imagen](../AWS/ut7/docker/dock-21-1.png){ .original .marco  }
 
+## 5 - AWS CloudFormation
 
----
+- **CloudFormation** es un servicio de AWS que permite definir, desplegar y administrar infraestructuras en la nube mediante el enfoque de **Infraestructura como Código (IaC)**.
+- A través de este servicio es posible automatizar la creación y gestión de recursos de AWS utilizando **plantillas**.
 
-## **5 - AWS CloudFormation**
-**CloudFormation** es un servicio de AWS que permite definir, desplegar y administrar infraestructuras en la nube mediante el enfoque de **Infraestructura como Código (IaC)**. A través de este servicio es posible automatizar la creación y gestión de recursos de AWS utilizando **plantillas**.
+### 5.1 Como usar CloudFormation
 
-### **5.1 - Como usar CloudFormation**
-Para trabajar con CloudFormation es necesario comprender tres conceptos clave:
+- Para trabajar con CloudFormation es necesario comprender tres conceptos clave:
 
-- **Plantilla (Template):**  
-Es un archivo en formato **JSON** o **YAML** en el que se describen los recursos de AWS que se desean crear, así como sus propiedades, configuraciones y relaciones. 
+!!! tip "Plantilla (Template):"
+    - Es un archivo en formato **JSON** o **YAML** en el que se describen los recursos de AWS que se desean crear, así como sus propiedades, configuraciones y relaciones.
 
-- **Stack (Pila):**  
-Es la unidad básica de gestión en CloudFormation. A partir de la plantilla, el servicio crea un Stack que agrupa todos los recursos definidos en ella. Al eliminar un Stack, CloudFormation elimina automáticamente todos los recursos asociados, salvo que se haya indicado explícitamente una política de retención.
+!!! tip "Stack (Pila):"
+    - Es la unidad básica de gestión en CloudFormation.
+    - A partir de la plantilla, el servicio crea un Stack que agrupa todos los recursos definidos en ella.
+    - Al eliminar un Stack, CloudFormation elimina automáticamente todos los recursos asociados, salvo que se haya indicado explícitamente una política de retención.
 
+!!! tip "Servicio CloudFormation:"
+    - Es el encargado de interpretar la plantilla, analizar las dependencias entre los distintos recursos y realizar las llamadas necesarias a las APIs de AWS para crear, actualizar o eliminar la infraestructura de forma ordenada y controlada.
 
-- **Servicio CloudFormation:**  
-Es el encargado de interpretar la plantilla, analizar las dependencias entre los distintos recursos y realizar las llamadas necesarias a las APIs de AWS para crear, actualizar o eliminar la infraestructura de forma ordenada y controlada.
+### 5.2 Secciones de una plantilla
 
-### **5.2 - Secciones de una plantilla**
-Una plantilla de CloudFormation está compuesta por secciones bien diferenciadas. Cada una de ellas cumple una función específica dentro del proceso de definición y despliegue de la infraestructura como código (IaC). 
+- Una plantilla de CloudFormation está compuesta por secciones bien diferenciadas.
+- Cada una de ellas cumple una función específica dentro del proceso de definición y despliegue de la infraestructura como código (IaC).
 
-- **Resources**  
-**Es la sección obligatoria de la plantilla**.
-En ella se definen todos los recursos de AWS que se van a crear, modificar o eliminar durante el despliegue del stack.
+!!! tip"Resources"  
+    - **Es la sección obligatoria de la plantilla**.
+    - En ella se definen todos los recursos de AWS que se van a crear, modificar o eliminar durante el despliegue del stack.
 Cada recurso se identifica mediante un nombre lógico y especifica su tipo (Type) y sus propiedades (Properties).
 
-- **Parameters**  
-Permite definir valores de entrada que el usuario puede proporcionar en el momento de **crear o actualizar el stack**.
-Los parámetros facilitan la reutilización y flexibilidad de la plantilla, ya que permiten personalizar aspectos como tipos de instancia, rangos de direcciones IP, nombres de recursos o claves SSH sin modificar **el código de la plantilla**.
+!!! tip "Parameters"
+    - Permite definir valores de entrada que el usuario puede proporcionar en el momento de **crear o actualizar el stack**.
+    - Los parámetros facilitan la reutilización y flexibilidad de la plantilla, ya que permiten personalizar aspectos como tipos de instancia, rangos de direcciones IP, nombres de recursos o claves SSH sin modificar **el código de la plantilla**.
 
-- **Outputs**  
-Se utiliza para declarar valores de salida que CloudFormation muestra una vez finalizado el despliegue.
-Estos valores pueden ser, por ejemplo, la dirección IP pública de una instancia o el ID de una VPC.
+!!! tip "Outputs"
+    - Se utiliza para declarar valores de salida que CloudFormation muestra una vez finalizado el despliegue.
+    - Estos valores pueden ser, por ejemplo, la dirección IP pública de una instancia o el ID de una VPC.
 
-- **Mappings**  
-Contiene tablas de correspondencia estáticas que permiten asociar valores según determinadas claves, como regiones, entornos o tipos de instancia. 
+!!! tip "Mappings"
+    - Contiene tablas de correspondencia estáticas que permiten asociar valores según determinadas claves, como regiones, entornos o tipos de instancia.
 
-- **Metadata**  
-Proporciona información adicional sobre la plantilla.
+!!! tip "Metadata"
+    - Proporciona información adicional sobre la plantilla.
 
-- **Rules**  
-Permite definir **reglas de validación** sobre los parámetros introducidos por el usuario.
-Estas reglas se evalúan antes de crear o actualizar el stack y permiten asegurar que los valores proporcionados cumplen determinadas condiciones lógicas, evitando errores de configuración.
+!!! tip "Rules"
+    - Permite definir **reglas de validación** sobre los parámetros introducidos por el usuario.
+    - Estas reglas se evalúan antes de crear o actualizar el stack y permiten asegurar que los valores proporcionados cumplen determinadas condiciones lógicas, evitando errores de configuración.
 
-- **Conditions**  
-Se utiliza para definir condiciones lógicas que determinan si ciertos recursos o propiedades deben crearse o aplicarse.
-Gracias a esta sección, una misma plantilla puede adaptarse a distintos escenarios, como entornos de desarrollo y producción, sin duplicar código.
+!!! tip "Conditions"
+    - Se utiliza para definir condiciones lógicas que determinan si ciertos recursos o propiedades deben crearse o aplicarse.
+    - Gracias a esta sección, una misma plantilla puede adaptarse a distintos escenarios, como entornos de desarrollo y producción, sin duplicar código.
 
-- **Transform**  
-Permite declarar macros o transformaciones que CloudFormation debe aplicar antes de procesar la plantilla.
+!!! tip "Transform"
+    - Permite declarar macros o transformaciones que CloudFormation debe aplicar antes de procesar la plantilla.
 
-- **Versión del formato**  
-Indica la versión del formato de la plantilla, normalmente mediante la clave AWSTemplateFormatVersion.
-Aunque actualmente existe **una única versión válida**, su inclusión es recomendable por motivos de compatibilidad y claridad.
+!!! tip "Versión del formato"
+    - Indica la versión del formato de la plantilla, normalmente mediante la clave AWSTemplateFormatVersion.
+    - Aunque actualmente existe **una única versión válida**, su inclusión es recomendable por motivos de compatibilidad y claridad.
 
-- **Description**  
-Es un campo textual opcional. Es muy recomendable, ya que facilita la comprensión, el mantenimiento y la reutilización de la plantilla por otros usuarios o equipos de trabajo.
+!!! tip "Description"
+    - Es un campo textual opcional. Es muy recomendable, ya que facilita la comprensión, el mantenimiento y la reutilización de la plantilla por otros usuarios o equipos de trabajo.
 
-**Ejemplo de plantilla**  
-=== "YAML"
-    ```yaml
-    AWSTemplateFormatVersion: "2010-09-09"
-    Description: >
-        Plantilla de ejemplo que despliega una instancia EC2 básica
-        y muestra su IP pública como salida.
+!!! example "Ejemplo de plantilla (formatos YAML y JSON)"  
+    === "YAML"
+        ```yaml
+        AWSTemplateFormatVersion: "2010-09-09"
+        Description: >
+            Plantilla de ejemplo que despliega una instancia EC2 básica
+            y muestra su IP pública como salida.
 
-    Parameters:
-        InstanceType:
-            Type: String
-            Default: t2.micro
-            Description: Tipo de instancia EC2
-            AllowedValues:
-              - t2.micro
-              - t2.small
+        Parameters:
+            InstanceType:
+                Type: String
+                Default: t2.micro
+                Description: Tipo de instancia EC2
+                AllowedValues:
+                  - t2.micro
+                  - t2.small
 
-    Mappings:
-      RegionMap:
-        eu-west-1:
-          AMI: ami-0a8e758f5e873d1c1
-        us-east-1:
-          AMI: ami-0c02fb55956c7d316
+        Mappings:
+          RegionMap:
+            eu-west-1:
+              AMI: ami-0a8e758f5e873d1c1
+            us-east-1:
+              AMI: ami-0c02fb55956c7d316
 
-    Resources:
-      WebServer:
-        Type: AWS::EC2::Instance
-        Properties:
-          InstanceType: !Ref InstanceType
-          ImageId: !FindInMap
-            - RegionMap
-            - !Ref "AWS::Region"
-            - AMI
-          Tags:
-            - Key: Name
-              Value: ServidorWebEjemplo
+        Resources:
+          WebServer:
+            Type: AWS::EC2::Instance
+            Properties:
+              InstanceType: !Ref InstanceType
+              ImageId: !FindInMap
+                - RegionMap
+                - !Ref "AWS::Region"
+                - AMI
+              Tags:
+                - Key: Name
+                  Value: ServidorWebEjemplo
 
-    Outputs:
-      InstanceId:
-        Description: ID de la instancia EC2
-        Value: !Ref WebServer
+        Outputs:
+          InstanceId:
+            Description: ID de la instancia EC2
+            Value: !Ref WebServer
 
-      PublicIP:
-        Description: Dirección IP pública de la instancia
-        Value: !GetAtt WebServer.PublicIp
-    ```
+          PublicIP:
+            Description: Dirección IP pública de la instancia
+            Value: !GetAtt WebServer.PublicIp
+        ```
 
-=== "JSON"  
-    ```json
-    {
-      "AWSTemplateFormatVersion": "2010-09-09",
-      "Description": "Plantilla de ejemplo que despliega una instancia EC2 básica y muestra su IP pública como salida.",
+    === "JSON"  
+        ```json
+        {
+          "AWSTemplateFormatVersion": "2010-09-09",
+          "Description": "Plantilla de ejemplo que despliega una instancia EC2 básica y muestra su IP pública como salida.",
 
-      "Parameters": {
-        "InstanceType": {
-          "Type": "String",
-          "Default": "t2.micro",
-          "Description": "Tipo de instancia EC2",
-          "AllowedValues": [
-            "t2.micro",
-            "t2.small"
-          ]
-        }
-      },
-      
-      "Mappings": {
-        "RegionMap": {
-          "eu-west-1": {
-            "AMI": "ami-0a8e758f5e873d1c1"
-          },
-          "us-east-1": {
-            "AMI": "ami-0c02fb55956c7d316"
-          }
-        }
-      },
-      
-      "Resources": {
-        "WebServer": {
-          "Type": "AWS::EC2::Instance",
-          "Properties": {
+          "Parameters": {
             "InstanceType": {
-              "Ref": "InstanceType"
-            },
-            "ImageId": {
-              "Fn::FindInMap": [
-                "RegionMap",
-                {
-                  "Ref": "AWS::Region"
-                },
-                "AMI"
+              "Type": "String",
+              "Default": "t2.micro",
+              "Description": "Tipo de instancia EC2",
+              "AllowedValues": [
+                "t2.micro",
+                "t2.small"
               ]
-            },
-            "Tags": [
-              {
-                "Key": "Name",
-                "Value": "ServidorWebEjemplo"
+            }
+          },
+
+          "Mappings": {
+            "RegionMap": {
+              "eu-west-1": {
+                "AMI": "ami-0a8e758f5e873d1c1"
+              },
+              "us-east-1": {
+                "AMI": "ami-0c02fb55956c7d316"
               }
-            ]
+            }
+          },
+
+          "Resources": {
+            "WebServer": {
+              "Type": "AWS::EC2::Instance",
+              "Properties": {
+                "InstanceType": {
+                  "Ref": "InstanceType"
+                },
+                "ImageId": {
+                  "Fn::FindInMap": [
+                    "RegionMap",
+                    {
+                      "Ref": "AWS::Region"
+                    },
+                    "AMI"
+                  ]
+                },
+                "Tags": [
+                  {
+                    "Key": "Name",
+                    "Value": "ServidorWebEjemplo"
+                  }
+                ]
+              }
+            }
+          },
+
+          "Outputs": {
+            "InstanceId": {
+              "Description": "ID de la instancia EC2",
+              "Value": {
+                "Ref": "WebServer"
+              }
+            },
+            "PublicIP": {
+              "Description": "Dirección IP pública de la instancia",
+              "Value": {
+                "Fn::GetAtt": [
+                  "WebServer",
+                  "PublicIp"
+                ]
+              }
+            }
           }
-        }
-      },
-      
-      "Outputs": {
-        "InstanceId": {
-          "Description": "ID de la instancia EC2",
-          "Value": {
-            "Ref": "WebServer"
-          }
-        },
-        "PublicIP": {
-          "Description": "Dirección IP pública de la instancia",
-          "Value": {
-            "Fn::GetAtt": [
-              "WebServer",
-              "PublicIp"
-            ]
-          }
-        }
-      }
-    }  
-    ```
+        }  
+        ```
 
-### **5.3 - Ciclo de vida de una pila**
-Una pila (stack) es un conjunto de recursos que se crean, actualizan y eliminan de forma conjunta a partir de una plantilla. A lo largo de su existencia, una pila pasa por distintas fases:
+### 5.3 Ciclo de vida de una pila
 
-- **Creación (CREATE)**
-Creación de los recursos **definidos en la plantilla**, en el orden correcto según las dependencias.
+- Una pila (stack) es un conjunto de recursos que se crean, actualizan y eliminan de forma conjunta a partir de una plantilla.
+- A lo largo de su existencia, una pila pasa por distintas fases:
 
-- **Actualización (UPDATE)**
-Permite modificar una pila existente cambiando la plantilla o los parámetros, sin necesidad de recrear todos los recursos desde cero.
+!!! tip "Creación (CREATE)"
+    - Creación de los recursos **definidos en la plantilla**, en el orden correcto según las dependencias.
 
-- **Eliminación (DELETE)**
-Eliminación de la pila y de todos los **recursos creados con ella**.
+!!! tip "Actualización (UPDATE)"
+    - Permite modificar una pila existente cambiando la plantilla o los parámetros, sin necesidad de recrear todos los recursos desde cero.
 
-- **Reversión (ROLLBACK)**
-Si ocurre un error durante la creación o actualización, CloudFormation deshace los cambios realizados para evitar configuraciones inconsistentes.
+!!! tip "Eliminación (DELETE)"
+    - Eliminación de la pila y de todos los **recursos creados con ella**.
 
+!!! tip "Reversión (ROLLBACK)"
+    - Si ocurre un error durante la creación o actualización, CloudFormation deshace los cambios realizados para evitar configuraciones inconsistentes.
 
-### **5.4 - Lanzar una pila (stack)**  
-El proceso básico para desplegar una infraestructura con CloudFormation es el siguiente:  
+### 5.4 Lanzar una pila (stack)
 
-1. **Acceder a la consola de AWS CloudFormation:**
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-2.png){ .sietecinco .marco .margintop20  }<br>  
+- El proceso básico para desplegar una infraestructura con CloudFormation es el siguiente:  
 
-1. **Subir la plantilla:**  
-La plantilla puede **cargarse directamente** desde la consola de CloudFormation o almacenarse previamente en un bucket de Amazon S3.  
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-3.png){ .sietecinco .marco .margintop20 }<br>  
+!!! tip ":one: - Acceder a la consola de AWS CloudFormation:"
+    ![Descripción de la imagen](../AWS/ut7/cloudformation/cf-2.png){ .cien     }
 
-1. **Crear la pila stack:**  
-Se asigna un nombre a la pila y se introducen los parámetros necesarios definidos en la plantilla.  
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-4.png){ .sietecinco .marco .margintop20  }<br>
+!!! tip ":two: - Subir la plantilla:"  
+    - La plantilla puede **cargarse directamente** desde la consola de CloudFormation o almacenarse previamente en un bucket de Amazon S3.  
+        ![Descripción de la imagen](../AWS/ut7/cloudformation/cf-3.png){ .cien   .marco .margintop10 }
 
-1. **Configurar opciones de pila:**  
-En esta etapa se definen opciones de control, seguridad y supervisión de la pila.  
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-5.png){ .sietecinco .marco .margintop20  }<br>
+!!! tip ":three: - Crear la pila stack:"  
+    - Se asigna un nombre a la pila y se introducen los parámetros necesarios definidos en la plantilla.  
+        ![Descripción de la imagen](../AWS/ut7/cloudformation/cf-4.png){ .cien  .marco .margintop10   }
 
-1. **Revisar y crear:**  
-Revisamos y, si todo está correcto, creamos la pila.  
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-6.png){ .sietecinco .marco .margintop20  }<br>
+!!! tip ":four: - Configurar opciones de pila:"  
+    - En esta etapa se definen opciones de control, seguridad y supervisión de la pila.  
+        ![Descripción de la imagen](../AWS/ut7/cloudformation/cf-5.png){ .cien  .marco .margintop10  }
 
-1. **Supervisar el despliegue:**  
-Desde la consola se puede seguir el progreso de la creación y ver el estado de cada recurso.  
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-7.png){ .sietecinco .marco .margintop20  }<br>
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-8.png){ .sietecinco .marco   }<br>
+!!! tip ":five: - Revisar y crear:"  
+    - Revisamos y, si todo está correcto, creamos la pila.  
+        ![Descripción de la imagen](../AWS/ut7/cloudformation/cf-6.png){ .cien .marco .margintop10  }
 
-1. **Verificar la creación:**  
-Una vez completado el proceso, se revisan los recursos creados y las salidas (Outputs) de la pila.
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-9.png){ .sietecinco .marco .margintop20  }<br>
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-10.png){ .sietecinco .marco }<br>
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-11.png){ .sietecinco .marco   }<br>
+!!! tip ":six: - Supervisar el despliegue:"  
+    - Desde la consola se puede seguir el progreso de la creación y ver el estado de cada recurso.  
+        ![Descripción de la imagen](../AWS/ut7/cloudformation/cf-7.png){ .cien .marco .marginbottom20 .margintop10 }
+        ![Descripción de la imagen](../AWS/ut7/cloudformation/cf-8.png){ .cien .marco   }
 
+!!! tip ":seven: - Verificar la creación:"  
+    - Una vez completado el proceso, se revisan los recursos creados y las salidas (Outputs) de la pila.
+        ![Descripción de la imagen](../AWS/ut7/cloudformation/cf-9.png){ .cien .marco .marginbottom20 .margintop10 }
+        ![Descripción de la imagen](../AWS/ut7/cloudformation/cf-10.png){ .cien .marco .margimarginbottom20 .margintop10}
+        ![Descripción de la imagen](../AWS/ut7/cloudformation/cf-11.png){ .cien .marco   }
 
-### **5.5 - Tarea RA4-CEe: Actualizar una pila**  
-En esta tarea actualizaremos la plantilla anterior con **Infraestructure Composer** y añadiremos:
+### 5.5 Tarea RA4-CEe: Actualizar una pila
 
-1. Creación de una VPC + Subred Pública + IGW
-1. Configuración del grupo de seguridad de la EC2.
-1. Añadir el par de claves de nuestra cuenta a la EC2.
-1. Instalación de Nginx en la EC2.
-1. Configuración de los outputs para visualizar: IP's pública, VPC CIDR...
+- En esta tarea actualizaremos la plantilla anterior con **Infraestructure Composer** y añadiremos:
 
+    1. Creación de una VPC + Subred Pública + IGW
+    1. Configuración del grupo de seguridad de la EC2.
+    1. Añadir el par de claves de nuestra cuenta a la EC2.
+    1. Instalación de Nginx en la EC2.
+    1. Configuración de los outputs para visualizar: IP's pública, VPC CIDR...
 
 !!! warning "Importante"
     1. Para editar la plantilla, principalmente, tendremos que **ampliar** los apartados **recursos** y **parámetros** de la misma.  
     1. La documentación referente a lo que debemos hacer se encuentra [aquí](https://docs.aws.amazon.com/es_es/AWSCloudFormation/latest/TemplateReference/aws-template-resource-type-ref.html).
 
----
-
-
-#### **5.5.1 - Edición de la sección 'Recursos/Resources'**
+#### 5.5.1 Edición de la sección 'Recursos/Resources'
 
 !!! tip "Edición de los recursos"
-    La sección **Resources** contiene el código para la declaración de todos los recursos que formarán parte del stack.  
-    
-    Cada recurso representa un servicio concreto: EC2, VPC, subredes, grupos de seguridad, RDS, IAM, etc.  
+    - La sección **Resources** contiene el código para la declaración de todos los recursos que formarán parte del stack.  
 
-    Es la única sección obligatoria de una plantilla de CloudFormation.
-<br>
+    - Cada recurso representa un servicio concreto: EC2, VPC, subredes, grupos de seguridad, RDS, IAM, etc.  
 
-##### **5.5.1.1 - Añadir la VPC**
+    - Es la única sección obligatoria de una plantilla de CloudFormation.
 
+##### 5.5.1.1 Añadir la VPC
 
 - Accedemos a **Infraestructure Composer**  
 
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-1.png){ .sietecinco .marco   }<br>
+    ![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-1.png){ .cien .marco .marginbottom20 }
 
 - Añadimos la VPC al lienzo:
 
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-2.png){ .cincozero .marco   }<br>
+    ![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-2.png){ .leftsietecinco .marco }
 
 - Editamos y cambiamos la configuración de las propiedades del recurso:  
-Esta operación se puede hacer entrando por `detalles` o por `plantilla`.  
-<br>
-**Detalles:**
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-3.png){ .sietecinco .marco   }<br>
-<br>
-**Plantilla:**
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-4.png){ .treszero .marco   }<br>
-<br>
-**Nota:**
-    - La Función intrínseca **!Ref:** conecta el valor que escribió el usuario con la propiedad del recurso.  
-    - Deberemos configurar los valores por defecto dentro del apartado **parametros** de la plantilla. 
+  
+    !!! tip "Esta operación se puede hacer entrando por `detalles` o por `plantilla`."
 
-<br>
+        !!! abstract "Detalles:"
+            ![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-3.png){ .cien .marco   }
 
-##### **5.5.1.2 - Añadir y configurar el IGW**
+        !!! abstract "Plantilla:"
+            ![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-4.png){ .leftcincocero .marco   }
+
+        !!! note "Nota:"
+            - La Función intrínseca **!Ref:** conecta el valor que escribió el usuario con la propiedad del recurso.  
+            - Deberemos configurar los valores por defecto dentro del apartado **parametros** de la plantilla. 
+
+## hasta aqui
+
+##### 5.5.1.2 Añadir y configurar el IGW
 
 - Añadimos el IGW al lienzo:  
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-5.png){ .cincozero .marco   }<br>
+    ![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-5.png){ .cincozero .marco   }
 
 - Configuración del IGW:  
 ![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-6.png){ .treszero .marco   }<br>
