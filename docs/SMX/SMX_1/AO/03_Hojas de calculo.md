@@ -937,8 +937,6 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
         1. A partir del momento de apertura de la tarea, dispondréis de **2 semanas** para subir vuestros trabajos.
         1. Pasado ese tiempo la tarea se cerrará y ya no será posible subir vuestras respuestas. 
 
-## HASTA AQUI
-
 ### Tarea RA3-CEe - Introducción a las macros
 
 - Commo ya hemos visto en el tema sobre libreOffice writer, una macro es una secuencia de instrucciones que permite automatizar tareas repetitivas dentro de LibreOffice.
@@ -954,44 +952,44 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
 
 !!! tip "Para habilitar la grabación de macros en LibreOffice Calc, consultar el tema sobre procesadores de textos."
 
-!!! exercise "Tarea RA3-CEe"
-    !!! exercise "Parte 1 - Grabación de una macro"
+!!! tip "Tarea RA3-CEe"
+    !!! abstract "Parte 1 - Grabación de una macro"
         - Ir a **Herramientas** → **Macros** → **Grabar macros**
-        - Grabar una macro que crea una tabla con unos valores y aplique unos cuantos estilos. 
+        - Grabar una macro que crea una tabla con unos valores y aplique unos cuantos estilos.
         - **Nota importante**. Con la versión actual de LibreOffice (25.8.1.1), la grabación de macro sigue siendo experimental. Por ese motivo es importante secuenciar las opraciones durante la grabación. Por ejemplo, primero, definir los datos, luego, la altura y anchura, luego, los colores. De lo contrario es probable que algunos procesos no se ejecuten durante la ejecución posterior de la macro.  
-        **Ejemplo de tabla:**
-        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cee-1.png){ .leftdoscinco .margintopbottom10}<br>
-        - Guardar la macro **dentro del documento**, no dentro de LibreOffice ya que de hacerlo así no viajará con el documento. <br>
-        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cee-2.png){ .lefttrescinco .margintopbottom10}<br>
+        - **Ejemplo de tabla:**
+        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cee-1.png){ .leftcuatrocinco .margintopbottom20}
+        - Guardar la macro **dentro del documento**, no dentro de LibreOffice ya que de hacerlo así no viajará con el documento.  
+        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cee-2.png){ .leftseiscinco .margintopbottom10}
 
-    !!! exercise "Parte 2 - Creación de un botón para ejecutar la macro"
+    !!! abstract "Parte 2 - Creación de un botón para ejecutar la macro"
         A diferencia del **writer** donde el uso de una macro suele resultar puntual, en calc su uso puede llegar a ser **intensivo**. Del mismo modo, es bastante habitual necesitar varias macros en un mismo documento lo que hace que usar atajos de teclado para llamarlas pueda resultar en errores de ejecución.  
         Por esos motivos es recomendable usar controles por botones. 
 
         1. Hacer visibles los controles de formulario.
-        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cee-3.png){ .leftdoscinco .margintopbottom10}<br>
+        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cee-3.png){ .leftseiscero .margintopbottom10 .marco .margintop10 .marginbottom20}
         1. Seleccionar un botón y colocarlo sobre la hoja de cálculo. Ajutar al gusto el tamaño.  
-        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cee-4.png){ .leftdoscinco .margintopbottom10}<br>
+        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cee-4.png){ .leftseiscero .marco .margintop10 .marginbottom20}
         1. Hacer **click derecho** sobre el botón y seleccionar **Propiedades del control**.
         1. Dentro de la pestaña **General**, ir al campo **Etiqueta** y cambiar el nombre del botón a **Crear tabla**.
         1. Dentro de la pestaña **Eventos**, buscar el campo **Botón del ratón pulsado** y pinchar en el botón de la derecha. 
         1. Una vez abierta la ventana **Asignar acción**, pulsar el botón **Macro**. 
         1. Una vez abierta la ventana **Selector de macros**, seleccionar la macro a asignar al botón. 
-        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cee-5.png){ .leftoriginal .margintopbottom10}<br>
+        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cee-5.png){ .leftoriginal .marco .margintop10 .marginbottom20}
         1. Aceptar y cerrar la ventana de **Propiedades: Botón**.
-        1. para poder empezar a usar el botón **deseleccionar el modo de diseño** del menú **Controles de formulario**. 
-        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cee-6.png){ .leftcuatrocinco .margintopbottom10}<br>
+        1. Para usar la función asociada al botón, **deseleccionar el modo de diseño** del menú **Controles de formulario**. 
+        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cee-6.png){ .leftsietecero .marco .margintop10 .marginbottom20}
         
-    !!! exercise "Parte 3 - Primeros pasos en la edición de macros"
+    !!! abstract "Parte 3 - Primeros pasos en la edición de macros"
         Disponemos de una macro pero, puede que no se adecúe a nuestras necesidades. La primera opción sería grabar una nueva macro pero puede resultar más simple modificar nuestra macro.
 
         1. Para editar una macro ir a **Herramientas** → **Macro** → **Editar macro**.
         Aparecerá una ventana similar a la siguiente imagen y seleccionamos la macro a editar.
-        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cee-11.png){ .leftsietecinco .margintopbottom10}<br>
+        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cee-11.png){ .cien .marco .margintopbottom20 .margintop10}
         1. Buscamos las líneas de código dónde se escribe el texto y lo modificamos segun nuestras necesidades.  
-        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cee-12.png){ .leftseiscinco .margintopbottom10}<br>
+        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cee-12.png){ .cien .marco .margintopbottom20 .margintop10}
         1. Guardamos las modificaciones y ejecutamos la macro de nuevo para ver los resultados.  
-        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cee-13.png){ .leftdoscinco .margintopbottom10}<br>
+        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cee-13.png){ .leftcuatrocinco .marco .margintopbottom20 .margintop10}
 
     !!! exercise "Parte 4 - Automatizar la importación de datos externos"
         En este ejercicio automatizaremos la recuperación de la temperatura de la localidad de Catadau desde una página web.  
@@ -1002,21 +1000,27 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
         1. Ir a **Hoja** → **Enlaces externos**
         1. Dentro de la ventana **Datos externos** pegar la url de la página web y **pulsar intro**.
         1. Dentro de opciones de importación pulsar **Aceptar**.  
-        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cee-7.png){ .leftcincocero .margintopbottom10}<br>
+        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cee-7.png){ .leftsietecero .marco .margintopbottom20 .margintop10}
         1. Dentro de **Tablas e intervalos disponibles** seleccionar **HTML_all**.  
-        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cee-8.png){ .lefttrescero .margintopbottom10}<br>
+        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cee-8.png){ .leftcincocero .margintopbottom20 .margintop10 .marco}
         1. Resultado de la importación.
-        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cee-9.png){ .leftcincocero .margintopbottom10}<br>
+        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cee-9.png){ .leftsietecero .margintopbottom20 .margintop10 .marco}
         1. Crear un botón y asignarle la macro que acabais de crear.
         1. **Resultado final**.
-        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cee-14.png){ .leftsietecinco .margintopbottom10}<br>
+        ![Descripción de la imagen](./03_hojas_de_calculo/img/ra3cee-14.png){ .leftsietecinco .margintopbottom20 .margintop10 .marco}
 
-    !!! warning "Entrega de la tarea"
-        Subir la tarea a AULES en el apartado correspondiente.  
-        El archivo a subir deberá ser de tipo **.ods** (formato nativo de LibreOffice Calc).  
-        **No se aceptará ningún otro formato de archivo**.
+    !!! warning "Entrega de la tarea."
+        1. Guardar vuestra tarea como **RA3-CEe-NombreApellidosAlumno**.
+        1. Subir vuestra tarea a la tarea correspondiente de aules.  
+        1. Los archivos a subir deberán ser de tipo OpenDocument Spreasheet (.ods) (formato predeterminado de LibreOffice Calc).  
+        1. **No se aceptará ningún otro formato de archivo**.
+        1. A partir del momento de apertura de la tarea, dispondréis de **2 semanas** para subir vuestros trabajos.
+        1. Pasado ese tiempo la tarea se cerrará y ya no será posible subir vuestras respuestas. 
 
-### **Tarea RA3-CEg-1 - Filtros, agrupación, validación, protección de datos y plantillas de documentos**
+## HASTA AQUI
+
+### Tarea RA3-CEg-1 - Filtros, agrupación, validación, protección de datos y plantillas de documentos
+
 !!! exercise "Descargar el archivo" 
     Descargar y abrir el archivo 'RA3-CEg-1' pinchando en el enlace siguiente: [Descargar archivo](./03_hojas_de_calculo/tareas/RA3-CEg-1%20nombreapellidos.ods).  
         

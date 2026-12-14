@@ -1137,7 +1137,7 @@ Antes de configurar los servicios en la máquina, debemos configurar el **Securi
     - **Error `530 Login incorrect`:** contraseña errónea o usuario inexistente.
     - **Listado o descarga se cuelgan:** revisar el rango pasivo en el Security Group y en `ufw`, y que `pasv_address` coincida con la IP pública actual.
 
-##### 4.3.2.6 Entrega de la tarea
+##### 4.3.2.12 Entrega de la tarea
 
 !!! warning "Entrega de la tarea"
 
@@ -1798,7 +1798,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
     ==Realizar captura de pantalla==
     ![img](./img_6/img-6-54.png)
 
-#### 5.4 Entrega de la tarea
+#### 5.3.3 Entrega de la tarea
 
 !!! warning "Entrega de la tarea"
 
