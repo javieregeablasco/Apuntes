@@ -1786,7 +1786,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
        ```powershell
        # Listar y descargar
        curl.exe ftp://35.153.200.124/ --user anonymous:
-       curl.exe -O ftp://35.153.200.124/leeme.txt --user anonymous:
+       curl.exe -O ftp://35.153.200.124/<NOMBRE-DEL-ARCHIVO --user anonymous:
        ```
 
     ==Realizar captura de pantalla==
