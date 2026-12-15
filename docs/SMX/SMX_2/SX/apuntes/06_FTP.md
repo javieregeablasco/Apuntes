@@ -1597,7 +1597,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 1. Por último, **probamos el servicio**. Si todo ha ido bien, el usuario `alumno_SMX2` podrá, desde otro equipo (en modo pasivo), entrar y subir y descargar archivos en la carpeta `documentos`:
 
        ```powershell
-       curl.exe -v ftp://IP_PUBLICA/documentos/ --user alumno_SMX2
+       curl.exe -v ftp://IP_PUBLICA/ --user alumno_SMX2
        ```
 
     ==Realizar captura de pantalla==

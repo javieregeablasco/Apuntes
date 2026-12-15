@@ -1021,13 +1021,13 @@ En este ejercicio desarrollaremos un calificador de notas aplicado a la nueva le
 
 ### Tarea RA3-CEg-1 - Filtros, agrupación, validación, protección de datos y plantillas de documentos
 
-!!! exercise "Descargar el archivo" 
+!!! exercise "Descargar el archivo"
     Descargar y abrir el archivo 'RA3-CEg-1' pinchando en el enlace siguiente: [Descargar archivo](./03_hojas_de_calculo/tareas/RA3-CEg-1%20nombreapellidos.ods).  
-        
+
 !!! exercise "Hoja 1 - Estilos / Formatos"
     Como se puede ver la hoja de cálculo contiene unos supuestos datos personales de un gran número de personas.  
-    También podemos ver que algunos datos están **justificados a la izquierda** y otros **a la derecha**.    
-    Por convención, en la mayoria de las hojas de cálculo, el justificado de los datos sigue la siguiente regla: 
+    También podemos ver que algunos datos están **justificados a la izquierda** y otros **a la derecha**.
+    Por convención, en la mayoria de las hojas de cálculo, el justificado de los datos sigue la siguiente regla:
 
     - **Texto**: Los campos que contienen texto (o una mezcla de texto y números) se justifican por defecto a la izquierda.  
     - **Números**: Los campos que contienen valores numéricos puros (incluyendo fechas y horas, que son manejados internamente como números) se justifican por defecto a la derecha. 

@@ -437,7 +437,7 @@ Permiten persistir datos incluso cuando los Pods mueren y se recrean.
 
 - En este apartado se creará una **nueva revisión de la definición de tarea**, utilizando una versión modificada del contenedor **nginx** empleado anteriormente.
 
-- Para ello, se partirá de un **Dockerfile actualizado**, se generará una nueva imagen del contenedor y se publicará en el repositorio correspondiente. 
+- Para ello, se partirá de un **Dockerfile actualizado**, se generará una nueva imagen del contenedor y se publicará en el repositorio correspondiente.
 
 - A continuación, se registrará una nueva revisión de la Task Definition que referencie dicha imagen, la cual podrá utilizarse para lanzar una nueva tarea o actualizar un servicio existente.
 
@@ -519,7 +519,7 @@ Permiten persistir datos incluso cuando los Pods mueren y se recrean.
 
 #### 4.9.4 Comprobar el estado de las tareas
 
-- Si vamos a **cluster → Tareas** veremos como la nueva tarea se va creando y una vez levantada, la anterior tarea se detiene. 
+- Si vamos a **cluster → Tareas** veremos como la nueva tarea se va creando y una vez levantada, la anterior tarea se detiene.
 
     ![Descripción de la imagen](../AWS/ut7/docker/dock-11.png){ .cien .marco .marginbottom20   }
     ![Descripción de la imagen](../AWS/ut7/docker/dock-12.png){ .cien .marco .marginbottom20  }
@@ -995,6 +995,7 @@ Cada recurso se identifica mediante un nombre lógico y especifica su tipo (Type
         IamInstanceProfile: !Ref LabInstanceProfile
         ...
     ```
+
 #### 5.5.6 Definir la clave con la que se podrá acceder a la instancia EC2
 
 - Del mismo modo que en el punto anterior, actualmente no existe ningún par de claves definido para poder acceder a la instancia mediante SSH.
@@ -1027,7 +1028,7 @@ Cada recurso se identifica mediante un nombre lógico y especifica su tipo (Type
 
 - Para terminar, durante el despliegue de la instancia, también instalaremos el servidor web Nginx.  
 
-- Documentación a consultar para añadir esa propiedad a la instancia: [AWS::EC2::Instance](https://docs.aws.amazon.com/es_es/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-instance.html#cfn-ec2-instance-userdata). 
+- Documentación a consultar para añadir esa propiedad a la instancia: [AWS::EC2::Instance](https://docs.aws.amazon.com/es_es/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-instance.html#cfn-ec2-instance-userdata).
 
 ??? tip "Script a añadir"
     ```bash
