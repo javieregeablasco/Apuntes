@@ -1723,6 +1723,8 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
        sudo sed -i '/^anonymous_enable=/d' /etc/vsftpd.conf
        ```
 
+- Luego editamos el archivo ´vsftpd.conf´ y añadimos las siguientes directrices (parametros).
+
        ```ini
        # Activa el acceso anónimo
        anonymous_enable=YES
