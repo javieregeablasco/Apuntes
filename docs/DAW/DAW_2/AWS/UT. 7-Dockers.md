@@ -146,6 +146,11 @@ Permiten persistir datos incluso cuando los Pods mueren y se recrean.
 
 ## **2 - ¿Cómo desplegar contenedores en AWS?**
 
+- Los pasos básicos para desplegar un contenedor en AWS son los siguientes.
+- A continuación, los veremos más en detalle.
+
+![img](./ut7/img-7-1.png)
+
 - AWS proporciona varias herramientas para trabajar con contenedores que permiten:
     1. Almacenar imágenes de contenedores.
     1. Orquestar y escalar aplicaciones.
@@ -154,12 +159,13 @@ Permiten persistir datos incluso cuando los Pods mueren y se recrean.
 - En el caso de **Amazon ECS (Elastic Container Service)**, el proceso general de despliegue es el siguiente:
 
     !!! tip "Pasos generales para desplegar un contenedor en AWS (ECS)"
-        - Crear la imagen del contenedor (Dockerfile y build de la imagen).
-        - Subir la imagen a un repositorio de AWS (Amazon ECR).
-        - Definir la **Task Definition**, donde se especifica cómo debe ejecutarse el contenedor (imagen, CPU, memoria, puertos, variables de entorno, etc.).
-        - Preparar la infraestructura de red (VPC, subredes y grupos de seguridad), si no se utiliza la VPC por defecto.
-        - Crear un **clúster ECS**, que actúa como contenedor lógico de los recursos de ejecución.
-        - Crear un **servicio ECS**, encargado de lanzar y mantener las tareas en ejecución, así como de su escalado y disponibilidad.
+        - Crear **la imagen del contenedor** (Dockerfile y docker build).
+        - Crear **un repositorio en Amazon ECR**, autenticar Docker, etiquetar y subir la imagen (docker push).
+        - Crear **los roles IAM** necesarios (task execution role y, si hace falta, task role) (no disponible en las cuentas de laboratorio).
+        - Definir **la Task Definition** (imagen, CPU, memoria, puertos, variables de entorno, logs, roles).
+        - Preparar la red (VPC, subredes y grupos de seguridad), si no se usa la VPC por defecto.
+        - Crear un **clúster ECS** y elegir el tipo de capacidad (Fargate o EC2).
+        - Crear un **servicio ECS**, que lanza y mantiene las tareas, gestiona el escalado y la disponibilidad, y opcionalmente se integra con un balanceador de carga.
 
 ### 2.1 Amazon ECR (Elastic Container Registry)
 
@@ -192,12 +198,12 @@ Permiten persistir datos incluso cuando los Pods mueren y se recrean.
 
 ### 2.3 - Amazon EKS (Elastic Kubernetes Service)
 
-Amazon EKS permite desplegar contenedores utilizando Kubernetes, el estándar de orquestación más extendido.
+- Amazon EKS permite desplegar contenedores utilizando Kubernetes, el estándar de facto de orquestación de contenedores.
 
-- AWS gestiona el control plane.
-- El usuario gestiona los nodos (EC2) o Fargate como backend.
-- Total compatibilidad con imágenes Docker o de cualquier estándar OCI.
-- Es ideal si se necesita mantener compatibilidad con Kubernetes o en un entorno multi-cloud.
+    1. AWS gestiona el plano de control (control plane).
+    1. Los nodos de trabajo pueden ser instancias EC2 (las gestionamos nosostros, o con managed node groups) o Fargate (AWS gestiona la infraestructura).
+    1. Es totalmente compatible con imágenes Docker y con cualquier imagen que cumpla el estándar OCI.
+    1. Es ideal si se necesita mantener la compatibilidad con Kubernetes o trabajar en un entorno multicloud.
 
 ### 2.4 - AWS Lambda
 
@@ -239,7 +245,7 @@ Amazon EKS permite desplegar contenedores utilizando Kubernetes, el estándar de
 
 - Creamos nuestro repositorio privado. Indicamos la ruta y en configuración de las etiquetas de imagen seleccionamos immutable.
 
-    ![Descripción de la imagen](../AWS/ut7/ECR-2.png){ .cien .marco }
+    ![Descripción de la imagen](../AWS/ut7/ECR-2.png){ .cien .marco .marginbottom20}
 
 - Motivos por los cuales se recomienda seleccionar immutable:
 
@@ -292,7 +298,7 @@ Amazon EKS permite desplegar contenedores utilizando Kubernetes, el estándar de
 
     ![Descripción de la imagen](../AWS/ut7/ECR-8.png){ .cien .margintop10 .marginbottom20}
 
-- Finalmente, subimos la imagen.
+- Finalmente, subimos la imagen (tener en cuenta que hay que cambiar la versión **latest → 1**).
 
     ![Descripción de la imagen](../AWS/ut7/ECR-9.png){ .cien .marginbottom20}
 
@@ -300,99 +306,115 @@ Amazon EKS permite desplegar contenedores utilizando Kubernetes, el estándar de
 
     ![Descripción de la imagen](../AWS/ut7/ECR-10.png){ .cien .marco }  
 
-## 4 - ECS
+## 4 - Amazon ECS
 
 ### 4.1 Introducción
 
-- Amazon ECS (Elastic Container Service) es el servicio de AWS para ejecutar y orquestar contenedores Docker de forma gestionada.
+- Después de crear el repositorio y subir nuestra imagen, deberemos levantar nuestro contenedor.
+- En la siguiente infografía se pueden ver los pasos a seguir.
 
-- ECS permite desplegar aplicaciones en contenedores sin necesidad de administrar directamente servidores, encargándose de tareas como el arranque, supervisión, escalado y recuperación de los contenedores.
+![ecs](./ut7/img-7-2.png)
 
-- Las aplicaciones se ejecutan dentro de **clusters**, utilizando **infraestructura EC2** (con mayor control) o **Fargate (modelo serverless)**.
+- **Amazon ECS** (Elastic Container Service) es el servicio de AWS para ejecutar y orquestar contenedores Docker de forma gestionada.
+
+- **ECS** permite desplegar aplicaciones en contenedores y se encarga de tareas como el arranque, la supervisión, el escalado y la recuperación de los contenedores. Con **Fargate** no es necesario administrar servidores y con **EC2** sí se desea administrar las instancias.
+
+- Las aplicaciones se ejecutan dentro de **clústeres**, utilizando **infraestructura EC2** (con mayor control) o **Fargate (modelo serverless)**.
 
 ### 4.2 Acceder a ECS
 
-- Nos dirigimos a **ECS** pero primero deberemos crear **un clúster**.  
-- En Amazon ECS (Elastic Container Service), **un cluster** es el **contenedor lógico** donde AWS agrupa y gestiona **los recursos de cómputo** que van a ejecutar contenedores Docker.
+- Nos dirigimos a **ECS**, pero primero deberemos crear **un clúster**.
+- En Amazon ECS (Elastic Container Service), **un clúster** es la **agrupación lógica** donde AWS organiza y gestiona **los recursos de cómputo** que van a ejecutar contenedores Docker.
 
-    ![Descripción de la imagen](../AWS/ut7/ECS-1.png){ .cien .marco }
+    ![Pantalla inicial de Amazon ECS](../AWS/ut7/ECS-1.png){ .cien .marco }
 
 ### 4.3 Crear un clúster
 
-- Creamos nuestro clúster usando la opción **Solo Fargate**, que suele ser la más flexible para la mayoría de los servicios.
+- Creamos nuestro clúster usando la opción **Solo Fargate**, que suele ser la más sencilla y adecuada para la mayoría de los servicios.
 
-    ![Descripción de la imagen](../AWS/ut7/ECS-2.png){ .cien .marco .marginbottom20 }
+    ![Creación de un clúster con Fargate](../AWS/ut7/ECS-2.png){ .cien .marco .marginbottom20 }
 
-- A los pocos instantes tendremos nuestro cluster disponible.
+- A los pocos instantes tendremos nuestro clúster disponible.
 
-    ![Descripción de la imagen](../AWS/ut7/ECS-3.png){ .cien .marco .marginbottom20}
+    ![Clúster creado y disponible](../AWS/ut7/ECS-3.png){ .cien .marco .marginbottom20 }
 
-### 4.4 Crear una tarea
+### 4.4 Crear una tarea a partir de una definición de tarea
 
-- Una **tarea (Task)** es la **ejecución en tiempo real** de una **definición de tarea (Task Definition)**, que actúa como plantilla.
+- Una **tarea (Task)** es una **instancia en ejecución** de una **definición de tarea (Task Definition)**, que actúa como plantilla.
 
 - La definición de tarea especifica:
 
     1. La imagen del contenedor a ejecutar.
-    1. Los recursos asignados (CPU y memoria).
-    1. Los puertos, variables de entorno y otros parámetros.
+    2. Los recursos asignados (CPU y memoria).
+    3. Los puertos, las variables de entorno y otros parámetros (tipo de lanzamiento, roles IAM, configuración de logs, etc.).
 
 - Cuando una tarea se lanza:
 
     1. Se ejecuta en un **clúster ECS**.
-    1. Pone en funcionamiento **uno o varios contenedores** según lo definido.
-    1. Permite ejecutar aplicaciones como **microservicios**, **aplicaciones web** o procesos puntuales.
+    2. Pone en funcionamiento **uno o varios contenedores** según lo definido.
 
-- Una tarea puede ejecutarse:
+- Las tareas permiten ejecutar aplicaciones como **microservicios**, **aplicaciones web** o procesos puntuales.
 
-    1. De forma **puntual** (por ejemplo, una tarea batch).
-    1. O ser gestionada por un **servicio ECS**, que se encarga de mantenerla activa y escalada.
+- Una tarea puede lanzarse:
+
+    1. De forma **puntual** (por ejemplo, una tarea batch), o
+    2. Ser gestionada por un **servicio ECS**, que se encarga de mantener el número deseado de tareas en ejecución y de escalarlas.
 
 !!! tip "Crear una nueva definición de tarea"
+
     - Creamos una nueva definición de tarea.
-    ![Descripción de la imagen](../AWS/ut7/ECS-4.png){ .cien .marco .marginbottom20 .margintop10}
 
-    - Bajamos:
-    ![Descripción de la imagen](../AWS/ut7/ECS-5.png){ .cien .marco .marginbottom20 .margintop10}
+    ![Botón para crear una nueva definición de tarea](../AWS/ut7/ECS-4.png){ .cien .marco .marginbottom20 .margintop10 }
 
-    - Bajamos: Tendremos que buscar la imagen que hemos subido a nuestro repositorio.
-    ![Descripción de la imagen](../AWS/ut7/ECS-6.png){ .cien .marco .margintop10}
+    - Nos desplazamos hacia abajo.
+
+    ![Configuración de la definición de tarea](../AWS/ut7/ECS-5.png){ .cien .marco .marginbottom20 .margintop10 }
+
+    - Seguimos hacia abajo y buscamos la imagen que hemos subido a nuestro repositorio.
+
+    ![Selección de la imagen del contenedor](../AWS/ut7/ECS-6.png){ .cien .marco .margintop10 }
 
 ### 4.5 Desplegar un servicio nuevo
 
-- Para ello creamos un servicio nuevo.
+- Para que la tarea se mantenga en ejecución, creamos un servicio nuevo.
 
-- Vamos a Clústeres → Servicios → Crear  
+- Vamos a Clústeres → (nuestro clúster) → Servicios → Crear.
 
-    ![Descripción de la imagen](../AWS/ut7/ECS-7.png){ .cien .marco .marginbottom20}
+    ![Creación de un servicio en el clúster](../AWS/ut7/ECS-7.png){ .cien .marco .marginbottom20 }
 
-- Seleccionamos la VPC sobre la cual se desplegará el servicio.
+- Seleccionamos la definición de tarea, el número de tareas, la VPC, las subredes y el grupo de seguridad sobre los que se desplegará el servicio, y activamos la **IP pública**.
 
-    ![Descripción de la imagen](../AWS/ut7/ECS-8.png){ .cien .marco .marginbottom20 }
+    ![Configuración de red del servicio](../AWS/ut7/ECS-8.png){ .cien .marco .marginbottom20 }
 
 - Al cabo de varios minutos ya tendremos nuestro servicio desplegado.
 
-    ![Descripción de la imagen](../AWS/ut7/ECS-9.png){ .cien .marco }
+    ![Servicio desplegado y en ejecución](../AWS/ut7/ECS-9.png){ .cien .marco }
 
-### 4.6 Comprobación del grupo de seguridad
+### 4.6 Comprobación del servicio
 
-- Si el servicio se ha levantado correctamente **pero** no es posible acceder a él, posiblemente hay **un problema de configuración del grupo de seguridad de la tarea**.
+- Si vamos a Clústeres → (nuestro clúster) → Tareas → (nuestra tarea) → Redes, veremos la IP pública de la tarea.
 
-!!! tip "Acceder al grupo de la seguridad de la tarea"
+- Accedemos desde el navegador con `http://IP_PUBLICA:PUERTO`.
 
-    ![Descripción de la imagen](../AWS/ut7/docker/dock-23.png){ .original .marco  }
+- Esta IP **cambia cada vez que la tarea se reemplaza**.
 
-!!! tip "Comprobar que los puertos necesarios al servicio están abiertos"
+    ![Pestaña Redes de la tarea con la IP pública](../AWS/ut7/ECS-10.png){ .cien .marco .marginbottom20 }
 
-    ![Descripción de la imagen](../AWS/ut7/docker/dock-24.png){ .original .marco   }
+    ![Aplicación accesible desde el navegador](../AWS/ut7/ECS-11.png){ .cien .marco }
 
-### 4.7 Comprobación del servicio
+### 4.7 Solución de problemas: grupo de seguridad
 
-- Si vamos a Clústeres → Tareas → Nuestra tarea → Redes podremos acceder al servicio por la IP pública.
+- Si el servicio se ha levantado correctamente **pero** no es posible acceder a él, una causa habitual es un **problema de configuración del grupo de seguridad asociado al servicio**.
 
-    ![Descripción de la imagen](../AWS/ut7/ECS-10.png){ .cien .marco .marginbottom20 }
+- Otras causas posibles: la tarea no tiene IP pública, la aplicación escucha en un puerto distinto al configurado o la subred no tiene salida a internet.
 
-    ![Descripción de la imagen](../AWS/ut7/ECS-11.png){ .cien   }
+!!! tip "Acceder al grupo de seguridad de la tarea"
+
+    ![Acceso al grupo de seguridad desde la tarea](../AWS/ut7/docker/dock-23.png){ .original .marco }
+
+!!! tip "Comprobar que los puertos necesarios para acceder al servicio están abiertos"
+
+    ![Reglas de entrada del grupo de seguridad](../AWS/ut7/docker/dock-24.png){ .original .marco }
 
 ### 4.8 Tarea RA4-CEd
 
@@ -419,9 +441,9 @@ Amazon EKS permite desplegar contenedores utilizando Kubernetes, el estándar de
 
 - A continuación, se registrará una nueva revisión de la Task Definition que referencie dicha imagen, la cual podrá utilizarse para lanzar una nueva tarea o actualizar un servicio existente.
 
-#### 4.9.1 - Crear y subir el Dockerfile
+#### 4.9.1 Crear y subir el Dockerfile
 
-- Para crear el Dockerfile usaremos un archivo index.html específico y subiremos los archivos a la consola de AWS.  
+- Para crear el Dockerfile usaremos un archivo [index.html](./ut7/docker/index.html) específico que subiremos a la consola de AWS.  
 
 !!! tip "Ejemplo de Dockerfile"
     ```bash
@@ -440,30 +462,31 @@ Amazon EKS permite desplegar contenedores utilizando Kubernetes, el estándar de
     - Para ello vamos **ECR → Registro privado → Repositorios → Imágenes → Ver comandos de envío** y ejecutamos la primera linea de comando.
 
 !!! tip "Crear la imagen"
-    - Ejecutamos la segunda línea de comando.  
+    - Esta vez, si que ejecutaremos la segunda línea de comando ya que, deseamos construir una imagen.  
 
-        ![Descripción de la imagen](../AWS/ut7/docker/dock-2-1.png){ .original   }
+        ![Descripción de la imagen](../AWS/ut7/docker/dock-2-1.png){ .leftoriginal   }
 
 !!! tip "Etiquetar la imagen y subir la imagen al ECR"
     - Cambiamos la etiqueta de la imagen que hemos creado.
 
-        ![Descripción de la imagen](../AWS/ut7/docker/dock-3.png){ .original .marginbottom20  }
+        ![Descripción de la imagen](../AWS/ut7/docker/dock-3.png){ .leftoriginal .marginbottom20  }
     
-    - Subimos la imagen a nuestro repositorio. 
+    - Subimos la imagen creada a nuestro repositorio. 
 
         ![Descripción de la imagen](../AWS/ut7/docker/dock-4.png){ .original .marginbottom20  }
 
 !!! warning "Nota IMPORTANTE"
     - Es posible que no sea posible subir más de una imagen al repositorio por limitaciones del **labrole**.  
-    - Para seguir con la práctica, **borrar la imagen anterior**.
+    - Si es el caso y, para seguir con la práctica, **borrar la imagen anterior**.
     - ECR con la nueva imagen subida.  
         ![Descripción de la imagen](../AWS/ut7/docker/dock-4-1.png){ .cien .marco .margintop10}
 
-#### **4.9.2 - Crear una revisión de nuestra tarea**
+#### 4.9.2 Crear una revisión de nuestra tarea
 
 - Accedemos a ECS → Definiciones de tareas y creamos una nueva revisión de nuestra definición de tarea.
 
 - En ECS, cualquier modificación de una definición genera automáticamente una nueva revisión.
+
 - El servicio no se ve afectado hasta que se actualiza para utilizar dicha revisión.
 
 - Una vez actualizamos el servicio, ECS reemplaza progresivamente las tareas que usan la revisión anterior por las nuevas, según la estrategia de despliegue configurada.
@@ -812,7 +835,7 @@ Cada recurso se identifica mediante un nombre lógico y especifica su tipo (Type
 
 - Añadimos la VPC al lienzo:
 
-    ![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-2.png){ .leftsietecinco .marco }
+    ![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-2.png){ .leftsietecinco .marco .marginbottom20}
 
 - Editamos y cambiamos la configuración de las propiedades del recurso:  
   
@@ -828,301 +851,289 @@ Cada recurso se identifica mediante un nombre lógico y especifica su tipo (Type
             - La Función intrínseca **!Ref:** conecta el valor que escribió el usuario con la propiedad del recurso.  
             - Deberemos configurar los valores por defecto dentro del apartado **parametros** de la plantilla. 
 
-## hasta aqui
-
 ##### 5.5.1.2 Añadir y configurar el IGW
 
-- Añadimos el IGW al lienzo:  
-    ![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-5.png){ .cincozero .marco   }
+- Añadimos el IGW al lienzo.  
+    ![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-5.png){ .leftsietecero .marco .margintop10 .marginbottom20  }
 
-- Configuración del IGW:  
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-6.png){ .treszero .marco   }<br>
+- Configuración del IGW.
+    ![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-6.png){ .leftcincocero .marco .margintop10  }
 
-<br>
+##### 5.5.1.3 Añadir y configurar el IGW
 
-##### **5.5.1.3 - Añadir y configurar el IGW**
+- Conectar el IGW a nuestra VPC.  
+![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-7.png){ .leftseiscero .marco .marginbottom20 .margintop10  }
 
-- Conectar el IGW a nuestra VPC  
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-7.png){ .cuatrozero .marco   }<br>
+- Configuración.
+![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-8.png){ .leftseiscero .marco .margintop10  }
 
-- Configuración:   
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-8.png){ .treszero .marco   }<br>
+##### 5.5.1.4 Añadir subredes públicas y privadas
 
-##### **5.5.1.4 - Añadir subredes públicas y privadas**
+- Crear la subredes públicas y privadas.
+![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-9.png){ .leftoriginal .marco  .marginbottom20 .margintop10  }
 
-- Crear la subredes públicas y privadas  
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-9.png){ .cincozero .marco   }<br>
+- Configuración de las subredes.
+![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-10.png){ .leftcincocero .marco .margintop10    }
 
-- Configuración de las subredes  
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-10.png){ .doscinco .marco   }<br>
+##### 5.5.1.5 Añadir la tabla de enrutamiento de la subred pública
 
+- Crear el recurso.
+![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-11.png){ .leftoriginal .marco .marginbottom20 .margintop10  }
 
-##### **5.5.1.5 - Añadir la tabla de enrutamiento de la subred pública**
+- Asociar el recurso a la VPC.  
+![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-12.png){ .leftcincocero .marco .marginbottom20 .margintop10  }
 
-- Crear el recurso 
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-11.png){ .cincozero .marco   }<br>
-
-- Asociar el recurso a la VPC  
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-12.png){ .doscinco .marco   }<br>
-
-- Crear las asociaciones a la subred pública  
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-13.png){ .trescinco .marco   }<br>
+- Crear las asociaciones a la subred pública.
+![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-13.png){ .leftcincocero .marco .margintop10 .marginbottom20   }
 
 - Asociar el IGW a la subred pública.  
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-14.png){ .trescinco .marco   }<br>
+![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-14.png){ .leftcincocero .marco .margintop10 .marginbottom20   }
 
 - Repetiremos lo mismo con la subred privada a diferencia de que no haremos la declaración **AWS::EC2::Route** al no poder hacer declaración vacías (sin valores).
+![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-14-1.png){ .leftcincocero .marco .margintop10 .marginbottom20   }
 
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-14-1.png){ .trescinco .marco   }<br>
+##### 5.5.1.6 Definir un grupo de seguridad para la instancia EC2
 
+- Crear el recurso.
+![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-15.png){ .cien .marco   .margintop10 .marginbottom20 }
 
+- Configurar el recurso.  
+![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-16.png){ .leftcincocero  .marco .margintop10 .marginbottom20   }
 
-##### **5.5.1.6 - Añadir Un grupo de seguridad para la instancia EC2**
- 
-- Crear el recurso 
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-15.png){ .sietecinco .marco   }<br>
-
-- Configurar el recurso  
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-16.png){ .cuatrocinco .marco   }<br>
- 
 !!! tip "Nota"
     Tenemos creado el SG pero la asociación con la EC2 se hará desde la misma EC2.
 
-<br>
-
-##### **5.5.1.7 - Instancia EC2**
+##### 5.5.1.7 Instancia EC2
 
 - Asociar la instancia EC2 a la subred pública y asociarle el grupo de seguridad anterior.  
+![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-17.png){ .leftcincocero .marco .margintop10 .marginbottom20  }
 
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-17.png){ .trescinco .marco   }<br>
-
-##### **5.5.1.8 - Lienzo final**
+##### 5.5.1.8 - Aspecto final del lienzo
 
 - Si todo ha ido bien, este debería ser el aspecto final del lienzo de la plantilla.  
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-18.png){ .cien .marco .margintop20   }<br>  
+![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-18.png){ .cien .marco .margintop10   }  
 
+#### 5.5.2 Edición de la sección 'Parámetros/Parameters'
 
-#### **5.5.2 - Edición de la sección 'Parámetros/Parameters'**
 !!! tip "Parámetros de una plantilla"
-    1. Los parámetros son **variables de entrada** definidas en la plantilla que permiten personalizar el despliegue sin modificar el código de la plantilla.
+    1. Los parámetros son las **variables de entrada** definidas en la plantilla que permiten personalizar el despliegue sin modificar el código de la plantilla.
     1. Permite introducir valores dinámicos en el momento de crear o actualizar una pila (stack), evitando que la plantilla quede **acoplada a valores fijos**.
 
-Para esta primera modificación, parametrizaremos los rangos CIDR de la VPC así de las subredes asociadas.  
+- Para esta primera modificación, parametrizaremos los rangos CIDR de la VPC así de las subredes asociadas.  
+![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-19.png){ .leftcincocero .marco .margintop10   }  
 
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-19.png){ .treszero .marco .margintop20   }<br>  
+#### 5.5.3 Validar la plantilla
 
-
-#### **5.5.3 - Validar la plantilla**
-
-- Antes de poder seguir deberemos validar la plantilla para asegurarnos de que es coherente.
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-19-1.png){ .cien .marco .margintop20   }<br>
+- Antes de poder seguir deberemos validar la plantilla.
+![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-19-1.png){ .cien .marco .margintop10 .marginbottom20   }
 
 - Si la plantilla es válida nos aparecerá lo siguiente:
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-19-2.png){ .cien .marco .margintop20   }<br>
+![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-19-2.png){ .cien .marco .margintop10  .marginbottom20  }
 
 - Si hay errores, nos aparecerán en la parte de abajo de la interfaz.
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-19-3.png){ .cien .marco .margintop20   }<br>
+![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-19-3.png){ .cien .marco .margintop20   }
 
-- Una vez que la plantilla ha sido validada pulsamos **actualizar plantilla**. En la siguiente pantalla, confirmamos los cambios.    
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-19-4.png){ .cien .marco .margintop20   }<br>
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-20.png){ .cincozero .marco   }<br>
+- Una vez que la plantilla ha sido validada pulsamos **actualizar plantilla**. En la siguiente pantalla, confirmamos los cambios.
+![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-19-4.png){ .cien .marco .margintop10 .marginbottom20   }
+![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-20.png){ .leftsietecero .marco .marginbottom20   }
 
 - Si todo ha ido bien volveremos al paso 1 y le daremos a siguiente.
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-21.png){ .cien .marco .margintop20   }<br>
+![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-21.png){ .cien .marco .margintop10  .marginbottom20 }
 
 - En el paso 2, especificamos los cambios que queremos realizar a nuestro despliegue.
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-22.png){ .cien .marco .margintop20   }<br>
+![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-22.png){ .cien .marco .margintop10  .marginbottom20  }
 
 - En el paso 3, podemos modificar los permisos (opcional).
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-23.png){ .cien .marco .margintop20   }<br>
+![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-23.png){ .cien .marco .margintop10 .marginbottom20   }
 
 - En el paso 4, revisamos los cambios
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-24.png){ .cien .marco .margintop20   }<br>
+![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-24.png){ .cien .marco .margintop10 .marginbottom20  }
 
 - Al final tendremos los cambios subidos al bucket listos para ser ejecutados.
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-26.png){ .cien .marco .margintop20   }<br>
+![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-26.png){ .cien .marco .margintop10    }
 
-#### **5.5.4 - Ejecutar el conjunto de cambios e iniciar el despliegue**
+#### 5.5.4 Ejecutar el conjunto de cambios e iniciar el despliegue
 
 - Ejecutamos el conjunto de cambios para aplicar las modificaciones definidas en la plantilla sobre la pila existente.
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-28.png){ .cien .marco .margintop20   }<br>
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-29.png){ .cincozero .marco     }<br>
+![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-28.png){ .cien .marco .margintop10 .marginbottom20   }
+![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-29.png){ .leftsietecero .marco  .marginbottom20    }
 
 - Desde la interfaz disponemos de diferentes vistas que permiten supervisar el estado del despliegue.
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-27.png){ .cien .marco .margintop20   }
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-30.png){ .cien .marco .margintop20   }
-![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-31.png){ .cien .marco .margintop20   }<br>
+![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-27.png){ .cien .marco .margintop10 }
+![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-30.png){ .cien .marco .margintop10   }
+![Descripción de la imagen](../AWS/ut7/cloudformation/cf-ra4cee-31.png){ .cien .marco .margintop10   }
 
 !!! warning "Errores durante el despliegue"
     1. Que la plantilla sea válida no significa necesariamente que el despliegue se realice correctamente.
     1. En caso de producirse errores durante el despliegue, CloudFormation realizará automáticamente un rollback, eliminando los recursos creados y devolviendo la infraestructura a su estado anterior.
     1. Los errores aparecerán en las distintas vistas de supervisión del despliegue y deberán ser analizados y corregidos para completar correctamente el proceso.  
 
-#### **5.5.5 - Definir un rol de IAM para la instancia EC2**
-Actualmente, la EC2 que hemos creado no tiene ningún perfil IAM definido.  
-Esto implica que las aplicaciones que se ejecuten sobre la instancia no podrán acceder a otros servicios de AWS de forma segura, viéndose obligadas a integrar claves de acceso, lo cual no es una buena práctica.
+#### 5.5.5 Definir un rol de IAM para la instancia EC2
 
-En esta actividad se definirá y asociará un rol de IAM a la instancia EC2 mediante un **Instance Profile**:   
+- Actualmente, la EC2 que hemos creado no tiene ningún perfil IAM definido.  
+- Esto implica que las aplicaciones que se ejecuten sobre la instancia no podrán acceder a otros servicios de AWS de forma segura, viéndose obligadas a integrar claves de acceso, lo cual no es una buena práctica.
+- En esta actividad se definirá y asociará un rol de IAM a la instancia EC2 mediante un **Instance Profile**.
 
-- Documentación a consultar para crear el recurso de perfil de instancia : [AWS::IAM::InstanceProfile](https://docs.aws.amazon.com/es_es/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-instanceprofile.html). 
-- Documentación a consultar para asociar ese recurso a una instancia: [AWS::EC2::Instance](https://docs.aws.amazon.com/es_es/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-instance.html#cfn-ec2-instance-iaminstanceprofile). 
+- Documentación a consultar para crear el recurso de perfil de instancia : [AWS::IAM::InstanceProfile](https://docs.aws.amazon.com/es_es/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-instanceprofile.html).
+- Documentación a consultar para asociar ese recurso a una instancia: [AWS::EC2::Instance](https://docs.aws.amazon.com/es_es/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-instance.html#cfn-ec2-instance-iaminstanceprofile).
 
-<br>
+??? tip "Crear el Instance Profile"
+    ```yaml
+    LabInstanceProfile:
+      Type: AWS::IAM::InstanceProfile
+      Properties:
+        Roles:
+          - LabRole
+    ```
 
-<!-- Crear el Instance Profile
+??? tip "Asociar el rol a la instancia"
+    ```yaml
+    WebServer:
+      ...
+      Properties:
+        ...
+        IamInstanceProfile: !Ref LabInstanceProfile
+        ...
+    ```
+#### 5.5.6 Definir la clave con la que se podrá acceder a la instancia EC2
 
-LabInstanceProfile:
-  Type: AWS::IAM::InstanceProfile
-  Properties:
-    Roles:
-      - LabRole 
--->
+- Del mismo modo que en el punto anterior, actualmente no existe ningún par de claves definido para poder acceder a la instancia mediante SSH.
 
-<!-- Asociar a la instancia
-WebServer:
-  ...
-  Properties:
-    ...
-    IamInstanceProfile: !Ref LabInstanceProfile
-    ...
+- En esta actividad se definirá y asociará el par de claves a la instancia EC2.
 
--->
+- Documentación a consultar para crear el recurso de par de claves : [AWS::EC2::KeyPair](https://docs.aws.amazon.com/es_es/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-keypair.html).
+- Documentación a consultar para asociar ese recurso a una instancia: [AWS::EC2::Instance](https://docs.aws.amazon.com/es_es/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-instance.html#cfn-ec2-instance-keyname).
 
-#### **5.5.6 - Definir la clave con la que se podrá acceder a la instancia EC2**
-Del mismo modo que en el punto anterior, actualmente no existe ningún par de claves definido para poder acceder a la instancia mediante SSH.
+??? tip "Definir el recurso"
+    ```yaml
+    Parameters:
+      KeyPairName:
+        Type: AWS::EC2::KeyPair::KeyName
+        Description: Nombre del par de claves SSH
+        Default: vockey
+    ```
 
-En esta actividad se definirá y asociará el par de claves a la instancia EC2:   
+??? tip "Propiedad de la instancia"
+    ```yaml
+    WebServer:
+      ...
+      Properties:
+        ...
+        KeyName: !Ref KeyPairName
+        ...
+    ```
 
-- Documentación a consultar para crear el recurso de par de claves : [AWS::EC2::KeyPair](https://docs.aws.amazon.com/es_es/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-keypair.html). 
-- Documentación a consultar para asociar ese recurso a una instancia: [AWS::EC2::Instance](https://docs.aws.amazon.com/es_es/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-instance.html#cfn-ec2-instance-keyname). 
+#### 5.5.7 Instalar Nginx sobre la instancia EC2
 
-<br>
-
-<!-- Definir el recurso
-
-Parameters:
-  KeyPairName:
-    Type: AWS::EC2::KeyPair::KeyName
-    Description: Nombre del par de claves SSH
-    Default: vockey
--->
-
-<!-- Propiedad de la instancia
-WebServer:
-  ...
-  Properties:
-    ...
-    KeyName: !Ref KeyPairName
-    ...
--->
-
-
-#### **5.5.7 - Instalar Nginx sobre la instancia EC2**
-Para terminar, durante el despliegue de la instancia, también instalaremos el servidor web Nginx.  
+- Para terminar, durante el despliegue de la instancia, también instalaremos el servidor web Nginx.  
 
 - Documentación a consultar para añadir esa propiedad a la instancia: [AWS::EC2::Instance](https://docs.aws.amazon.com/es_es/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-instance.html#cfn-ec2-instance-userdata). 
 
-Script a añadir:
-```bash
-#!/bin/bash
-yum update -y
-yum install -y nginx
-systemctl enable nginx
-systemctl start nginx
-```
+??? tip "Script a añadir"
+    ```bash
+    #!/bin/bash
+    yum update -y
+    yum install -y nginx
+    systemctl enable nginx
+    systemctl start nginx
+    ```
 
-<!-- Propiedad de la instancia
-WebServer:
-  ...
-  Properties:
+??? tip "Propiedad de la instancia WebServer"
+    ```bash
     ...
-    UserData: !Base64 |
-      #!/bin/bash
-      yum update -y
-      yum install -y nginx
-      systemctl enable nginx
-      systemctl start nginx
-    ...
--->
+    Properties:
+      ...
+      UserData: !Base64 |
+        #!/bin/bash
+        yum update -y
+        yum install -y nginx
+        systemctl enable nginx
+        systemctl start nginx
+      ...
+    ```
 
-<br>
+#### 5.5.8 Condiciones de entrega de la tarea RA4-CEe
 
-#### **5.5.7 - Condiciones de entrega de la tarea RA4-CEe**
-!!! warning "Condiciones de la entrega"
-    1. Adjuntar a la tarea la plantilla final (tarea guiada + rol IAM + Instalación automática de Nginx).
-    1. Realizar capturas de pantalla del mapa de recursos de la VPC desplegada.
-    1. Realizar capturas de pantalla del servidor Nginx desplegado.
-    1. Comentar brevemente cada captura para entender a qué corresponde y subir el documento a la tarea correspondiente de AULES.
+!!! warning "Entrega de la tarea"
+    - Montar el ejemplo anterior.
+    - Adjuntar a la tarea la plantilla final (tarea guiada + rol IAM + Instalación automática de Nginx).
+    - **Realizar capturas de pantalla de los momentos clave de la realización de la tarea**.
+    - Comentar las captura de pantalla explicando el trabajo realizado para llegar a ese punto y el resultado obtenido.
+    - Guardar el documento con RA3-CEc-NombreApellidos y subirlo a la tarea correspondiente de Aules.
+    - A partir de momento de apertura de la tarea, dispondréis de **2 semanas** para subir vuestros trabajos.
+    - Pasado ese tiempo la tarea se cerrará y ya no será posible subir vuestras respuestas.
 
-### **5.6 - IaC generator**
-El IaC Generator en AWS es una funcionalidad de AWS CloudFormation diseñada para generar **código de Infraestructura (IaC)** a partir de recursos ya existentes.  
-Su objetivo principal es facilitar la transición desde infraestructuras creadas manualmente hacia un enfoque declarativo y versionable.
+    !!! note "Capturas de pantalla mínimas a adjuntar"
+        - Realizar capturas de pantalla del mapa de recursos de la VPC desplegada.
+        - Realizar capturas de pantalla del servidor Nginx desplegado.
+        
+### 5.6 IaC generator
+
+- El **IaC Generator** es una funcionalidad de AWS **CloudFormation** diseñada para generar **código de Infraestructura (IaC)** a partir de recursos ya existentes.  
+- Su objetivo principal es facilitar la transición desde infraestructuras creadas manualmente hacia un enfoque declarativo y versionable.
 
 !!! warning "Principales limitaciones de IaC generator"
     - No genera plantillas “perfectas” ni optimizadas
     - Puede requerir refactorización manual
     - No cubre todos los servicios
     - No sustituye el diseño IaC desde cero
-     
-#### **5.6.1 - Acceder al servicio IaC generator**
-Vamos al servicio de **CloudFormation**, seleccionamos **Generador de IaC** e iniciamos un análisis de lo recursos de nuestra cuenta. 
-![Descripción de la imagen](../AWS/ut7/IACgen/IAC-1.png){ .cien .marco .margintop20   }<br>
-![Descripción de la imagen](../AWS/ut7/IACgen/IAC-2.png){ .cien .marco }<br>
-Una vez que el análisis haya terminado veremos una página similar a la siguiente.  
 
-![Descripción de la imagen](../AWS/ut7/IACgen/IAC-3.png){ .cien .marco }<br>
+#### 5.6.1 Acceder al servicio IaC generator
 
-Podremos ver un resumen de los servicios escaneados.  
+- Vamos al servicio de **CloudFormation**, seleccionamos **Generador de IaC** e iniciamos un análisis de lo recursos de nuestra cuenta.
+![Descripción de la imagen](../AWS/ut7/IACgen/IAC-1.png){ .cien .marco .margintop10 .marginbottom20  }
+![Descripción de la imagen](../AWS/ut7/IACgen/IAC-2.png){ .cien .marco .marginbottom20}
 
-![Descripción de la imagen](../AWS/ut7/IACgen/IAC-4.png){ .cien .marco    }<br>
+- Una vez que el análisis haya terminado, veremos una página similar a la siguiente.  
+![Descripción de la imagen](../AWS/ut7/IACgen/IAC-3.png){ .cien .marco .margintop10 .marginbottom20 }
 
-Así como el detalle de los servicios.  
+- Podremos ver un resumen de los servicios escaneados.  
+![Descripción de la imagen](../AWS/ut7/IACgen/IAC-4.png){ .cien .marco  .margintop10 .marginbottom20  }
 
-![Descripción de la imagen](../AWS/ut7/IACgen/IAC-5.png){ .cuatrozero .marco     }<br>
+- Así como el detalle de los servicios.  
+![Descripción de la imagen](../AWS/ut7/IACgen/IAC-5.png){ .leftcincocero .marco   .margintop10   }
 
+#### 5.6.2 Crear una plantilla con IaC generator
 
-#### **5.6.2 - Crear una plantilla con IaC generator**
-Seleccionamos **Crear plantilla** y completamos los pasos previos a la creación de la plantilla.
-![Descripción de la imagen](../AWS/ut7/IACgen/IAC-6.png){ .cien .marco .margintop20   }<br>
-Como podemos ver, hay infinidad de recursos. Tendremos que seleccionarlos uno a uno.    
+- Seleccionamos **Crear plantilla** y completamos los pasos previos a la creación de la plantilla.
+![Descripción de la imagen](../AWS/ut7/IACgen/IAC-6.png){ .cien .marco .margintop20   }
 
-![Descripción de la imagen](../AWS/ut7/IACgen/IAC-7.png){ .cien .marco }<br>
-![Descripción de la imagen](../AWS/ut7/IACgen/IAC-8.png){ .cien .marco }<br>
-Una vez seleccionados los recursos, nos apareceran los recursos relacionados. Tendremos que seleccionarlos... 
+- Como podemos ver, hay infinidad de recursos. Tendremos que seleccionarlos uno a uno.
+![Descripción de la imagen](../AWS/ut7/IACgen/IAC-7.png){ .cien .marco .margintop10 .marginbottom20}
+![Descripción de la imagen](../AWS/ut7/IACgen/IAC-8.png){ .cien .marco  .marginbottom20}
 
-![Descripción de la imagen](../AWS/ut7/IACgen/IAC-9.png){ .cien .marco   }<br>
-![Descripción de la imagen](../AWS/ut7/IACgen/IAC-10.png){ .cien .marco    }<br>
+- Una vez seleccionados los recursos, nos apareceran los recursos relacionados. Tendremos que seleccionarlos...
+![Descripción de la imagen](../AWS/ut7/IACgen/IAC-9.png){ .cien .marco .margintop10 .marginbottom20  }
+![Descripción de la imagen](../AWS/ut7/IACgen/IAC-10.png){ .cien .marco  .marginbottom20   }
 
-Revisamos y creamos la plantilla.  
+- Revisamos y creamos la plantilla.  
+![Descripción de la imagen](../AWS/ut7/IACgen/IAC-11.png){ .cien .marco .margintop10 .marginbottom20 }
 
-![Descripción de la imagen](../AWS/ut7/IACgen/IAC-11.png){ .cien .marco }<br>
+- Si salen errores es probable que hayamos seleccionado recursos huérfanos y decir recursos que por si solos no pueden crearse.
+![Descripción de la imagen](../AWS/ut7/IACgen/IAC-12.png){ .cien .marco  .margintop10 .marginbottom20  }
+![Descripción de la imagen](../AWS/ut7/IACgen/IAC-13.png){ .cien .marco     .marginbottom20}
 
-Si salen errores es probable que hayamos seleccionado recursos huérfanos y decir recursos que por si solos no pueden crearse.
+- Podemos eliminarlos o ampliar los recursos para la creación de la plantilla.  
+![Descripción de la imagen](../AWS/ut7/IACgen/IAC-14.png){ .cien .marco .margintop10 .marginbottom20  }
 
-![Descripción de la imagen](../AWS/ut7/IACgen/IAC-12.png){ .cien .marco    }<br>
-![Descripción de la imagen](../AWS/ut7/IACgen/IAC-13.png){ .cien .marco    }<br>
-Podemos eliminarlos o ampliar los recursos para la creación de la plantilla.  
+#### 5.6.3 Explorar la plantilla creada
 
-![Descripción de la imagen](../AWS/ut7/IACgen/IAC-14.png){ .cien .marco   }<br>
-
-#### **5.6.3 - Explorar la plantilla creada**
-Una vez creada la plantilla podremos explorarla, modificarla y por supuesto, guardarla.   
-
-![Descripción de la imagen](../AWS/ut7/IACgen/IAC-15.png){ .cien .marco     }<br>
-![Descripción de la imagen](../AWS/ut7/IACgen/IAC-16.png){ .cien .marco     }<br>
+- Una vez creada la plantilla podremos explorarla, modificarla y guardarla.
+![Descripción de la imagen](../AWS/ut7/IACgen/IAC-15.png){ .cien .marco   .margintop10 .marginbottom20  }
+![Descripción de la imagen](../AWS/ut7/IACgen/IAC-16.png){ .cien .marco     }
 
 !!! warning "Nota importante"
     IaC generator no guarda el contenido de las instancias EC2. Para ello tendremos que crear **una AMI a partir de una instancia existente** como hemos visto en la UT6.  
 
-### **5.7 - CloudFormation + IaC + CDK**
-![Descripción de la imagen](../AWS/ut7/cloudformation/WIP.avif){ .doscinco }<br>
+### 5.7 CloudFormation + IaC + CDK
 
+![Descripción de la imagen](../AWS/ut7/cloudformation/WIP.avif){ .sietecinco }
 
+## Enlaces de interés
 
-## **Enlaces de interés**
 Documentación de [AWS](https://docs.aws.amazon.com)  
 [Repositorio privado](https://docs.aws.amazon.com/es_es/AmazonECR/latest/userguide/repository-create.html) de Amazon  
-Amazon [Elastic Container Registry](https://docs.aws.amazon.com/es_es/elasticloadbalancing/latest/userguide/what-is-load-balancing.html) Documentation    
+Documentation de [Elastic Container Registry](https://docs.aws.amazon.com/es_es/elasticloadbalancing/latest/userguide/what-is-load-balancing.html)  
 Documentacion de [CloudFormation](https://docs.aws.amazon.com/es_es/cloudformation/)  
 ¿Qué es [AWS CDK](https://docs.aws.amazon.com/es_es/cdk/v2/guide/home.html)?  
 Fragmentos de [plantillas de CloudFormation](https://docs.aws.amazon.com/es_es/AWSCloudFormation/latest/UserGuide/template-snippets.html)  
