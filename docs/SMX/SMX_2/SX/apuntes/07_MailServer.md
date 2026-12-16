@@ -198,7 +198,7 @@ schedule: 233h - 7h/w
 - En las instancias 2, 3 y 4 los registros están en `/var/log/mail.log`.
 - Para consultar los últimos eventos registrados en el log usaremos `sudo tail -f /var/log/mail.log`.
 
-### 8.2.1 Paso 1 - El cliente emisor (instancia 1)
+#### 8.2.1 Paso 1 - El cliente emisor (instancia 1)
 
 - Un cliente de correo (MUA) entrega el mensaje a su servidor, no al del destinatario. Lo hace por el puerto 587, con cifrado y autenticándose.
 
@@ -488,49 +488,14 @@ El mismo programa escucha en dos puertos con reglas distintas: el 587 exige TLS 
         - Con -v aparece el diálogo: líneas > (lo que envía el cliente) y < (lo que responde el servidor).
         - Buscar **LOGIN**, **SELECT** y **FETCH**, los mismos comandos que escribiste a mano en el paso 4. 
     - El cliente de correo es, en esencia, un programa que habla IMAP.
-    
-Cómo encuentra el servidor:
-dig +short A buzon.mre.es
-dig +short MX mre.es
-El cliente usa el registro A del buzón; el MX solo lo usan los servidores para decidir a dónde enviar.
-Experimentos:
-• Contraseña incorrecta: curl -sk -u serenred:mala "imaps://buzon.mre.es/"; echo $? termina con el código 67 (acceso denegado). En la instancia 4, busca auth failed en el registro.
-• Sin cifrar: curl -s -u serenred:TU_CONTRASEÑA "imap://buzon.mre.es/" es rechazado, porque el servidor exige TLS.
-• POP3 con el mismo cliente: curl -sk -u serenred:TU_CONTRASEÑA "pop3s://buzon.mre.es/" lista los mensajes. Compáralo con IMAP.
-• La prueba de la lectura, en la instancia 4: sudo grep -E 'imap-login|Logged out' /var/log/mail.log | tail. Aparece quién entró, desde qué IP y con TLS.
-Preguntas:
-1.  ¿Qué dos máquinas «empujan» el mensaje y cuál lo «consulta»?
-2.  ¿Por qué el cliente receptor no usa el registro MX?
-3.  ¿Dónde estuvo guardado el mensaje hasta que se leyó?
-8. Síntesis e informe
-Rellena la tabla con los datos de tu propio envío:
-Máquina
-Programa
-Identificador
-Protocolo y puerto
-¿Autenticación?
-1
-swaks
 
-SMTP 587
-
-2
-Postfix
-
-
-
-3
-Postfix
-
-
-
-4
-Dovecot
-
-
-
-5
-curl / openssl -->
+!!! tip "¿Cómo encuentra el servidor?"
+    - El cliente usa el registro A del buzón. El MX solo lo usan los servidores para decidir a dónde enviar.
+    - Comprobarlo con:
+    ```bash
+    dig +short A buzon.mre.es
+    dig +short MX mre.es
+    ```
 
 #### 8.2.6 Resumen de comandos
 
