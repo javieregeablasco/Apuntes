@@ -464,14 +464,31 @@ El mismo programa escucha en dos puertos con reglas distintas: el 587 exige TLS 
 
 #### 8.2.5 Paso 5 - El cliente (instancia 5)
 
-<!-- ## hasta aqui
-Idea principal: el mensaje no llega al cliente: es el cliente quien va a buscarlo al buzón, por IMAP y con TLS. Los clientes no guardan registros; la prueba de lo que hacen está en la instancia 4.
-Leer el correo:
-./leer-correo.sh
-Verás las carpetas del buzón y el mensaje completo. Localiza las tres líneas Received: y las cabeceras From, To, Subject, Date y Message-ID.
-Ver la conversación IMAP:
-curl -v -k -u serenred:TU_CONTRASEÑA "imaps://buzon.mre.es/INBOX;UID=1"
-Con -v aparece el diálogo: líneas > (lo que envía el cliente) y < (lo que responde el servidor). Reconocerás LOGIN, SELECT y FETCH, los mismos comandos que escribiste a mano en el paso 4. Un cliente de correo es, en esencia, un programa que habla IMAP.
+!!! note "Idea principal"
+    - El mensaje no llega al cliente, es el cliente quien va a buscarlo al buzón, por IMAP y con TLS.
+    - Los clientes no guardan registros. La prueba de lo que hacen está en la instancia 4.
+
+!!! success "Leer el correo"
+    - Para leer el correo ejecutaremos el siguiente script.
+    ```bash
+    /leer-correo.sh
+    ```
+
+!!! tip "¿Qué vamos a ver?"
+    - Veremos las carpetas del buzón y el mensaje completo.
+    - Localizar la línea **Received** y las cabeceras **From**, **To**, **Subject**, **Date** y **Message-ID**.
+
+!!! tip "Ver la conversación IMAP""
+    - Para evidenciar el mecanismo de consulta, podemos usar `curl` para hablar IMAP con el servidor.
+    ```bash
+    curl -v -k -u serenred:TU_CONTRASEÑA "imaps://buzon.mre.es/INBOX;UID=1"
+    ´´´
+
+    !!! abstract "Explicación de la línea de comandos"
+        - Con -v aparece el diálogo: líneas > (lo que envía el cliente) y < (lo que responde el servidor).
+        - Buscar **LOGIN**, **SELECT** y **FETCH**, los mismos comandos que escribiste a mano en el paso 4. 
+    - El cliente de correo es, en esencia, un programa que habla IMAP.
+    
 Cómo encuentra el servidor:
 dig +short A buzon.mre.es
 dig +short MX mre.es
