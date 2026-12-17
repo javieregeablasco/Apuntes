@@ -33,58 +33,61 @@ schedule: 233h - 7h/w
 
 ## 1 - Un poco de historia
 
-- Fue durante una profunda reforma del servicio de correos británico, impulsada por Rowland Hill y James Chalmers, cuando, en 1840, se emitió el primer sello postal (Penny Black).
-- Hasta entonces, el destinatario era quien pagaba el envío.
-- Hill propuso que el precio se calculara según el peso y que lo pagara el remitente, y el sello adhesivo sirvió como comprobante de ese pago previo.
-- Aunque los sellos se implantaron a mediados del siglo XIX, el formato carta es mucho más antiguo (hacia el 3200 a. C.).
-- Entre las cartas antiguas más célebres se encuentra la del faraón Pepi II (hacia el 2200 a. C.) dirigida al gobernador Harkhuf, cuyo texto se conserva inscrito en la tumba de este en Asuán.
-- Con todo, el uso privado de la carta y de los sellos fue perdiendo terreno de forma progresiva con la aparición del correo electrónico por la facilidad y la inmediatez con que permiten enviar y recibir mensajes.
+- El primer sello postal se emitió en el Reino Unido el 1 de mayo de 1840 y entró en vigor el 6 de mayo del mismo año. Permitía enviar cartas de hasta media onza (14 gramos) a cualquier parte del país por un precio fijo de un penique. Hasta entonces, el destinatario era quien pagaba el envío.
+- Entre las cartas más antiguas se encuentra la del faraón Pepi II (hacia el 2200 a. C.) dirigida al gobernador Harkhuf, cuyo texto se conserva inscrito en la tumba de este en Asuán.
 
 ## 2 - El correo electrónico
 
-- Inicialmente, el correo electrónico, nació como herramienta de comunicación interna entre organismos oficiales estadounidenses.
-- En 1971, el ingeniero informático **Ray Tomlinson** envió el primer mensaje de correo electrónico entre dos ordenadores conectados en red.
-- Para ello adaptó dos programas que ya había desarrollado: **SNDMSG**, que permitía dejar mensajes a otros usuarios de una misma máquina, y **CPYNET**, un programa de transferencia de archivos entre equipos.
-- Tomlinson trabajaba en la empresa Bolt Beranek and Newman (BBN), contratada por el Departamento de Defensa de Estados Unidos para desarrollar una red de comunicación entre ordenadores para la Agencia de Proyectos de Investigación Avanzada (ARPA, Advanced Research Projects Agency, hoy DARPA).
-- Esa red se llamó ARPANET y muchos la consideran el origen de la actual Internet.
-- Hasta entonces, la comunicación entre usuarios de una misma máquina consistía en depositar en un directorio predeterminado el archivo con el mensaje; el destinatario, cuando quería saber si tenía correo, accedía a ese directorio y miraba su contenido.
-- La creación de Tomlinson no solo permitió enviar mensajes entre ordenadores distintos, sino que planteó una nueva cuestión: la necesidad de identificar la máquina emisora y la receptora.
-- Para separar el nombre del usuario del de la máquina desde la que se enviaba o recibía el correo, Tomlinson eligió el símbolo de la arroba (@), un carácter que no aparecía en los nombres propios de las personas y que en inglés se lee `at`.
-- El esquema de las direcciones de correo electrónico es **usuario@servidor** (p.e. `serviciosenred@edu.gva.es`).
+- El correo electrónico nació en ARPANET como herramienta de comunicación entre investigadores, aunque desde los años 60 ya se podían dejar mensajes entre usuarios de un mismo ordenador.
+- En 1971, Ray Tomlinson envió el primer mensaje de correo electrónico entre dos ordenadores conectados en red.
+- Para ello, combinó **SNDMSG**, un programa que permitía dejar mensajes a otros usuarios de una misma máquina, con **CPYNET**, un programa experimental de transferencia de archivos entre equipos.
+- La creación de Tomlinson no solo permitió **enviar mensajes entre ordenadores distintos**, sino que planteó una nueva necesidad: indicar en qué máquina tenía su **buzón el destinatario**.
+- Para separar el nombre del usuario del de la máquina que aloja su buzón, Tomlinson eligió el símbolo de la **arroba @**, un carácter que no aparecía en los nombres de las personas y que en inglés se lee `at` dejando el esquema de las direcciones de correo electrónico en **usuario@dominio**.
 
 ## 3 - Protocolos de correo electrónico
 
 ![img](./img_7/img-7-1.png){.marco .cien}
 
-- Años después, se creó **el protocolo simple de transferencia de correo (SMTP, Simple Mail Transfer Protocol)**, un protocolo estándar (RFC 821, de 1982) para intercambiar mensajes entre servidores mediante conexiones punto a punto.
-- Los usuarios que querían consultar su correo debían conectarse desde su ordenador a un servidor y solicitar la descarga de los mensajes recibidos.
+- Años después de la aparición del correo electrónico, se creó **el protocolo simple de transferencia de correo (SMTP, Simple Mail Transfer Protocol)**, un protocolo estándar (RFC 821, de 1982) para intercambiar mensajes entre servidores.
 - Durante los años 80, ante el notable aumento de usuarios con acceso a las redes, surgió la necesidad de un protocolo que permitiera a los usuarios recuperar su correo desde un servidor de forma sencilla.
-- Así nació **el protocolo de oficina de correos (POP, Post Office Protocol)**, dedicado a la recepción del correo electrónico (e-mail, electronic mail).
-- Este protocolo evolucionó con versiones mejoradas, como **POP2** (1985) y **POP3** (1988), que ofrecían una mejor gestión de los mensajes.
-- Con SMTP y POP quedó resuelta la transmisión de correos por Internet, aunque estos protocolos solo permitían enviar mensajes en texto ASCII.
-- Durante un tiempo se usaron programas que codificaban y descodificaban los archivos adjuntos, hasta que a principios de los años 90 aparecieron las **extensiones multipropósito de correo de Internet (MIME, Multipurpose Internet Mail Extensions)**, que permiten enviar **caracteres no ASCII, imágenes, audio, documentos y otros archivos adjuntos**.
-- Por último, a mediados de los años 90 se difundió el protocolo de acceso a **mensajes de Internet (IMAP, Internet Message Access Protocol)**, que ofrecía muchas más funciones que POP: los mensajes permanecen en el servidor, se pueden organizar en carpetas y se sincronizan entre varios dispositivos. **Esto lo hizo especialmente adecuado para el webmail y para quienes consultan su correo desde varios equipos**.
-- En la actualidad, **SMTP se usa para el envío de correos electrónicos**. Para la **recepción se emplean POP3 (que normalmente descarga los mensajes al equipo) e IMAP (el más habitual hoy, por su sincronización entre dispositivos)**. Las comunicaciones suelen protegerse con **cifrado TLS**, y los servidores usan **mecanismos de autenticación como SPF, DKIM y DMARC** para combatir la suplantación y el spam.
+- Así nació **el protocolo de oficina de correos (POP, Post Office Protocol)**, dedicado a la recepción del correo electrónico que evolcionó con versiones mejoradas, como **POP2** (1985) y **POP3** (1988), que ofrecían una mejor gestión de los mensajes.
+- Con **SMTP** y **POP3** quedó resuelta la transmisión de correos por Internet, aunque estos protocolos solo permitían **enviar mensajes en texto ASCII**.
+- A principios de los años 90 aparecieron las **extensiones multipropósito de correo de Internet (MIME, Multipurpose Internet Mail Extensions)**, que permiten enviar **caracteres no ASCII, imágenes, audio, documentos y otros archivos adjuntos**.
+- Por último, a mediados de los años 90 se difundió el protocolo de acceso a **mensajes de Internet (IMAP, Internet Message Access Protocol)**, que ofrecía muchas más funciones que POP: los mensajes permanecen en el servidor y se pueden sincronizar entre varios dispositivos.
+
+!!! tip "En la actualidad los protocolos más utilizados son **SMTP, POP3 e IMAP**."
+    - **SMTP se usa para el envío de correos electrónicos**.
+    - Para la recepción se emplean **POP3** (que normalmente descarga los mensajes al equipo).
+    - **IMAP** es el más habitual, hoy, frente a **POP3**, por su capacidad de sincronización entre dispositivos.
+    - Las comunicaciones suelen protegerse con **cifrado TLS**.
+    - Los servidores usan **mecanismos de autenticación como SPF, DKIM y DMARC** para combatir la suplantación y el spam.
 
 ## 4 - Funcionamiento del servicio de correo electrónico
 
-![img](./img_7/img-7-2.png){.marco .cien}
+![img](./img_7/img-7-2.png){.marco .cien .marginbottom30}
 
-- Como hemos visto, el servidio de correo electrónico requiere de **más de un protocolo de aplicación** y, por tanto, de **más de un tipo de servidor**.
-- Esta separación se debe a que la comunicación por correo electrónico entre dos usuarios **no es un proceso cliente-servidor síncrono**. Es decir, cuando un usuario envía un correo no tiene la certeza de que el destinatario esté conectado, por lo que el mensaje debe almacenarse para poder leerse más adelante (es un sistema de almacenamiento y reenvío, store-and-forward).
+- Como hemos visto, el servicio de correo electrónico requiere **más de un protocolo de aplicación** y, por tanto, **más de un tipo de servidor**.
+- Esta separación se debe a que la comunicación por correo electrónico entre dos usuarios **es asíncrona**. Es decir, cuando un usuario envía un correo, no tiene la certeza de que el destinatario esté conectado, por lo que el mensaje debe almacenarse para poder leerse más adelante (es un sistema de almacenamiento y reenvío, *store-and-forward*).
 
-- En esta comunicación asíncrona intervienen varios componentes bien diferenciados: **el agente de transferencia de correo (MTA, Mail Transfer Agent), el agente de entrega de correo (MDA, Mail Delivery Agent) y el agente de usuario de correo (MUA, Mail User Agent)**. A ellos se suma **el servidor de acceso al buzón (POP3 o IMAP)**, con el que el usuario consulta sus mensajes.
+- En esta comunicación intervienen varios componentes bien diferenciados:
+    1. El **agente de transferencia de correo** (MTA, *Mail Transfer Agent*).
+    1. El **agente de entrega de correo** (MDA, *Mail Delivery Agent*).
+    1. El **agente de usuario de correo** (MUA, *Mail User Agent*).
+    1. El **servidor de acceso al buzón** (POP3 o IMAP), con el que se consultan los mensajes.
 
-- **Los agentes de transferencia de correo (MTA)** utilizan **el protocolo simple de transferencia de correo (SMTP, Simple Mail Transfer Protocol)** para comunicarse con otros MTA y para recibir los mensajes de los clientes de correo. Se los conoce habitualmente como «servidores de correo», ya que se encargan de recibir el correo y de hacerlo llegar a donde corresponda.
+- **Los agentes de transferencia de correo (MTA)** utilizan el **protocolo simple de transferencia de correo (SMTP, *Simple Mail Transfer Protocol*)** para comunicarse con otros MTA y para recibir los mensajes de los clientes de correo. Se los conoce habitualmente como **servidores de correo**, ya que se encargan de recibir el correo y de hacerlo llegar a donde corresponda.
 
-- **Los agentes de entrega de correo (MDA)** son los encargados de depositar los mensajes recibidos por el MTA en el buzón del usuario destinatario (por ejemplo, Dovecot LDA o procmail), y pueden aplicar filtros, reglas o análisis antispam. Los protocolos POP3 e IMAP no son agentes MDA: son protocolos de acceso al buzón, que permiten a los clientes de correo recoger los mensajes almacenados en un servidor remoto. Los servidores que los implementan (como Dovecot o Cyrus) a veces se denominan «servidores de recogida de correo».
+- **Los agentes de entrega de correo (MDA)** son los encargados de depositar en el buzón del usuario destinatario los mensajes recibidos por el MTA (p. ej., Dovecot LDA o procmail), y pueden aplicar filtros o reglas, incluidos los antispam. El MTA puede entregarles los mensajes ejecutándolos directamente o mediante **LMTP (*Local Mail Transfer Protocol*)**, un protocolo derivado de SMTP y pensado para la entrega final.
 
-- **Por último, los agentes de usuario de correo (MUA)** son los programas que el usuario emplea para leer el correo entrante y para redactar y enviar mensajes. Para enviar, el MUA se comunica con el MTA mediante SMTP (en el puerto de envío o submission, con autenticación y cifrado) y, para recibir, mediante IMAP o POP3. Estos programas, llamados clientes de correo, ofrecen una interfaz que facilita la redacción, la recepción y el envío de mensajes. Algunos ejemplos actuales son Outlook, Thunderbird y Apple Mail, así como las aplicaciones móviles y los clientes web (webmail) como Gmail o Outlook.com. Clientes más antiguos, como Pegasus o Eudora, han caído en desuso.
+- **Los agentes de usuario de correo (MUA)**, también llamados clientes de correo, son los programas que se emplean para leer, redactar y enviar mensajes. Para enviar, el MUA se comunica con el MTA mediante SMTP (por el puerto de envío o *submission*, con autenticación y cifrado) y, para recibir, se comunica con el servidor de acceso al buzón mediante IMAP o POP3.
+
+- Por último **el servidor de acceso al buzón** (protocolos PO3 e IMAP) permite a los usuarios consultar o descargar los mensajes almacenados en un servidor remoto.
 
 ## 5 - Cuentas de correo electrónico
 
 - Las cuentas de correo más populares pertenecen a servicios web de empresas privadas que ofrecen espacio en sus servidores para que cualquiera pueda crear una cuenta y almacenar sus mensajes.
-- Compañías como Microsoft, Google o Yahoo, y también otras centradas en la privacidad, como Proton, ofrecen almacenamiento y gestionan el envío y la recepción sin coste directo para el usuario. **Financian este servicio principalmente con publicidad y análisis de datos**, con planes de pago que amplían el espacio y las funciones, y con servicios para empresas.
+- Compañías como Microsoft, Google o Yahoo, y también otras centradas en la privacidad, como Proton, ofrecen almacenamiento y gestionan el envío y la recepción sin coste directo para el usuario.
+- **Financian este servicio principalmente con publicidad y análisis de datos**, con planes de pago que amplían el espacio y las funciones, y con servicios para empresas.
 - Esta práctica ha sido muy criticada por motivos de privacidad. Google, por ejemplo, dejó de analizar el contenido de los correos de Gmail para personalizar anuncios en 2017.
 - Otros proveedores aplican políticas distintas, por lo que conviene revisar su **política de privacidad**. En cualquier caso, el objetivo de estas acciones es ofrecer a los anunciantes una segmentación más precisa de los usuarios.
 
@@ -108,7 +111,7 @@ schedule: 233h - 7h/w
 
 1. **Pasos básicos de la instalación**
 
-    1. Elegir el dominio y configurar su DNS: registro MX, y registros SPF, DKIM y DMARC contra la suplantación y el *spam*.
+    1. Elegir un dominio y configurar su DNS: Registro MX, y registros SPF, DKIM y DMARC contra la suplantación y el *spam*.
     1. Instalar y configurar el MTA, y limitar el envío a usuarios autenticados para evitar que se use como relé de *spam*.
     1. Instalar y configurar el servidor IMAP/POP3 y el MDA.
     1. Activar el cifrado TLS y la autenticación en todos los servicios.
@@ -119,7 +122,7 @@ schedule: 233h - 7h/w
 
 ## 7 - Seguridad y vulnerabilidades
 
-- En la transmisión de correo electrónico entre usuarios **no hay ninguna garantía de que se realice con éxito y de forma segura**: puede ocurrir que el destinatario no sea quien pretendíamos, que otros usuarios lean el mensaje antes de que llegue a su destino, que junto con el mensaje viaje algún tipo de software malicioso (virus, *ransomware*, etc.) o que el remitente no sea quien dice ser.
+- En la transmisión de correo electrónico entre usuarios **no hay ninguna garantía de que se realice con éxito y de forma segura**: Puede ocurrir que el destinatario no sea quien pretendíamos, que otros usuarios lean el mensaje antes de que llegue a su destino, que junto con el mensaje viaje algún tipo de software malicioso (virus, *ransomware*, etc.) o que el remitente no sea quien dice ser.
 
 - Para responder a estas necesidades han surgido sistemas que permiten cifrar y descifrar mensajes, crear firmas digitales, etc., de forma rápida, sencilla y segura. Uno de ellos es **PGP** (*Pretty Good Privacy*), que ofrece confidencialidad, autenticación e integridad del correo electrónico. Es independiente del cliente de correo que se utilice, aunque normalmente se integra mediante complementos, y existen versiones para Windows, Linux y macOS. Su estándar abierto, **OpenPGP**, cuenta con implementaciones libres y gratuitas como **GnuPG**. Otra alternativa muy extendida, sobre todo en entornos corporativos, es **S/MIME**, basado en certificados digitales.
 
@@ -155,26 +158,30 @@ schedule: 233h - 7h/w
 
 ### 8.1 - Visión general
 
-- En esta práctica seguiremos un mensaje desde que `alumno@edu.gva.es` lo envía hasta que `serenred@mre.es` lo lee.
+- En esta práctica seguiremos un mensaje desde que el usuario `alumno@edu.gva.es` lo envía hasta que el usuario `serenred@mre.es` lo lee.
 - El escenario de la práctica se instalará con una pila (stack) de **CloudFormation**.
 - La plantilla se puede descargar desde **Aules**.
 - El procedimiento para lanzar una pila se puede consultar [aquí](https://javieregeablasco.github.io/Apuntes/SMX/SMX_2/SX/apuntes/0_Plantillas/) .
 - El escenario se compone de **5 instancias** que representan cada paso visto anteriormente.
 - No hay que configurar nada: se trata de observar (registros, ficheros y protocolos) y explicar lo que ocurre.
-- Todo sucede en una red aislada, así que el correo no sale a Internet.
+- Todo sucede en una red aislada, el correo no sale a Internet lo que nos permite usar dominio conocidos como `edu.gva.es` y `mre.es`.
 
-!!! note "Tabla resumen"
+<!-- !!! note "Tabla resumen"
     |Paso|Instancia|Función|Agente|Protocolo|
     ||||||
     |1|1-cliente-emisor|Redacta y envía el mensaje|MUA|SMTP 587, hacia la instancia 2|
     |2|2-servidor-origen|Servidor de edu.gva.es|MTA|SMTP 25, hacia la instancia 3|
     |3|3-servidor-destino|Servidor de mre.es|MTA|LMTP 24, hacia la instancia 4|
     |4|4-buzon|Guarda el mensaje y da acceso a él|MDA + IMAP/POP3|IMAP 993 y POP3 995|
-    |5|5-cliente-receptor|Lee el correo|MUA|IMAP 993, hacia la instancia 4|
+    |5|5-cliente-receptor|Lee el correo|MUA|IMAP 993, hacia la instancia 4| -->
 
-!!! tip "Recorrido del mensaje"
-    - `alumno@edu.gva.es` → (1) → SMTP 587 → (2) → SMTP 25 → (3) → LMTP 24 → (4) → IMAP 993 → (5) → `serenred@mre.es`.
-    - Observar que el envío es **un empuje** (cada servidor entrega al siguiente) y la lectura es una consulta: el cliente receptor va a buscar el mensaje al buzón.
+![img](./img_7/img-7-4.jpeg){.marco .cien .marginbottom20}
+
+!!! note "Observar que el envío es `un empuje` (cada servidor entrega al siguiente) y la lectura es `una consulta`: el cliente receptor va a buscar el mensaje al buzón."
+
+<!-- - **`alumno@edu.gva.es`** → **Paso 1** → SMTP 587 → **Paso 2** → SMTP 25 → **Paso 3** → LMTP 24 → **Paso 4** → IMAP 993 → **Paso 5** → **`serenred@mre.es`**. -->
+<!-- - `alumno@edu.gva.es` → (1) → SMTP 587 → (2) → SMTP 25 → (3) → LMTP 24 → (4) → IMAP 993 → (5) → `serenred@mre.es`. -->
+<!-- - `alumno@edu.gva.es` :arrow_right: Paso :one: :arrow_right: SMTP 587 :arrow_right: Paso :two: :arrow_right: SMTP 25 :arrow_right: Paso :three: :arrow_right: LMTP 24 :arrow_right: Paso :four: :arrow_right: IMAP 993 :arrow_right: Paso :five: :arrow_right: `serenred@mre.es`. -->
 
 !!! tip "Conceptos clave"
     | Concepto | Descripción |
