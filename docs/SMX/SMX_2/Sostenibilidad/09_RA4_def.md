@@ -100,6 +100,7 @@ schedule: 1h/w
 #### 1.3.3 Las Cuatro fases metodológicas del ACV según ISO 14040/14044
 
 - De acuerdo con la norma ISO 14040, la ejecución de un ACV exige cumplir cuatro fases secuenciales e interrelacionadas:
+
     |Fase del ACV|Definición y objetivos metodológicos|Herramientas y Datos Clave|
     ||||
     |1. Definición del Objetivo y Alcance|Delimita las razones del estudio, la aplicación prevista, el público objetivo y la unidad funcional (unidad de medida base).|Establecimiento de límites del sistema y profundidad del análisis.
