@@ -77,7 +77,7 @@ schedule: 233h - 7h/w
 
 - **Los agentes de transferencia de correo (MTA)** utilizan el **protocolo simple de transferencia de correo (SMTP, *Simple Mail Transfer Protocol*)** para comunicarse con otros MTA y para recibir los mensajes de los clientes de correo. Se los conoce habitualmente como **servidores de correo**, ya que se encargan de recibir el correo y de hacerlo llegar a donde corresponda.
 
-- **Los agentes de entrega de correo (MDA)** son los encargados de depositar en el buzón del usuario destinatario los mensajes recibidos por el MTA (p. ej., Dovecot LDA o procmail), y pueden aplicar filtros o reglas, incluidos los antispam. El MTA puede entregarles los mensajes ejecutándolos directamente o mediante **LMTP (*Local Mail Transfer Protocol*)**, un protocolo derivado de SMTP y pensado para la entrega final.
+- **Los agentes de entrega de correo (MDA)** depositan en el buzón del destinatario los mensajes recibidos por el MTA (p. ej., Dovecot o procmail) y pueden aplicar filtros o reglas, como clasificar el spam. El MTA puede entregarles los mensajes ejecutándolos directamente (como Dovecot LDA) o mediante LMTP (Local Mail Transfer Protocol), un protocolo derivado de SMTP y pensado para la entrega final (como Dovecot LMTP).
 
 - **Los agentes de usuario de correo (MUA)**, también llamados clientes de correo, son los programas que se emplean para leer, redactar y enviar mensajes. Para enviar, el MUA se comunica con el MTA mediante SMTP (por el puerto de envío o *submission*, con autenticación y cifrado) y, para recibir, se comunica con el servidor de acceso al buzón mediante IMAP o POP3.
 
@@ -164,7 +164,7 @@ schedule: 233h - 7h/w
 - El procedimiento para lanzar una pila se puede consultar [aquí](https://javieregeablasco.github.io/Apuntes/SMX/SMX_2/SX/apuntes/0_Plantillas/) .
 - El escenario se compone de **5 instancias** que representan cada paso visto anteriormente.
 - No hay que configurar nada: se trata de observar (registros, ficheros y protocolos) y explicar lo que ocurre.
-- Todo sucede en una red aislada, el correo no sale a Internet lo que nos permite usar dominio conocidos como `edu.gva.es` y `mre.es`.
+- Todo sucede en una red aislada, el correo no sale a Internet lo que nos permite usar dominios conocidos como `edu.gva.es` y `mre.es`.
 
 <!-- !!! note "Tabla resumen"
     |Paso|Instancia|Función|Agente|Protocolo|
@@ -177,13 +177,13 @@ schedule: 233h - 7h/w
 
 ![img](./img_7/img-7-4.jpeg){.marco .cien .marginbottom20}
 
-!!! note "Observar que el envío es `un empuje` (cada servidor entrega al siguiente) y la lectura es `una consulta`: el cliente receptor va a buscar el mensaje al buzón."
+!!! note "Observar que el envío es un `empuje` (cada servidor entrega al siguiente) y la lectura es una `consulta`: el cliente receptor va a buscar el mensaje al buzón."
 
 <!-- - **`alumno@edu.gva.es`** → **Paso 1** → SMTP 587 → **Paso 2** → SMTP 25 → **Paso 3** → LMTP 24 → **Paso 4** → IMAP 993 → **Paso 5** → **`serenred@mre.es`**. -->
 <!-- - `alumno@edu.gva.es` → (1) → SMTP 587 → (2) → SMTP 25 → (3) → LMTP 24 → (4) → IMAP 993 → (5) → `serenred@mre.es`. -->
 <!-- - `alumno@edu.gva.es` :arrow_right: Paso :one: :arrow_right: SMTP 587 :arrow_right: Paso :two: :arrow_right: SMTP 25 :arrow_right: Paso :three: :arrow_right: LMTP 24 :arrow_right: Paso :four: :arrow_right: IMAP 993 :arrow_right: Paso :five: :arrow_right: `serenred@mre.es`. -->
 
-!!! tip "Conceptos clave"
+<!-- !!! tip "Conceptos clave"
     | Concepto | Descripción |
     |----------|-------------|
     | MUA      | Agente de usuario: el cliente de correo que escribe y lee mensajes |
@@ -196,7 +196,22 @@ schedule: 233h - 7h/w
     | IMAP y POP3 | Protocolos de acceso al buzón; IMAP mantiene los mensajes en el servidor|
     | Maildir | Formato de buzón: un fichero por mensaje, en las carpetas new, cur y tmp |
     | Identificador de cola | Número que Postfix da al mensaje en cada servidor; cambia en cada salto |
-    | Message-ID | Identificador del mensaje; es el mismo en todos los servidores |
+    | Message-ID | Identificador del mensaje; es el mismo en todos los servidores | -->
+
+!!! tip "Conceptos clave"
+    | Concepto |Puerto| Descripción |
+    |----------|:-:|------|
+    | MUA      | |**Agente de usuario**:<br>• El cliente de correo que escribe y lee mensajes |
+    | MTA      | |**Agente de transferencia**:<br>• El servidor que recibe y reenvía mensajes (Postfix) |
+    | MDA      | |**Agente de entrega**:<br>• Deposita el mensaje en el buzón (aquí, Dovecot por LMTP) |
+    | Registro MX || **Registro del DNS**:<br>• Indica qué servidor recibe el correo de un dominio |
+    | SMTP|25| Transferencia entre servidores, **sin autenticar a los usuarios** |
+    | Submission|587| Envío de los usuarios a su servidor, **con TLS y autenticación obligatorios** |
+    | LMTP|24| Variante de SMTP para entregar un mensaje en un buzón |
+    | IMAP y POP3 || **Protocolos de acceso al buzón**<br>• IMAP mantiene los mensajes en el servidor|
+    | Maildir || **Formato de buzón**:<br>• Un fichero por mensaje, en las carpetas new, cur y tmp |
+    | Identificador de cola || **Número que Postfix da al mensaje en cada servidor**:<br>• Cambia en cada salto |
+    | Message-ID || **Identificador del mensaje**:<br>• Es el mismo en todos los servidores |
 
 ### 8.2 Desarrollo de la práctica
 
@@ -227,21 +242,21 @@ schedule: 233h - 7h/w
       ```
 
     !!! note "Qué observar"
-        - Después de ejecutar el script buscaremos:
+        - Después de ejecutar el script buscaremos:  
         :one: `->` es lo que envía el cliente y `<-` lo que responde el servidor.  
         :two: **EHLO**: el cliente se presenta y el servidor lista sus capacidades.  
         :three: **STARTTLS**: la conexión pasa a ir cifrada.  
         :four: **AUTH LOGIN** y la respuesta 235 ... Authentication successful.  
         :five: **MAIL FROM** (remitente), RCPT TO (destinatario) y DATA (el mensaje).  
-        :six: La línea final 250 2.0.0 Ok: queued as `XXXXXXXX`: el servidor ha aceptado el mensaje y lo ha puesto en cola. **Anotar ese identificador** ya que lo necesitaremos en los siguientes pasos.
+        :six: La línea final 250 2.0.0 Ok: queued as `XXXXXXXX`: el servidor ha aceptado el mensaje y lo ha puesto en cola. ==**Anotar ese identificador**== ya que lo necesitaremos en los siguientes pasos.
 
 !!! tip "Tareas a realizar"
 
     !!! abstract "Entender el protocolo:"
         1. **Observar la conversación** entre cliente y servidor, y anotar el identificador de cola que devuelve el servidor.
-        1. **Quitar** `--tls`: → **Observar y documentar** qué ocurre entonces.
-        1. **Quitar** las tres opciones `--auth...`: → **Observar y documentar** qué ocurre entonces.
-        1. **Detener la instancia 2** → **Observar y documentar** qué ocurre entonces.
+        1. ==**Quitar** `--tls`==: → **Observar y documentar** qué ocurre entonces.
+        1. ==**Quitar** las tres opciones `--auth...`==: → **Observar y documentar** qué ocurre entonces.==
+        1. ==**Detener la instancia 2 ejecutando `sudo systemctl stop postfix`**== → **Observar y documentar** qué ocurre entonces.
     
     !!! abstract "Modificar el script de la siguiente manera"
         !!! info "Prueba 1"
@@ -254,7 +269,9 @@ schedule: 233h - 7h/w
                   --header "Subject: Prueba de la practica" \
                   --body "Hola, este es un mensaje de prueba."
             ```               
-            - ==Pregunta a responder== ¿Qué diferencia hay entre `MAIL FROM` y la cabecera `From` del mensaje? Comparar con el log anterior.
+            
+            !!! question "Pregunta a responder"
+                ==¿Qué diferencia hay entre `MAIL FROM` y la cabecera `From` del mensaje?== Comparar con el log anterior.
 
         !!! info "Prueba 2"
             ```ini
@@ -265,13 +282,15 @@ schedule: 233h - 7h/w
                   --header "From: Sistemas <bulkmail@edu.gva.es>" \
                   --header "Subject: Prueba de la practica" \
                   --body "Hola, este es un mensaje de prueba."
-            ```               
-            - ==Pregunta a responder== ¿El correo se ha enviado correctamente?
-            - ==Pregunta a responder== ¿Qué mecanismo usa el servidor `MTA` para aceptar el correo?
+            ```            
 
-    !!! question "Preguntas a responder"
+            !!! question "Pregunta a responder"
+                - ==¿El correo se ha enviado correctamente?==
+                - ==¿Qué mecanismo usa el servidor `MTA` para aceptar el correo?==
+
+<!-- !!! question "Preguntas a responder"
         1. ¿Qué significa que el mensaje esté «en cola»? ¿Ha llegado ya al destinatario?
-        1. ¿Por qué el cliente se conecta a mail.edu.gva.es y no a mre.es?
+        1. ¿Por qué el cliente se conecta a mail.edu.gva.es y no a mre.es? -->
 
 #### 8.2.2 Paso 2 - El servidor de origen (instancia 2)
 
