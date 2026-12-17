@@ -16,17 +16,18 @@ schedule: 233h - 7h/w
 
 | **Resultados de aprendizaje de la unidad didáctica:**|
 ||
-| **RA5. Gestiona servidores web identificando requerimientos de utilización y aplicando criterios de configuración.**|
+|**RA7. Despliega redes inalámbricas seguras justificando la configuración elegida y describiendo los procedimientos de implantación.**|
 
+|-|
 |**Criterios de evaluación de la unidad didáctica:**|
 ||
-|a) Se han descrito los diferentes protocolos que intervienen en el envío y recogida del correo electrónico.|
-|**b) Se ha instalado un servidor de correo electrónico.**|
-|**c) Se han creado cuentas de usuario y verificado el acceso de las mismas.**|
-|**d) Se han definido alias para las cuentas de correo.**|
-|e) Se han aplicado métodos para impedir usos indebidos del servidor de correo electrónico.|
-|f) Se han instalado servicios para permitir la recogida remota del correo existente en los buzones de usuario.|
-|g) Se han usado clientes de correo electrónico para enviar y recibir correo.|
+|**a)** Se ha instalado un punto de acceso inalámbrico dentro de una red local.|
+|**b) Se han reconocido los protocolos, modos de funcionamiento y principales parámetros de configuración del punto de acceso.**|
+|**c)** Se ha seleccionado la configuración más idónea sobre distintos escenarios de prueba.|
+|**d)** Se ha establecido un mecanismo adecuado de seguridad para las comunicaciones inalámbricas.|
+|**e)** Se han usado diversos tipos de dispositivos y adaptadores inalámbricos para comprobar la cobertura.|
+|**f)** Se ha instalado un encaminador inalámbrico con conexión a red pública y servicios inalámbricos de red local.|
+|**g)** Se ha configurado y probado el encaminador desde los ordenadores de la red local.|
 
 !!! warning "Nota:"
     Los criterios de evaluación en negrita será evaluados durante la FCT.
