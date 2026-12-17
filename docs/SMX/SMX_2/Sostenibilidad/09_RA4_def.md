@@ -157,7 +157,7 @@ schedule: 1h/w
 
 ### 1.5 Actividades
 
-!!! exercise "Actividad 1 - Auditoría de ecodiseño de un producto cotidiano
+!!! exercise "Actividad 1 - Auditoría de ecodiseño de un producto cotidiano"
     - **Seleccionar un objeto físico cotidiano** (pequeño electrodoméstico, calzado o envase).
     - Imaginar el desensamblaje de sus partes y rellenar una ficha técnica indicando:
         1. Número de materiales distintos
