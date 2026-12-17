@@ -175,4 +175,4 @@ schedule: 1h/w
 
 ## 2 - Mapa mental de la unidad didáctica
 
-![imagen](./img_6/img-6-2.png){ width="100%" }
+![imagen](./img_7/img-7-5.png){ width="100%" }
