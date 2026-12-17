@@ -31,6 +31,22 @@ schedule: 233h - 7h/w
 !!! warning "Nota:"
     Los criterios de evaluación en negrita será evaluados durante la FCT.
 
+| **Resultados de aprendizaje de la unidad didáctica:**|
+||
+|RA8. Establece el acceso desde redes locales a redes públicas identificando posibles escenarios y aplicando software específico.|
+|-|-|
+|**a)** Se ha instalado y configurado el hardware de un sistema con acceso a una red privada local y a una red pública.|
+|**b) Se ha instalado una aplicación que actúe de pasarela entre la red privada local y la red pública.**|
+|**c)** Se han reconocido y diferenciado las principales características y posibilidades de la aplicación seleccionada.|
+|**d)** Se han configurado los sistemas de la red privada local para acceder a la red pública a través de la pasarela.|
+|**e)** Se han establecido los procedimientos de control de acceso para asegurar el tráfico que se transmite a través de la pasarela.|
+|**f)** Se han implementado mecanismos para acelerar las comunicaciones entre la red privada local y la pública.|
+|**g)** Se han identificado los posibles escenarios de aplicación de este tipo de mecanismos.|
+|**h)** Se ha establecido un mecanismo que permita reenviar tráfico de red entre dos o más interfaces de un mismo sistema.|
+|**i)** Se ha comprobado el acceso a una red determinada desde los sistemas conectados a otra red distinta.|
+|**j)** Se ha implantado y verificado la configuración para acceder desde una red pública a un servicio localizado en una máquina de una red privada local.|
+
+
 ## 1 - Un poco de historia
 
 servicios web
