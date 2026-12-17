@@ -20,13 +20,15 @@ schedule: 233h - 7h/w
 
 |**Criterios de evaluación de la unidad didáctica:**|
 ||
-|a) Se han descrito los diferentes protocolos que intervienen en el envío y recogida del correo electrónico.|
-|**b) Se ha instalado un servidor de correo electrónico.**|
-|**c) Se han creado cuentas de usuario y verificado el acceso de las mismas.**|
-|**d) Se han definido alias para las cuentas de correo.**|
-|e) Se han aplicado métodos para impedir usos indebidos del servidor de correo electrónico.|
-|f) Se han instalado servicios para permitir la recogida remota del correo existente en los buzones de usuario.|
-|g) Se han usado clientes de correo electrónico para enviar y recibir correo.|
+|**a)** Se han descrito los fundamentos y protocolos en los que se basa el funcionamiento de un servidor web.|
+|**b)** Se ha instalado un servidor web.|
+|**c) Se han creado sitios virtuales.**|
+|**d)** Se han verificado las posibilidades existentes para discriminar el sitio destino del tráfico entrante al servidor.|
+|**e)** Se ha configurado la seguridad del servidor.|
+|**f) Se ha comprobando el acceso de los usuarios al servidor.**|
+|**g)** Se ha diferenciado y probado la ejecución de código en el servidor y en el cliente.|
+|**h)** Se han instalado módulos sobre el servidor.|
+|**i)** Se han establecido mecanismos para asegurar las comunicaciones entre el cliente y el servidor.|
 
 !!! warning "Nota:"
     Los criterios de evaluación en negrita será evaluados durante la FCT.
