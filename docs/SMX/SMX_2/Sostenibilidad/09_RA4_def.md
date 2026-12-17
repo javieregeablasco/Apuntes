@@ -165,11 +165,11 @@ schedule: 1h/w
         1. **Presencia de sustancias marcadas**
     - Proponer tres modificaciones concretas de ecodiseño para facilitar su reparación o reciclado.
 
-!!! exercise "Actividad 2: Modelización de inventario y diagrama de ACV"
+!!! exercise "Actividad 2 - Modelización de inventario y diagrama de ACV"
     - Dibujar el mapa de flujo de las 5 etapas del ciclo de vida de un producto a elegir (p. ej., una botella de agua de PET vs. una cantimplora de aluminio).
     - Cuantificar cualitativamente las entradas (recursos y energía) y salidas (emisiones y residuos) en un diagrama de inventario e identificarán la fase donde se sitúa el punto crítico ambiental.
 
-!!! exercise "Actividad 3: Rediseño sostenible de un proceso de fabricación"
+!!! exercise "Actividad 3 - Rediseño sostenible de un proceso de fabricación"
     - A partir de la descripción del proceso fabril de una línea de pintado o mecanizado industrial con altas emisiones, identificar tres ineficiencias de producción y proponer medidas concretas de sustitución de sustancias nocivas, recuperación de energía y reutilización de subproductos.
 
 <!-- https://raul-profesor.github.io/ -->
