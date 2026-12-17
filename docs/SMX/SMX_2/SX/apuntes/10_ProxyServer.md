@@ -16,25 +16,10 @@ schedule: 233h - 7h/w
 
 | **Resultados de aprendizaje de la unidad didáctica:**|
 ||
-| **RA5. Gestiona servidores web identificando requerimientos de utilización y aplicando criterios de configuración.**|
+|**RA8. Establece el acceso desde redes locales a redes públicas identificando posibles escenarios y aplicando software específico.**|
 
 |**Criterios de evaluación de la unidad didáctica:**|
-||
-|a) Se han descrito los diferentes protocolos que intervienen en el envío y recogida del correo electrónico.|
-|**b) Se ha instalado un servidor de correo electrónico.**|
-|**c) Se han creado cuentas de usuario y verificado el acceso de las mismas.**|
-|**d) Se han definido alias para las cuentas de correo.**|
-|e) Se han aplicado métodos para impedir usos indebidos del servidor de correo electrónico.|
-|f) Se han instalado servicios para permitir la recogida remota del correo existente en los buzones de usuario.|
-|g) Se han usado clientes de correo electrónico para enviar y recibir correo.|
-
-!!! warning "Nota:"
-    Los criterios de evaluación en negrita será evaluados durante la FCT.
-
-| **Resultados de aprendizaje de la unidad didáctica:**|
-||
-|RA8. Establece el acceso desde redes locales a redes públicas identificando posibles escenarios y aplicando software específico.|
-|-|-|
+|-|
 |**a)** Se ha instalado y configurado el hardware de un sistema con acceso a una red privada local y a una red pública.|
 |**b) Se ha instalado una aplicación que actúe de pasarela entre la red privada local y la red pública.**|
 |**c)** Se han reconocido y diferenciado las principales características y posibilidades de la aplicación seleccionada.|
@@ -46,9 +31,11 @@ schedule: 233h - 7h/w
 |**i)** Se ha comprobado el acceso a una red determinada desde los sistemas conectados a otra red distinta.|
 |**j)** Se ha implantado y verificado la configuración para acceder desde una red pública a un servicio localizado en una máquina de una red privada local.|
 
+!!! warning "Nota:"
+    Los criterios de evaluación en negrita será evaluados durante la FCT.
+
+https://chatgpt.com/c/6b240d99-221c-83ed-b0c0-01aa50ff0557
 
 ## 1 - Un poco de historia
 
 servicios web
-
-https://www.youtube.com/watch?v=s6n5Izpw1OI
