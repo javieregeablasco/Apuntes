@@ -2263,7 +2263,8 @@ FTP envía usuario, contraseña y datos **sin cifrar**: cualquiera que capture e
 
 1. Añadimos las directivas de TLS a `/etc/vsftpd.conf`:
 
-       ```ini
+       ```bash
+       sudo tee /etc/vsftpd.conf > /dev/null <<'EOF'
        # Activar TLS
        ssl_enable=YES
        rsa_cert_file=/etc/ssl/certs/vsftpd.crt
@@ -2278,6 +2279,7 @@ FTP envía usuario, contraseña y datos **sin cifrar**: cualquiera que capture e
        ssl_ciphers=HIGH
        # Compatibilidad con clientes como FileZilla o WinSCP
        require_ssl_reuse=NO
+       EOF
        ```
 
     !!! note "Donde"
