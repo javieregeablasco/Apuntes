@@ -2097,7 +2097,8 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
        sudo sed -i -e '/^chroot_local_user=/d' -e '/^local_root=/d' -e '/^user_sub_token=/d' -e '/^local_umask=/d' /etc/vsftpd.conf
        ```
 
-       ```ini
+       ```bash
+       sudo tee -a /etc/vsftpd.conf > /dev/null << 'EOF'
        # Enjaular a todos los usuarios locales
        chroot_local_user=YES
        # Sustituir $USER por el nombre del usuario que inicia sesión
