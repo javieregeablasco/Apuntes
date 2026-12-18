@@ -2608,3 +2608,11 @@ FTP envía usuario, contraseña y datos **sin cifrar**: cualquiera que capture e
        Get-Website
        Get-Service ftpsvc
        ```
+
+1. Eliminar servicios de prácticas anteriores
+       ```powershell
+       Import-Module WebAdministration
+       # Si Stop-Website falla ir directamente a Remove-WebSite
+       Stop-WebSite -Name "MiSitioFTP"
+       Remove-WebSite -Name "MiSitioFTP"
+       ```
