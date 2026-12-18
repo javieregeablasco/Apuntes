@@ -1531,7 +1531,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
        xferlog_file=/var/log/vsftpd.log
        log_ftp_protocol=YES -->
 
-    !!! note "Eplicación de las directrices"
+    !!! note "Explicación de las directrices"
         - `anonymous_enable=NO` desactiva el acceso anónimo y `local_enable=YES` permite entrar con cuentas locales.
         - `write_enable=YES` permite escribir (subir, borrar, crear carpetas).
         - `chroot_local_user=NO` no enjaula a los usuarios: entran en `local_root`, pero pueden salir de esa carpeta con `cd ..` y recorrer el resto del sistema donde los permisos lo permitan.
