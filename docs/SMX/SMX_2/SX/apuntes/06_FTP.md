@@ -2398,3 +2398,28 @@ stancia Ubuntu Server 26.06 LTS
        sudo ufw allow 21/tcp
        sudo ufw allow 50000:50100/tcp
        ```
+
+1. Definir las reglas de firewall para el servicio FTP.
+
+       ```bash
+       # Abrir el puerto de control 21
+       sudo ufw allow 21/tcp
+       # Abrir el rango pasivo
+       sudo ufw allow 50000:50100/tcp
+       # Comprobar las reglas
+       sudo ufw status
+       ```
+
+1. Eliminar el grupo y el usuario de prácticas anteriores y crear uno nuevo:
+
+       ```bash
+       # Eliminar restos de la práctica anterior (ignorar errores si no existen)
+       sudo userdel -r alumno_SMX2
+       sudo groupdel FTPUsuarios
+
+       # Crear el grupo y el usuario
+       sudo groupadd FTPUsuarios
+       sudo useradd -M -d /srv/FTP_Usuarios_SMX2/documentos -s /usr/sbin/nologin -G FTPUsuarios alumno_SMX2
+       sudo passwd alumno_SMX2
+       grep -qx "/usr/sbin/nologin" /etc/shells || echo "/usr/sbin/nologin" | sudo tee -a /etc/shells       
+       ```
