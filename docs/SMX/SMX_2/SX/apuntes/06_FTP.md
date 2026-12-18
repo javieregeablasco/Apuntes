@@ -919,7 +919,6 @@ Antes de configurar los servicios en la máquina, debemos configurar el **Securi
 
 - Previamente crearemos un usuario y su contraseña con los siguientes comandos.
 - Luego crearemos una carpeta raíz, que es la que se publicará por FTP.
-
         ```bash
         # Crear el usuario (pedirá la contraseña de forma interactiva)
         sudo adduser usuario
