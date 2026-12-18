@@ -2492,11 +2492,13 @@ stancia Ubuntu Server 26.06 LTS
        ```
 
 1. Eliminar y actualizar directivas del archivo de configuración `/etc/vsfpd.conf`
-
+    1. Eliminar directiva `anonymous_enable=NO`
+    
        ```bash
        sudo sed -i '/^anonymous_enable=/d' /etc/vsftpd.conf
        ```
 
+    1. Definir directivas para el acceso anonimo
        ```bash
        sudo tee -a /etc/vsftpd.conf > /dev/null << 'EOF'
        # Activa el acceso anónimo
