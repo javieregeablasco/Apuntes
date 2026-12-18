@@ -1390,7 +1390,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
        grep -qx "/usr/sbin/nologin" /etc/shells || echo "/usr/sbin/nologin" | sudo tee -a /etc/shells
        ```
 
-    !!! note "Eplicación de los comandos"
+    !!! note "Explicación de los comandos"
         - `userdel -r` y `groupdel` eliminan el usuario (con su carpeta personal) y el grupo anteriores.
         - `FTPUsuarios` es el grupo al que se asignan los permisos.
         - `alumno_SMX2` es el usuario que se añade al grupo.
@@ -1439,13 +1439,18 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 1. Empezamos por la **capa del sistema de ficheros**: creamos la carpeta del servicio y concedemos permisos al grupo.
 
        ```bash
-       # Carpeta contenedora (equivale a C:\FTP_Usuarios_SMX2): propiedad de root
+       # Crea la carpeta contenedora y la subcarpeta de documentos (equivale a C:\FTP_Usuarios_SMX2\documentos).
+       # La opción -p crea también las carpetas intermedias si no existen.
        sudo mkdir -p /srv/FTP_Usuarios_SMX2/documentos
+
+       # Carpeta contenedora: propiedad de root y de su grupo root.
        sudo chown root:root /srv/FTP_Usuarios_SMX2
+       # Permisos 755: root puede leer, escribir y entrar; el resto (incluido el grupo FTPUsuarios) solo puede leer y entrar, sin escribir.
        sudo chmod 755 /srv/FTP_Usuarios_SMX2
 
-       # Raíz del sitio FTP: el grupo FTPUsuarios puede leer y escribir
+       # Carpeta documentos (raíz de los usuarios locales): propiedad de root, con el grupo FTPUsuarios como grupo propietario.
        sudo chown root:FTPUsuarios /srv/FTP_Usuarios_SMX2/documentos
+       # Permisos 775: root y el grupo FTPUsuarios pueden leer, escribir y entrar; el resto solo puede leer y entrar.
        sudo chmod 775 /srv/FTP_Usuarios_SMX2/documentos
        ```
 
