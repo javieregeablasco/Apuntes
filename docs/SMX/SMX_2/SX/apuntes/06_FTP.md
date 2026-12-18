@@ -2530,8 +2530,16 @@ stancia Ubuntu Server 26.06 LTS
 
     1. Carpeta `/srv/FTP_Usuarios/documentos/`
            ```bash
-           sudo nano /srv/FTP_Usuarios/documentos/documento1.txt
+           sudo nano /srv/FTP_Usuarios_SMX2/documentos/documento1.txt
            ```
+           ```bash
+           sudo nano /srv/FTP_Usuarios_SMX2/documentos/documento2.txt
+           ```
+           ```bash
+           sudo mkdir /srv/FTP_Usuarios_SMX2/documentos/carpeta_usuario
+           ```
+           
+
 
 
 
