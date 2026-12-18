@@ -2746,15 +2746,15 @@ FTP envía usuario, contraseña y datos **sin cifrar**: cualquiera que capture e
 
     1. Carpeta `/srv/FTP_Usuarios_SMX2/Anonimous/carpeta_anonima`
            ```bash
-           sudo mkdir /srv/FTP_Usuarios_SMX2/Anonimous/carpeta_anonima
+           sudo mkdir /srv/FTP_Usuarios_SMX2/Anonimous/Public/carpeta_anonima
            ```
 
     1. Archivos  `anonimo1.txt` y `anonimo2.txt`
            ```bash
-           sudo nano /srv/FTP_Usuarios_SMX2/Anonimous/anonimo1.txt
+           sudo nano /srv/FTP_Usuarios_SMX2/Anonimous/Public/anonimo1.txt
            ```
            ```bash
-           sudo nano /srv/FTP_Usuarios_SMX2/Anonimous/anonimo2.txt
+           sudo nano /srv/FTP_Usuarios_SMX2/Anonimous/Public/anonimo2.txt
            ```
 
 1. Reiniciar el servicio para aplicar los cambios
