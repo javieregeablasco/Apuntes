@@ -2498,6 +2498,7 @@ stancia Ubuntu Server 26.06 LTS
        ```
 
        ```bash
+       sudo tee -a /etc/vsftpd.conf > /dev/null << 'EOF'
        # Activa el acceso anónimo
        anonymous_enable=YES
        # Carpeta a la que accede el anónimo
@@ -2512,6 +2513,7 @@ stancia Ubuntu Server 26.06 LTS
        anon_other_write_enable=NO
        # Límite de 50 KB/s (51200 bytes/s, ver apartado 5.5)
        anon_max_rate=51200
+       EOF
        ```
 
 1. Al usar lista blanca de usuarios (userlist_deny=NO), hay que añadir las identidades del anónimo a `/etc/vsftpd.userlist`. Sin esto, vsftpd rechazará el login anónimo.
