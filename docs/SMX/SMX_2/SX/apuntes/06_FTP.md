@@ -2013,6 +2013,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 
 1. Estructura final de carpetas:
 
+    - Acordaros de crear archivos y carpetas en los directorios que se enuncian aquí abajo para visualizar el correcto funcionamiwento del servicio.
     - `C:\FTP_Usuarios_SMX2\documentos\LocalUser\alumno_SMX2`: carpeta de entrada del usuario `alumno_SMX2`.
     - `C:\FTP_Usuarios_SMX2\documentos\LocalUser\Public`: carpeta de entrada del anónimo.
     - `C:\FTP_Usuarios_SMX2\grupo`: carpeta compartida por todos los miembros del grupo.
