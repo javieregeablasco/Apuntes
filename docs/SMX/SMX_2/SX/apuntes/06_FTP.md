@@ -2514,3 +2514,9 @@ stancia Ubuntu Server 26.06 LTS
        anon_max_rate=51200
        ```
 
+1. Al usar lista blanca de usuarios (userlist_deny=NO), hay que añadir las identidades del anónimo a `/etc/vsftpd.userlist`. Sin esto, vsftpd rechazará el login anónimo.
+
+       ```bash
+       echo -e "anonymous\nftp" | sudo tee -a /etc/vsftpd.userlist
+       cat /etc/vsftpd.userlist
+       ```
