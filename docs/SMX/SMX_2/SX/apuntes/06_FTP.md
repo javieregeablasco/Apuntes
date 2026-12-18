@@ -2498,7 +2498,7 @@ stancia Ubuntu Server 26.06 LTS
            sudo sed -i '/^anonymous_enable=/d' /etc/vsftpd.conf
            ```
 
-    1. Definir directivas para el acceso anonimo
+    1. Definir directivas para el acceso anónimo
 
            ```bash
            sudo tee -a /etc/vsftpd.conf > /dev/null << 'EOF'
@@ -2525,3 +2525,14 @@ stancia Ubuntu Server 26.06 LTS
        echo -e "anonymous\nftp" | sudo tee -a /etc/vsftpd.userlist
        cat /etc/vsftpd.userlist
        ```
+
+1. Para comprobar que todo funciona correctamente crearemos archivos y carpetas de la siguiente manera.
+
+    1. Carpeta `/srv/FTP_Usuarios/documentos/`
+           ```bash
+           sudo nano /srv/FTP_Usuarios/documentos/documento1.txt
+           ```
+
+
+
+    Dentro de Al usar lista blanca de usuarios (userlist_deny=NO), hay que añadir las identidades del anónimo a `/etc/vsftpd.userlist`. Sin esto, vsftpd rechazará el login anónimo.
