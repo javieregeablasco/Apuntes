@@ -2471,4 +2471,46 @@ stancia Ubuntu Server 26.06 LTS
        sudo systemctl restart vsftpd
        ```
 
+1. Creación del grupo de carpeta para el acceso anónimo
+
+       ```bash
+       # Carpeta pública (equivale a C:\FTP_Usuarios_SMX2\Anonimous\Public)
+       sudo mkdir -p /srv/FTP_Usuarios_SMX2/Anonimous/Public
+
+       # Carpetas contenedoras: propiedad de root, sin escritura para otros
+       sudo chown root:root /srv/FTP_Usuarios_SMX2 /srv/FTP_Usuarios_SMX2/Anonimous
+       sudo chmod 755 /srv/FTP_Usuarios_SMX2 /srv/FTP_Usuarios_SMX2/Anonimous
+       
+       # documentos: el grupo FTPUsuarios lee y escribe
+       # el resto solo lee 
+       sudo chown root:FTPUsuarios /srv/FTP_Usuarios_SMX2/documentos
+       sudo chmod 775 /srv/FTP_Usuarios_SMX2/documentos
+       
+       # Public: solo lectura para el anónimo (equivale a IUSR con R)
+       sudo chown root:root /srv/FTP_Usuarios_SMX2/Anonimous/Public
+       sudo chmod 755 /srv/FTP_Usuarios_SMX2/Anonimous/Public
+       ```
+
+1. Eliminar y actualizar directivas del archivo de configuración `/etc/vsfpd.conf`
+
+       ```bash
+       sudo sed -i '/^anonymous_enable=/d' /etc/vsftpd.conf
+       ```
+
+       ```bash
+       # Activa el acceso anónimo
+       anonymous_enable=YES
+       # Carpeta a la que accede el anónimo
+       anon_root=/srv/FTP_Usuarios_SMX2/Anonimous/Public
+       # No pedir contraseña (opcional)
+       no_anon_password=YES
+       # NO permitir subir ficheros
+       anon_upload_enable=NO
+       # NO permitir crear carpetas
+       anon_mkdir_write_enable=NO
+       # NO permitir borrar ni renombrar
+       anon_other_write_enable=NO
+       # Límite de 50 KB/s (51200 bytes/s, ver apartado 5.5)
+       anon_max_rate=51200
+       ```
 
