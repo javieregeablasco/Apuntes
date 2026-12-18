@@ -2136,15 +2136,15 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
     - Antes de nada crearemos varios archivos en las carpetas `/alumno_SMX2`, `/alumno_SMX2/compartida` y `/Anonimous` para evidenciar el enjualado.
         1. Carpeta `/srv/FTP_Usuarios_SMX2/documentos/LocalUser/alumno_SMX/carpeta_usuario`
                ```bash
-               sudo mkdir /srv/FTP_Usuarios_SMX2/documentos/LocalUser/alumno_SMX/carpeta_usuario_SMX2
+               sudo mkdir /srv/FTP_Usuarios_SMX2/documentos/LocalUser/alumno_SMX2/carpeta_usuario_SMX2
                ```
 
         1. Archivos  `usuario1.txt` y `usuario2.txt`
                ```bash
-               sudo nano /srv/FTP_Usuarios_SMX2/documentos/LocalUser/alumno_SMX/usuario1.txt
+               sudo nano /srv/FTP_Usuarios_SMX2/documentos/LocalUser/alumno_SMX2/usuario1.txt
                ```
                ```bash
-               sudo nano /srv/FTP_Usuarios_SMX2/documentos/LocalUser/alumno_SMX/usuario2.txt
+               sudo nano /srv/FTP_Usuarios_SMX2/documentos/LocalUser/alumno_SMX2/usuario2.txt
                ```
 
     - Luego haremos unas pruebas de conexión
