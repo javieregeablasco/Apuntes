@@ -2149,7 +2149,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 
         1. Archivo  `compartido.txt`
                ```bash
-               sudo nano /srv/FTP_Usuarios_SMX2/documentos/LocalUser/alumno_SMX2/compartida/usuario2.txt
+               sudo nano /srv/FTP_Usuarios_SMX2/documentos/LocalUser/alumno_SMX2/compartida/compartido.txt
                ```
 
     - Luego haremos unas pruebas de conexión
