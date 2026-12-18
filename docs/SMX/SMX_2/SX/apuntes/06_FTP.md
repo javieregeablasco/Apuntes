@@ -2528,17 +2528,18 @@ stancia Ubuntu Server 26.06 LTS
 
 1. Para comprobar que todo funciona correctamente crearemos archivos y carpetas de la siguiente manera.
 
-    1. Carpeta `/srv/FTP_Usuarios/documentos/`
+    1. Carpeta `/srv/FTP_Usuarios/documentos/carpeta_usuario`
+           ```bash
+           sudo mkdir /srv/FTP_Usuarios_SMX2/documentos/carpeta_usuario
+           ```
+
+    1. Archivos  `documento1.txt` y `documento1.txt`
            ```bash
            sudo nano /srv/FTP_Usuarios_SMX2/documentos/documento1.txt
            ```
            ```bash
            sudo nano /srv/FTP_Usuarios_SMX2/documentos/documento2.txt
            ```
-           ```bash
-           sudo mkdir /srv/FTP_Usuarios_SMX2/documentos/carpeta_usuario
-           ```
-           
 
 
 
