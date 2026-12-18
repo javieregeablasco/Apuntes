@@ -2107,6 +2107,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
        local_root=/srv/FTP_Usuarios_SMX2/documentos/LocalUser/$USER
        # Los archivos subidos son editables por el grupo
        local_umask=002
+       EOF
        ```
 
     !!! note "Donde"
