@@ -37,4 +37,18 @@ schedule: 233h - 7h/w
 
 servicios web
 
-https://www.youtube.com/watch?v=s6n5Izpw1OI
+<!-- https://www.youtube.com/watch?v=s6n5Izpw1OI
+
+https://claude.ai/chat/dffbeaea-79ff-3a4a-8f88-8f1251a4f1c2 
+
+https://www.youtube.com/watch?v=UFSaK7Pv-aA
+
+Sesión	Contenido
+1 (2 h)	Introducción mínima a AWS: región, instancia EC2, par de claves, grupo de seguridad (puertos 22/80/443) y conexión por SSH. Lanzar una Ubuntu e instalar Apache.
+2 (2 h)	Estructura de Apache, logs y systemctl. Ver la página desde el navegador con la IP pública.
+3 (2 h)	Virtual hosts. Sin dominio propio, cada alumno apunta nombres falsos a la IP pública con su /etc/hosts.
+4 (2 h)	Control de acceso, htpasswd y .htaccess.
+5 (2 h)	HTTPS con certificado autofirmado y redirección.
+6 (2 h)	Práctica integrada con documentación.
+7 (2 h)	Repaso, evaluación y cierre con la mención a Nginx.
+-->

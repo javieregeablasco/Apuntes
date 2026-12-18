@@ -1373,7 +1373,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
         ==Realizar captura de pantalla==
         ![img](./img_6/img-6-44.png)
 
-#### 5.2.2 Linux (vsftpd)
+#### 5.2.2 Ubuntu Server (vsftpd)
 
 1. Primero dejamos limpia la configuración de prácticas anteriores. Guardamos una copia de la configuración actual de vsftpd, que reescribiremos más adelante.
 
@@ -2379,6 +2379,7 @@ FTP envía usuario, contraseña y datos **sin cifrar**: cualquiera que capture e
     - Copiar y pegar el siguiente bloque de código dentro de una terminal de `Windows PowerShell` cada vez que se inicie una sesión nueva del laboratory.
 
     ```powershell
+    Import-Module WebAdministration
     # Obtener la IP pública de la instancia (IMDSv2)
     $token = Invoke-RestMethod -Method PUT -Uri "http://169.254.169.254/latest/api/token" -Headers @{"X-aws-ec2-metadata-token-ttl-seconds"="21600"}
     $ip = Invoke-RestMethod -Uri "http://169.254.169.254/latest/meta-data/public-ipv4" -Headers @{"X-aws-ec2-metadata-token"=$token}
@@ -2598,7 +2599,7 @@ FTP envía usuario, contraseña y datos **sin cifrar**: cualquiera que capture e
 
 1. Instalación del rol Servidor FTP (IIS)
        ```powershell
-       Install-WindowsFeature -Name Web-Server, Web-Ftp-Server, Web-Ftp-Service, Web-Ftp-Ext, Web-Mgmt-Console 
+       Install-WindowsFeature -Name Web-Server, Web-Ftp-Server, Web-Ftp-Service, Web-Ftp-Ext, Web-Mgmt-Console
        ```
 
 1. Definir las reglas de firewall para el servicio FTP.
