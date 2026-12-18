@@ -2423,3 +2423,23 @@ stancia Ubuntu Server 26.06 LTS
        sudo passwd alumno_SMX2
        grep -qx "/usr/sbin/nologin" /etc/shells || echo "/usr/sbin/nologin" | sudo tee -a /etc/shells       
        ```
+
+1. Crear la carpeta del servicio y conceder permisos al grupo `FTPUsuarios`
+
+       ```bash
+       # Crea la carpeta contenedora y la subcarpeta de documentos (equivale a C:\FTP_Usuarios_SMX2\documentos).
+       # La opción -p crea también las carpetas intermedias si no existen.
+       sudo mkdir -p /srv/FTP_Usuarios_SMX2/documentos
+
+       # Carpeta contenedora: propiedad de root y de su grupo root.
+       sudo chown root:root /srv/FTP_Usuarios_SMX2
+       # Permisos 755: root puede leer, escribir y entrar; el resto (incluido el grupo FTPUsuarios) solo puede leer y entrar, sin escribir.
+       sudo chmod 755 /srv/FTP_Usuarios_SMX2
+
+       # Carpeta documentos (raíz de los usuarios locales): propiedad de root, con el grupo FTPUsuarios como grupo propietario.
+       sudo chown root:FTPUsuarios /srv/FTP_Usuarios_SMX2/documentos
+       # Permisos 775: root y el grupo FTPUsuarios pueden leer, escribir y entrar; el resto solo puede leer y entrar.
+       sudo chmod 775 /srv/FTP_Usuarios_SMX2/documentos
+       ```
+
+       
