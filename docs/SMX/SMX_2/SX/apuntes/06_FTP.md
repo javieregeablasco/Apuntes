@@ -1220,6 +1220,12 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
     ==Realizar captura de pantalla==
     ![img](./img_6/img-6-30.png){.marginbottom20}
 
+1. Configuramos los permisos de acceso al sitio FTP para el usuario creado previamente, permitiendo lectura y escritura.
+
+       ```powershell
+       Add-WebConfiguration "/system.ftpServer/security/authorization" -Value @{accessType="Allow"; users="alumno_SMX2"; permissions=3} -PSPath IIS:\ -Location "FTP-SMX2"
+       ```
+
 1. Como ya hemos visto, en IIS un usuario (o grupo) necesita **dos permisos** para poder operar. El acceso efectivo es **la intersección** de ambos, es decir, el más restrictivo:
 
     | Capa | Dónde se configura | Qué controla |
@@ -2635,6 +2641,13 @@ FTP envía usuario, contraseña y datos **sin cifrar**: cualquiera que capture e
        New-LocalUser -Name "alumno_SMX2" -Password $pass -PasswordNeverExpires
        Add-LocalGroupMember -Group "FTPUsuarios" -Member "alumno_SMX2"
        ```
+
+1. Configuramos los permisos de acceso al sitio FTP para el usuario creado previamente, permitiendo lectura y escritura.
+
+       ```powershell
+       Add-WebConfiguration "/system.ftpServer/security/authorization" -Value @{accessType="Allow"; users="alumno_SMX2"; permissions=3} -PSPath IIS:\ -Location "FTP-SMX2"
+       ```
+
 1. Declarar permisos de lectura y escritura para el grupo FTPUsuarios
        ```powershell
        # Declarar permisos de lectura y escritura para el grupo FTPUsuarios
