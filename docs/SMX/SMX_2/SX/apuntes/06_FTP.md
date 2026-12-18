@@ -2381,7 +2381,11 @@ FTP envía usuario, contraseña y datos **sin cifrar**: cualquiera que capture e
 
 #### 8.3.2 Lista de comandos para instalar FTP en Ubuntu Server 26.04 LTS
 
-!!! ":one: - Ruta a archivo de configuración `/etc/vsftpd.conf`<br>:two: - Ruta a lista de usuarios `/etc/vsftpd.userlist`<br>:three: - Estado del servicio `sudo systemctl status vsftpd`<br>:four: - Reiniciar servicio `sudo systemctl restart vsftpd`"
+!!! note " "
+    :one: - Ruta a archivo de configuración `/etc/vsftpd.conf`  
+    :two: - Ruta a lista de usuarios `/etc/vsftpd.userlist`  
+    :three: - Estado del servicio `sudo systemctl status vsftpd`  
+    :four: - Reiniciar servicio `sudo systemctl restart vsftpd`
 
 1. Instalar el servicio FTP (VSFTPD) y abrir los puertos en el cortafuegos:
 
