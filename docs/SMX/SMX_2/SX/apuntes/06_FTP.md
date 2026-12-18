@@ -1570,7 +1570,8 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
         - Es un firewall aparte del de la máquina y también bloquea.
 
 1. Configuramos el **modo pasivo**. El cliente abre una segunda conexión para los datos, y para ello hay que definir el rango de puertos y anunciar la IP pública de la instancia.
-    !!! warning ":one: - Comprobar primero si las directrices `pasv_enable`, `pasv_min_port=50000` y `pasv_min_port=50100` ya están definidas dentro del archivo de configuración `/etc/vsftpd.conf`<br>:two: - Si ya están definidas NO EJECUTAR el siguiente bloque de comandos" 
+
+    !!! warning ":one: - Comprobar primero si las directrices `pasv_enable`, `pasv_min_port=50000` y `pasv_min_port=50100` ya están definidas dentro del archivo de configuración `/etc/vsftpd.conf`<br>:two: - Si ya están definidas NO EJECUTAR el siguiente bloque de comandos"
         ```bash
         # Rango de puertos de datos (se hace una sola vez)
         echo "pasv_enable=YES" | sudo tee -a /etc/vsftpd.conf
