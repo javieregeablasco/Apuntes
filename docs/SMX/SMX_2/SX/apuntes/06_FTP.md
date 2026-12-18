@@ -975,6 +975,7 @@ Antes de configurar los servicios en la máquina, debemos configurar el **Securi
         # Copia de seguridad de la configuración original
         sudo cp /etc/vsftpd.conf /etc/vsftpd.conf.bak
         ```
+
 - Comprobamos que las siguientes directivas existen y sus valores son los correctos
 
         ```bash
