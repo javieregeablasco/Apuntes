@@ -2141,10 +2141,10 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 
         1. Archivos  `usuario1.txt` y `usuario2.txt`
                ```bash
-               sudo nano /srv/FTP_Usuarios_SMX2/documentos/LocalUser/alumno_SMX2/usuario1.txt
+               sudo nano /srv/FTP_Usuarios_SMX2/documentos/LocalUser/alumno_SMX2/carpeta_usuario_SMX2/doc_usuario1.txt
                ```
                ```bash
-               sudo nano /srv/FTP_Usuarios_SMX2/documentos/LocalUser/alumno_SMX2/usuario2.txt
+               sudo nano /srv/FTP_Usuarios_SMX2/documentos/LocalUser/alumno_SMX2/carpeta_usuario_SMX2/doc_usuario2.txt
                ```
 
         1. Archivo  `compartido.txt`
