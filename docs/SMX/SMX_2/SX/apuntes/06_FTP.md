@@ -2139,19 +2139,16 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
                sudo mkdir /srv/FTP_Usuarios_SMX2/documentos/LocalUser/alumno_SMX/carpeta_usuario_SMX2
                ```
 
-    1. Archivos  `documento1.txt` y `documento2.txt`
-           ```bash
-           sudo nano /srv/FTP_Usuarios_SMX2/documentos/documento1.txt
-           ```
-           ```bash
-           sudo nano /srv/FTP_Usuarios_SMX2/documentos/documento2.txt
-           ```
-
-
-
+        1. Archivos  `usuario1.txt` y `usuario2.txt`
+               ```bash
+               sudo nano /srv/FTP_Usuarios_SMX2/documentos/LocalUser/alumno_SMX/usuario1.txt
+               ```
+               ```bash
+               sudo nano /srv/FTP_Usuarios_SMX2/documentos/LocalUser/alumno_SMX/usuario2.txt
+               ```
 
     - Luego haremos unas pruebas de conexión
-    
+
           ```powershell
           curl.exe -v ftp://52.90.197.72/ --user alumno_SMX2
           curl.exe ftp://52.90.197.72/compartida/ --user alumno_SMX2
