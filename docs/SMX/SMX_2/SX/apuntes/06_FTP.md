@@ -2442,4 +2442,33 @@ stancia Ubuntu Server 26.06 LTS
        sudo chmod 775 /srv/FTP_Usuarios_SMX2/documentos
        ```
 
-       
+1. Configuración del servicio vsftpd. Escritura del fichero de configuración con la autenticación anónima y la lista de usuarios
+
+       ```bash
+       sudo tee /etc/vsftpd.conf > /dev/null <<'EOF'
+       listen=YES
+       listen_ipv6=NO
+       anonymous_enable=NO
+       local_enable=YES
+       write_enable=YES
+       local_umask=022
+       chroot_local_user=NO
+       local_root=/srv/FTP_Usuarios_SMX2/documentos
+       secure_chroot_dir=/var/run/vsftpd/empty
+       pam_service_name=vsftpd
+       userlist_enable=YES
+       userlist_file=/etc/vsftpd.userlist
+       userlist_deny=NO
+       pasv_enable=YES
+       pasv_min_port=50000
+       pasv_max_port=50100
+       EOF
+       ```
+
+1. Configuración de la lista de acceso para los miembros del grupo `FTPUsuarios`
+
+       ```bash
+       getent group FTPUsuarios | cut -d: -f4 | tr ',' '\n' | sudo tee /etc/vsftpd.userlist
+       sudo systemctl restart vsftpd
+       sudo systemctl status vsftpd
+       ```
