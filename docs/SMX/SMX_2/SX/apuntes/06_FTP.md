@@ -2616,3 +2616,28 @@ FTP envía usuario, contraseña y datos **sin cifrar**: cualquiera que capture e
        Stop-WebSite -Name "MiSitioFTP"
        Remove-WebSite -Name "MiSitioFTP"
        ```
+
+1. Crear la carpeta raíz del nuevo sitio
+       ```powershell
+       New-Item -ItemType Directory -Path "C:\FTP_Usuarios_SMX2\documentos" -Force
+       ```
+
+1. Crear el sitio FTP FTP-SMX2.
+       ```powershell
+       Import-Module WebAdministration
+       New-WebFtpSite -Name "FTP-SMX2" -Port 21 -PhysicalPath "C:\FTP_Usuarios_SMX2\documentos" -Force
+       ```
+
+1. Crear grupo y usuario
+       ```powershell
+       New-LocalGroup -Name "FTPUsuarios" -Description "Usuarios del servicio FTP"
+       $pass = Read-Host -AsSecureString "Contraseña"
+       New-LocalUser -Name "alumno_SMX2" -Password $pass -PasswordNeverExpires
+       Add-LocalGroupMember -Group "FTPUsuarios" -Member "alumno_SMX2"
+       ```
+1. Declarar permisos de lectura y escritura para el grupo FTPUsuarios
+       ```powershell
+       # Declarar permisos de lectura y escritura para el grupo FTPUsuarios
+       icacls "C:\FTP_Usuarios_SMX2\documentos" /grant "FTPUsuarios:(OI)(CI)M"
+       ```
+
