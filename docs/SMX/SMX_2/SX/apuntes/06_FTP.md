@@ -2470,5 +2470,13 @@ stancia Ubuntu Server 26.06 LTS
        ```bash
        getent group FTPUsuarios | cut -d: -f4 | tr ',' '\n' | sudo tee /etc/vsftpd.userlist
        sudo systemctl restart vsftpd
-       sudo systemctl status vsftpd
+       ```
+
+1. Configuración del modo pasivo
+
+       ```bash
+       # Rango de puertos de datos (se hace una sola vez)
+       echo "pasv_enable=YES" | sudo tee -a /etc/vsftpd.conf
+       echo "pasv_min_port=50000" | sudo tee -a /etc/vsftpd.conf
+       echo "pasv_max_port=50100" | sudo tee -a /etc/vsftpd.conf
        ```
