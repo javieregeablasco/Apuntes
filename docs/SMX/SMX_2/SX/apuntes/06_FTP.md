@@ -2134,7 +2134,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
 1. **Comprobación con curl.exe** desde otro equipo:
 
     - Antes de nada crearemos varios archivos en las carpetas `/alumno_SMX2`, `/alumno_SMX2/compartida` y `/Anonimous` para evidenciar el enjualado.
-        1. Carpeta `/srv/FTP_Usuarios_SMX2/documentos/carpeta_usuario`
+        1. Carpeta `/srv/FTP_Usuarios_SMX2/documentos/LocalUser/alumno_SMX/carpeta_usuario`
                ```bash
                sudo mkdir /srv/FTP_Usuarios_SMX2/documentos/LocalUser/alumno_SMX/carpeta_usuario_SMX2
                ```
