@@ -969,14 +969,12 @@ Antes de configurar los servicios en la máquina, debemos configurar el **Securi
 - También se dejará **el cifrado SSL/TLS desactivado**, para que clientes sencillos como ftp.exe puedan conectarse sin cifrar.
 
 - Hacemos una copia de seguridad del archivo original y creamos uno nuevo. Aquí también se incluye la configuración del modo pasivo (ver apartado siguiente).
-
         ```bash
         # Copia de seguridad de la configuración original
         sudo cp /etc/vsftpd.conf /etc/vsftpd.conf.bak
         ```
 
 - Comprobamos que las siguientes directivas existen y sus valores son los correctos
-
         ```bash
         # Nueva configuración
         # --- Básico ---
