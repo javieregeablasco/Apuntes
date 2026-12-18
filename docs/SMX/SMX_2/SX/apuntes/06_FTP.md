@@ -2641,3 +2641,85 @@ FTP envía usuario, contraseña y datos **sin cifrar**: cualquiera que capture e
        icacls "C:\FTP_Usuarios_SMX2\documentos" /grant "FTPUsuarios:(OI)(CI)M"
        ```
 
+1. Configuramos la autenticación de grupos de usuarios y anonimo
+
+       ```powershell
+       # Activar autenticación básica (usuario y contraseña)
+       Set-ItemProperty "IIS:\Sites\FTP-SMX2" -Name ftpServer.security.authentication.basicAuthentication.enabled -Value $true
+       # Activar autenticación anónima
+       Set-ItemProperty "IIS:\Sites\FTP-SMX2" -Name ftpServer.security.authentication.anonymousAuthentication.enabled -Value $true
+       ```
+
+1. Permitir conexiones sin SSL.
+
+       ```powershell
+       Set-ItemProperty "IIS:\Sites\FTP-SMX2" -Name ftpServer.security.ssl.controlChannelPolicy -Value 0
+       Set-ItemProperty "IIS:\Sites\FTP-SMX2" -Name ftpServer.security.ssl.dataChannelPolicy -Value 0
+       ```
+
+1. Regla de autorización que permite al grupo leer y escribir en el sitio.
+
+       ```powershell
+       Add-WebConfiguration "/system.ftpServer/security/authorization" -Value @{
+           accessType  = "Allow"
+           roles       = "FTPUsuarios"
+           permissions = "Read,Write"
+       } -PSPath IIS:\ -Location "FTP-SMX2"
+       ```
+
+1. Abrir el firewall para el nuevo sitio.
+
+       ```powershell
+       New-NetFirewallRule -DisplayName "FTP-SMX2 (21)" -Direction Inbound -Protocol TCP -LocalPort 21 -Action Allow
+       ```
+
+1. Configurar el modo pasivo.
+
+       ```powershell
+       # Rango de puertos de datos en IIS (configuración a nivel de servidor)
+       Set-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Filter "system.ftpServer/firewallSupport" -Name "lowDataChannelPort" -Value 50000
+       Set-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Filter "system.ftpServer/firewallSupport" -Name "highDataChannelPort" -Value 50100
+
+       # Regla del firewall de Windows para ese rango
+       New-NetFirewallRule -DisplayName "FTP pasivo" -Direction Inbound -Protocol TCP -LocalPort 50000-50100 -Action Allow
+       ```
+
+1. Reiniciar el servicio y comprobar si está operativo.
+
+       ```powershell
+       Restart-Service ftpsvc
+       Get-Website
+       Get-Service ftpsvc
+       ```
+
+1. Reglas de autorización FTP para usuarios anónimos.
+
+       ```powershell
+       Add-WebConfiguration "/system.ftpServer/security/authorization" -Value @{
+           accessType  = "Allow"
+           users       = "?"
+           permissions = "Read"
+       } -PSPath IIS:\ -Location "FTP-SMX2"
+       ```
+
+1. Crear carpeta y permisos para usuario anónimo.
+
+       ```powershell
+       New-Item -ItemType Directory -Path "C:\FTP_Usuarios_SMX2\Anonimous\Public" -Force
+       icacls "C:\FTP_Usuarios_SMX2\Anonimous\Public" /grant "IUSR:(OI)(CI)R"
+       ```
+
+1. Dirigir usuarios anónimos a su carpeta.
+
+       ```powershell
+       New-WebVirtualDirectory -Site "FTP-SMX2" -Name "Public" -PhysicalPath "C:\FTP_Usuarios_SMX2\Anonimous\Public"
+       ```
+
+1. Otorgar permisos de lectura a los usuarios anónimos
+       ```powershell
+       icacls "C:\FTP_Usuarios_SMX2\documentos" /grant "IUSR:R"
+       ```
+
+1. Crear archivos y carpetas en:
+    1. `C:\FTP_Usuarios_SMX2\documentos`
+    1. `C:\FTP_Usuarios_SMX2\Anonimous\Public\`
