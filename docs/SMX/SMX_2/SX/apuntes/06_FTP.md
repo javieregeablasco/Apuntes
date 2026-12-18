@@ -2541,7 +2541,11 @@ stancia Ubuntu Server 26.06 LTS
            sudo nano /srv/FTP_Usuarios_SMX2/documentos/documento2.txt
            ```
 
+1. Reiniciar servicio para aplicar los cambios
 
-
+       ```bash
+       sudo systemctl restart vsftpd
+       sudo systemctl status vsftpd
+       ```
 
     Dentro de Al usar lista blanca de usuarios (userlist_deny=NO), hay que añadir las identidades del anónimo a `/etc/vsftpd.userlist`. Sin esto, vsftpd rechazará el login anónimo.
