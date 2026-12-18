@@ -2493,30 +2493,31 @@ stancia Ubuntu Server 26.06 LTS
 
 1. Eliminar y actualizar directivas del archivo de configuración `/etc/vsfpd.conf`
     1. Eliminar directiva `anonymous_enable=NO`
-    
-       ```bash
-       sudo sed -i '/^anonymous_enable=/d' /etc/vsftpd.conf
-       ```
+
+           ```bash
+           sudo sed -i '/^anonymous_enable=/d' /etc/vsftpd.conf
+           ```
 
     1. Definir directivas para el acceso anonimo
-       ```bash
-       sudo tee -a /etc/vsftpd.conf > /dev/null << 'EOF'
-       # Activa el acceso anónimo
-       anonymous_enable=YES
-       # Carpeta a la que accede el anónimo
-       anon_root=/srv/FTP_Usuarios_SMX2/Anonimous/Public
-       # No pedir contraseña (opcional)
-       no_anon_password=YES
-       # NO permitir subir ficheros
-       anon_upload_enable=NO
-       # NO permitir crear carpetas
-       anon_mkdir_write_enable=NO
-       # NO permitir borrar ni renombrar
-       anon_other_write_enable=NO
-       # Límite de 50 KB/s (51200 bytes/s, ver apartado 5.5)
-       anon_max_rate=51200
-       EOF
-       ```
+
+           ```bash
+           sudo tee -a /etc/vsftpd.conf > /dev/null << 'EOF'
+           # Activa el acceso anónimo
+           anonymous_enable=YES
+           # Carpeta a la que accede el anónimo
+           anon_root=/srv/FTP_Usuarios_SMX2/Anonimous/Public
+           # No pedir contraseña (opcional)
+           no_anon_password=YES
+           # NO permitir subir ficheros
+           anon_upload_enable=NO
+           # NO permitir crear carpetas
+           anon_mkdir_write_enable=NO
+           # NO permitir borrar ni renombrar
+           anon_other_write_enable=NO
+           # Límite de 50 KB/s (51200 bytes/s, ver apartado 5.5)
+           anon_max_rate=51200
+           EOF
+           ```
 
 1. Al usar lista blanca de usuarios (userlist_deny=NO), hay que añadir las identidades del anónimo a `/etc/vsftpd.userlist`. Sin esto, vsftpd rechazará el login anónimo.
 
