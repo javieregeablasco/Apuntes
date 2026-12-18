@@ -2381,7 +2381,9 @@ FTP envía usuario, contraseña y datos **sin cifrar**: cualquiera que capture e
 
 #### 8.3.2 Lista de comandos para instalar FTP en Ubuntu Server 26.04 LTS
 
-!!! note " "
+!!! warning "Configuración para poder realizar la tarea RA3-CEe"
+
+!!! note ""
     :one: - Ruta a archivo de configuración `/etc/vsftpd.conf`  
     :two: - Ruta a lista de usuarios `/etc/vsftpd.userlist`  
     :three: - Estado del servicio `sudo systemctl status vsftpd`  
