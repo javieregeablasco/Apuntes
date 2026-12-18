@@ -868,17 +868,17 @@ Antes de configurar los servicios en la máquina, debemos configurar el **Securi
 
     - Añadir / modificar las siguientes directivas del archivo `/etc/vsftpd.conf`.
 
-            ```ini
-            ssl_enable=YES
-            rsa_cert_file=/etc/ssl/certs/vsftpd.pem
-            rsa_private_key_file=/etc/ssl/private/vsftpd.key
-            force_local_logins_ssl=YES
-            force_local_data_ssl=YES
-            ssl_tlsv1=NO
-            ssl_sslv2=NO
-            ssl_sslv3=NO
-            require_ssl_reuse=NO
-            ```
+          ```ini
+          ssl_enable=YES
+          rsa_cert_file=/etc/ssl/certs/vsftpd.pem
+          rsa_private_key_file=/etc/ssl/private/vsftpd.key
+          force_local_logins_ssl=YES
+          force_local_data_ssl=YES
+          ssl_tlsv1=NO
+          ssl_sslv2=NO
+          ssl_sslv3=NO
+          require_ssl_reuse=NO
+          ```
 
 1. Reiniciar el servicio y comprobar su estado.
     - Reinciaremos y comprobaremos el servicio con:
