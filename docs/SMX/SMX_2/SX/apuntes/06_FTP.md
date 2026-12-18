@@ -2335,3 +2335,47 @@ FTP envía usuario, contraseña y datos **sin cifrar**: cualquiera que capture e
 | **Hardening / bastionado** | Conjunto de ajustes para reducir la superficie de ataque de un servicio |
 | **Elastic IP** | Dirección IP pública fija de AWS que no cambia al reiniciar la instancia |
 | **Security Group** | Cortafuegos virtual de AWS asociado a una instancia (*stateful*) |
+
+### 8.3 Resumen de instalación y configuración de instancias
+
+#### 8.3.2 IP cambiantes
+
+!!! warning "IP pública instancia Windows-Server 2025"
+    - La IP pública cambia cada vez que se lanza el laboratorio, así que este paso hay que **repetirlo en cada arranque**.
+    - La IP se obtiene de los metadatos de la instancia y se configura como IP externa del sitio FTP.
+    - Copiar y pegar el siguiente bloque de código dentro de una terminal de `Windows PowerShell` cada vez que se inicie una sesión nueva del laboratory.
+
+    ```powershell
+    # Obtener la IP pública de la instancia (IMDSv2)
+    $token = Invoke-RestMethod -Method PUT -Uri "http://169.254.169.254/latest/api/token" -Headers @{"X-aws-ec2-metadata-token-ttl-seconds"="21600"}
+    $ip = Invoke-RestMethod -Uri "http://169.254.169.254/latest/meta-data/public-ipv4" -Headers @{"X-aws-ec2-metadata-token"=$token}
+    Write-Host "IP pública: $ip"
+
+    # Anunciarla como IP externa del sitio FTP
+    Set-ItemProperty "IIS:\Sites\FTP-SMX2" -Name ftpServer.firewallSupport.externalIp4Address -Value $ip
+
+    # Reiniciar el servicio FTP para aplicar los cambios
+    Restart-Service ftpsvc
+    ```
+
+!!! warning "IP pública cambiante (AWS)"
+    - La IP pública cambia cada vez que se lanza el laboratorio, así que este paso hay que **repetirlo en cada arranque**.
+    - La IP se obtiene de los metadatos de la instancia y se configura como `pasv_address`:
+
+    ```bash
+    # Obtener la IP pública de la instancia (IMDSv2)
+    TOKEN=$(curl -s -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 21600")
+    IP=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/public-ipv4)
+    echo "IP pública: $IP"
+
+    # Anunciarla como dirección pasiva (sustituyendo la anterior si existe)
+    sudo sed -i '/^pasv_address=/d' /etc/vsftpd.conf
+    echo "pasv_address=$IP" | sudo tee -a /etc/vsftpd.conf
+
+    # Reiniciar el servicio para aplicar los cambios
+    sudo systemctl restart vsftpd
+    ```
+
+
+stancia Ubuntu Server 26.06 LTS
+
