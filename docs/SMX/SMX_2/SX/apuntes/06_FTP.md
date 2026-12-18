@@ -832,6 +832,7 @@ Antes de configurar los servicios en la máquina, debemos configurar el **Securi
         Después de cada cambio en `/etc/vsftpd.conf` hay que reiniciar el servicio con `sudo systemctl restart vsftpd`.
 
     !!! tip "Editar el archivo `/etc/vsftpd.conf` e introducir la siguiente configuración"
+
         ```ini
         # Acceso
         listen=YES
