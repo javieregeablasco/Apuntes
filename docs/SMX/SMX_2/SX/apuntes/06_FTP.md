@@ -2515,7 +2515,7 @@ FTP envía usuario, contraseña y datos **sin cifrar**: cualquiera que capture e
        # Public: solo lectura para el anónimo (equivale a IUSR con R)
        sudo chown root:root /srv/FTP_Usuarios_SMX2/Anonimous/Public
        sudo chmod 755 /srv/FTP_Usuarios_SMX2/Anonimous/Public
-       ```
+       ```       
 
 1. Eliminar y actualizar directivas del archivo de configuración `/etc/vsfpd.conf`
     1. Eliminar directiva `anonymous_enable=NO`
@@ -2567,18 +2567,18 @@ FTP envía usuario, contraseña y datos **sin cifrar**: cualquiera que capture e
            sudo nano /srv/FTP_Usuarios_SMX2/documentos/documento2.txt
            ```
 
-    1. Carpeta `/srv/FTP_Usuarios_SMX2/documentos/carpeta_usuario`
+    1. Carpeta `/srv/FTP_Usuarios_SMX2/Anonimous/carpeta_anonima`
            ```bash
-           sudo mkdir /srv/FTP_Usuarios_SMX2/Anonimous/carpeta_anonima
+           sudo mkdir /srv/FTP_Usuarios_SMX2/Anonimous/Public/carpeta_anonima
            ```
 
     1. Archivos  `anonimo1.txt` y `anonimo2.txt`
            ```bash
-           sudo nano /srv/FTP_Usuarios_SMX2/Anonimous/anonimo1.txt
+           sudo nano /srv/FTP_Usuarios_SMX2/Anonimous/Public/anonimo1.txt
            ```
            ```bash
-           sudo nano /srv/FTP_Usuarios_SMX2/Anonimous/anonimo2.txt
-           ```
+           sudo nano /srv/FTP_Usuarios_SMX2/Anonimous/Public/anonimo2.txt
+           ```           
 
 1. Reiniciar el servicio para aplicar los cambios
 
