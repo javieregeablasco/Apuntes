@@ -1406,18 +1406,16 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
         - El módulo PAM de vsftpd rechaza las cuentas con shells que no estén en `/etc/shells`.
         - El `grep -qx ... ||` solo añade la línea si no estaba, para no duplicarla.
 
-    Comprobamos que el grupo y el usuario se han creado correctamente:
+    - Comprobamos que el grupo y el usuario se han creado correctamente:
+           ```bash
+           getent group FTPUsuarios
+           id alumno_SMX2
+           getent passwd alumno_SMX2
+           ```
 
-       ```bash
-       getent group FTPUsuarios
-       id alumno_SMX2
-       getent passwd alumno_SMX2
-       ```
-
-    - `getent passwd` debe mostrar `/srv/FTP_Usuarios_SMX2/documentos` como directorio personal.
-
-    ==Realizar captura de pantalla==
-    ![img](./img_6/img-6-45.png){.marginbottom20}
+    - `getent passwd` debe mostrar `/srv/FTP_Usuarios_SMX2/documentos` como directorio personal.  
+        ==Realizar captura de pantalla==
+        ![img](./img_6/img-6-45.png){.marginbottom20}
 
 1. Como en IIS, en vsftpd un usuario necesita **dos permisos** para poder operar. El acceso efectivo es **la intersección** de ambos, es decir, el más restrictivo:
 
