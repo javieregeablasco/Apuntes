@@ -2578,7 +2578,7 @@ FTP envía usuario, contraseña y datos **sin cifrar**: cualquiera que capture e
            ```
            ```bash
            sudo nano /srv/FTP_Usuarios_SMX2/Anonimous/Public/anonimo2.txt
-           ```           
+           ```
 
 1. Reiniciar el servicio para aplicar los cambios
 
@@ -2589,177 +2589,22 @@ FTP envía usuario, contraseña y datos **sin cifrar**: cualquiera que capture e
 
 #### 8.3.3 Lista de comandos para instalar FTP en Windows Server 2025
 
-1. Instalar el servicio FTP (VSFTPD) y abrir los puertos en el cortafuegos:
-
-       ```bash
-       sudo apt update
-       sudo apt upgrade -y
-       sudo apt install vsftpd -y
-       sudo systemctl enable --now vsftpd
-       sudo systemctl status vsftpd
-       sudo ufw allow 21/tcp
-       sudo ufw allow 50000:50100/tcp
+1. Instalación del rol Servidor FTP (IIS)
+       ```powershell
+       Install-WindowsFeature -Name Web-Server, Web-Ftp-Server, Web-Ftp-Service, Web-Ftp-Ext, Web-Mgmt-Console 
        ```
 
 1. Definir las reglas de firewall para el servicio FTP.
-
-       ```bash
-       # Abrir el puerto de control 21
-       sudo ufw allow 21/tcp
-       # Abrir el rango pasivo
-       sudo ufw allow 50000:50100/tcp
-       # Comprobar las reglas
-       sudo ufw status
+       ```powershell
+       # Abrir el el puerto de control 21 en el firewall de Windows
+       New-NetFirewallRule -DisplayName "FTP 21" -Direction Inbound -Protocol TCP -LocalPort 21 -Action Allow
+       # Abrir el rango pasivo en el firewall de Windows
+       New-NetFirewallRule -DisplayName "FTP pasivo" -Direction Inbound -Protocol TCP -LocalPort 50000-50100 -Action Allow
        ```
 
-1. Eliminar el grupo y el usuario de prácticas anteriores y crear uno nuevo:
-
-       ```bash
-       # Eliminar restos de la práctica anterior (ignorar errores si no existen)
-       sudo userdel -r alumno_SMX2
-       sudo groupdel FTPUsuarios
-
-       # Crear el grupo y el usuario
-       sudo groupadd FTPUsuarios
-       sudo useradd -M -d /srv/FTP_Usuarios_SMX2/documentos -s /usr/sbin/nologin -G FTPUsuarios alumno_SMX2
-       sudo passwd alumno_SMX2
-       grep -qx "/usr/sbin/nologin" /etc/shells || echo "/usr/sbin/nologin" | sudo tee -a /etc/shells       
-       ```
-
-1. Crear la carpeta del servicio y conceder permisos al grupo `FTPUsuarios`
-
-       ```bash
-       # Crea la carpeta contenedora y la subcarpeta de documentos (equivale a C:\FTP_Usuarios_SMX2\documentos).
-       # La opción -p crea también las carpetas intermedias si no existen.
-       sudo mkdir -p /srv/FTP_Usuarios_SMX2/documentos
-
-       # Carpeta contenedora: propiedad de root y de su grupo root.
-       sudo chown root:root /srv/FTP_Usuarios_SMX2
-       # Permisos 755: root puede leer, escribir y entrar; el resto (incluido el grupo FTPUsuarios) solo puede leer y entrar, sin escribir.
-       sudo chmod 755 /srv/FTP_Usuarios_SMX2
-
-       # Carpeta documentos (raíz de los usuarios locales): propiedad de root, con el grupo FTPUsuarios como grupo propietario.
-       sudo chown root:FTPUsuarios /srv/FTP_Usuarios_SMX2/documentos
-       # Permisos 775: root y el grupo FTPUsuarios pueden leer, escribir y entrar; el resto solo puede leer y entrar.
-       sudo chmod 775 /srv/FTP_Usuarios_SMX2/documentos
-       ```
-
-1. Configuración del servicio vsftpd. Escritura del fichero de configuración con la autenticación anónima y la lista de usuarios
-
-       ```bash
-       sudo tee /etc/vsftpd.conf > /dev/null <<'EOF'
-       listen=YES
-       listen_ipv6=NO
-       anonymous_enable=NO
-       local_enable=YES
-       write_enable=YES
-       local_umask=022
-       chroot_local_user=NO
-       local_root=/srv/FTP_Usuarios_SMX2/documentos
-       secure_chroot_dir=/var/run/vsftpd/empty
-       pam_service_name=vsftpd
-       userlist_enable=YES
-       userlist_file=/etc/vsftpd.userlist
-       userlist_deny=NO
-       pasv_enable=YES
-       pasv_min_port=50000
-       pasv_max_port=50100
-       EOF
-       ```
-
-1. Configuración de la lista de acceso para los miembros del grupo `FTPUsuarios`
-
-       ```bash
-       getent group FTPUsuarios | cut -d: -f4 | tr ',' '\n' | sudo tee /etc/vsftpd.userlist
-       sudo systemctl restart vsftpd
-       ```
-
-1. Creación del grupo de carpeta para el acceso anónimo
-
-       ```bash
-       # Carpeta pública (equivale a C:\FTP_Usuarios_SMX2\Anonimous\Public)
-       sudo mkdir -p /srv/FTP_Usuarios_SMX2/Anonimous/Public
-
-       # Carpetas contenedoras: propiedad de root, sin escritura para otros
-       sudo chown root:root /srv/FTP_Usuarios_SMX2 /srv/FTP_Usuarios_SMX2/Anonimous
-       sudo chmod 755 /srv/FTP_Usuarios_SMX2 /srv/FTP_Usuarios_SMX2/Anonimous
-       
-       # documentos: el grupo FTPUsuarios lee y escribe
-       # el resto solo lee 
-       sudo chown root:FTPUsuarios /srv/FTP_Usuarios_SMX2/documentos
-       sudo chmod 775 /srv/FTP_Usuarios_SMX2/documentos
-       
-       # Public: solo lectura para el anónimo (equivale a IUSR con R)
-       sudo chown root:root /srv/FTP_Usuarios_SMX2/Anonimous/Public
-       sudo chmod 755 /srv/FTP_Usuarios_SMX2/Anonimous/Public
-       ```
-
-1. Eliminar y actualizar directivas del archivo de configuración `/etc/vsfpd.conf`
-    1. Eliminar directiva `anonymous_enable=NO`
-
-           ```bash
-           sudo sed -i '/^anonymous_enable=/d' /etc/vsftpd.conf
-           ```
-
-    1. Definir directivas para el acceso anónimo
-
-           ```bash
-           sudo tee -a /etc/vsftpd.conf > /dev/null << 'EOF'
-           # Activa el acceso anónimo
-           anonymous_enable=YES
-           # Carpeta a la que accede el anónimo
-           anon_root=/srv/FTP_Usuarios_SMX2/Anonimous/Public
-           # No pedir contraseña (opcional)
-           no_anon_password=YES
-           # NO permitir subir ficheros
-           anon_upload_enable=NO
-           # NO permitir crear carpetas
-           anon_mkdir_write_enable=NO
-           # NO permitir borrar ni renombrar
-           anon_other_write_enable=NO
-           # Límite de 50 KB/s (51200 bytes/s, ver apartado 5.5)
-           anon_max_rate=51200
-           EOF
-           ```
-
-1. Al usar lista blanca de usuarios (userlist_deny=NO), hay que añadir las identidades del anónimo a `/etc/vsftpd.userlist`. Sin esto, vsftpd rechazará el login anónimo.
-
-       ```bash
-       echo -e "anonymous\nftp" | sudo tee -a /etc/vsftpd.userlist
-       cat /etc/vsftpd.userlist
-       ```
-
-1. Para comprobar que todo funciona correctamente crearemos archivos y carpetas de la siguiente manera.
-
-    1. Carpeta `/srv/FTP_Usuarios_SMX2/documentos/carpeta_usuario`
-           ```bash
-           sudo mkdir /srv/FTP_Usuarios_SMX2/documentos/carpeta_usuario
-           ```
-
-    1. Archivos  `documento1.txt` y `documento2.txt`
-           ```bash
-           sudo nano /srv/FTP_Usuarios_SMX2/documentos/documento1.txt
-           ```
-           ```bash
-           sudo nano /srv/FTP_Usuarios_SMX2/documentos/documento2.txt
-           ```
-
-    1. Carpeta `/srv/FTP_Usuarios_SMX2/Anonimous/carpeta_anonima`
-           ```bash
-           sudo mkdir /srv/FTP_Usuarios_SMX2/Anonimous/Public/carpeta_anonima
-           ```
-
-    1. Archivos  `anonimo1.txt` y `anonimo2.txt`
-           ```bash
-           sudo nano /srv/FTP_Usuarios_SMX2/Anonimous/Public/anonimo1.txt
-           ```
-           ```bash
-           sudo nano /srv/FTP_Usuarios_SMX2/Anonimous/Public/anonimo2.txt
-           ```
-
-1. Reiniciar el servicio para aplicar los cambios
-
-       ```bash
-       sudo systemctl restart vsftpd
-       sudo systemctl status vsftpd
+1. Arrancar y verificar
+       ```powershell
+       Restart-Service ftpsvc
+       Get-Website
+       Get-Service ftpsvc
        ```
