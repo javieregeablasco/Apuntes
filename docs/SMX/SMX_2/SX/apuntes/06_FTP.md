@@ -1723,7 +1723,7 @@ Un aspecto clave en la administración de un servicio de transferencia de ficher
        sudo sed -i '/^anonymous_enable=/d' /etc/vsftpd.conf
        ```
 
-- Luego editamos el archivo ´vsftpd.conf´ y añadimos las siguientes directrices (parametros).
+- Luego editamos el archivo `vsftpd.conf` y añadimos las siguientes directrices (parametros).
 
        ```ini
        # Activa el acceso anónimo
@@ -2338,7 +2338,7 @@ FTP envía usuario, contraseña y datos **sin cifrar**: cualquiera que capture e
 
 ### 8.3 Resumen de instalación y configuración de instancias
 
-#### 8.3.2 IP cambiantes
+#### 8.3.1 IP cambiantes
 
 !!! warning "IP pública instancia Windows-Server 2025"
     - La IP pública cambia cada vez que se lanza el laboratorio, así que este paso hay que **repetirlo en cada arranque**.
@@ -2358,7 +2358,7 @@ FTP envía usuario, contraseña y datos **sin cifrar**: cualquiera que capture e
     Restart-Service ftpsvc
     ```
 
-!!! warning "IP pública cambiante (AWS)"
+!!! warning "IP pública instancia Ubuntu Server 26.04 LTS"
     - La IP pública cambia cada vez que se lanza el laboratorio, así que este paso hay que **repetirlo en cada arranque**.
     - La IP se obtiene de los metadatos de la instancia y se configura como `pasv_address`:
 
@@ -2375,6 +2375,10 @@ FTP envía usuario, contraseña y datos **sin cifrar**: cualquiera que capture e
     # Reiniciar el servicio para aplicar los cambios
     sudo systemctl restart vsftpd
     ```
+
+#### 8.3.1 Lista de comandos para instalar FTP en Ubuntu Server 26.04 LTS
+
+Ruta a archivo de configuración `/etc/vsftpd.conf` .
 
 
 stancia Ubuntu Server 26.06 LTS
