@@ -403,6 +403,8 @@ Docker sigue una arquitectura **cliente-servidor** formada por tres partes: el *
 
     ![Descripción de la imagen](../AWS/ut7/ECR-10.png){ .cien .marco }  
 
+## HASTA AQUI
+
 ## 4 - Amazon ECS
 
 ### 4.1 Introducción
