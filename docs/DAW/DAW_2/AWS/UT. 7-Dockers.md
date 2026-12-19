@@ -243,17 +243,16 @@ Docker sigue una arquitectura **cliente-servidor** formada por tres partes: el *
 
 ## **2 - ¿Cómo desplegar contenedores en AWS?**
 
-- Los pasos básicos para desplegar un contenedor en AWS son los siguientes.
-- A continuación, los veremos más en detalle.
+<!-- - Los pasos básicos para desplegar un contenedor en AWS son los siguientes.
+- A continuación, los veremos más en detalle. -->
 
-![img](./ut7/img-7-1.png)
-
-- AWS proporciona varias herramientas para trabajar con contenedores que permiten:
+!!! tip "AWS proporciona varias herramientas para trabajar con contenedores que permiten:"
     1. Almacenar imágenes de contenedores.
     1. Orquestar y escalar aplicaciones.
     1. Ejecutar contenedores con o sin gestión directa de servidores, según el servicio utilizado.
 
 - En el caso de **Amazon ECS (Elastic Container Service)**, el proceso general de despliegue es el siguiente:
+![img](./ut7/img-7-1.png)
 
     !!! tip "Pasos generales para desplegar un contenedor en AWS (ECS)"
         - Crear **la imagen del contenedor** (Dockerfile y docker build).
