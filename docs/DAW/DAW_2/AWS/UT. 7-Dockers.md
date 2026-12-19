@@ -67,7 +67,7 @@ schedule: 96h - 3h/s
         - Es posible referirse a un contenedor usando solo los primeros caracteres de su ID, siempre que dicho prefijo sea único.  
 
 !!! tip "Dockerfile:"  
-    - **El Dockerfile** es un archivo de texto plano **sin extensión** que contiene instrucciones para construir una imagen Docker, incluyendo la imagen base, los paquetes necesarios y la configuración del entorno.
+    - **El Dockerfile** es un archivo de texto plano **sin extensión** que contiene instrucciones para construir **una imagen**, incluyendo **la imagen base**, los paquetes necesarios y la configuración del entorno.
     !!! abstract "Ejemplo de Dockerfile"
         ```dockerfile
         # Elige la imagen base
@@ -93,8 +93,8 @@ schedule: 96h - 3h/s
         ``` 
 
 !!! tip "Registro (registry):"
-    - Las imágenes Docker se almacenan en registros, que actúan como repositorios de imágenes de contenedores.
-    - Docker Hub es el registro público más conocido, aunque las organizaciones suelen emplear registros privados como **AWS ECR**.  
+    - **Las imágenes Docker se almacenan en registros**, que actúan como repositorios de imágenes de contenedores.
+    - [**Docker Hub**](https://hub.docker.com/) es el registro público más conocido, aunque las organizaciones suelen emplear registros privados como **AWS ECR**.  
 
 !!! tip "Contenerización:"
     - El proceso de empaquetar una aplicación y todas sus dependencias en un contenedor se conoce como contenerización.
