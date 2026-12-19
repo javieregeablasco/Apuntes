@@ -138,12 +138,12 @@ Docker sigue una arquitectura **cliente-servidor** formada por tres partes: el *
     - **Host (anfitrión):** máquina (física o virtual) donde se ejecuta el **Docker daemon (`dockerd`)**, que es quien realmente hace el trabajo. En el host se almacenan las **imágenes** locales y se ejecutan los **contenedores**.
     - **Registry (registro):** servicio remoto que almacena imágenes (Docker Hub, Amazon ECR...). En el diagrama aparecen imágenes como Python, Redis o Tomcat.
 
-!!! abstract "Comandos típicos cliente"
-    | Comando | Qué hace | Flujo en el diagrama |
-    |---|---|---|
-    | `docker build` | Construye una **imagen** a partir de un Dockerfile. | Cliente → daemon → la imagen queda almacenada en el host. |
-    | `docker pull` | **Descarga** una imagen desde el registro. | Cliente → daemon → registro → la imagen se guarda en el host. |
-    | `docker run` | **Crea y arranca un contenedor** a partir de una imagen. | Cliente → daemon → imagen local → contenedor. |
+!!! abstract "Comandos típicos del cliente"
+    | Comando | Qué hace |
+    |---|---|
+    | `docker build` | Construye una **imagen** a partir de un Dockerfile (la imagen queda almacenada en el host).|
+    | `docker pull` | **Descarga** una imagen desde el registro (la imagen se guarda en el host).|
+    | `docker run` | **Crea y arranca un contenedor** a partir de una imagen. |
 
 !!! example "Qué ocurre al ejecutar `docker run redis`"
     1. El cliente envía la orden al daemon.
