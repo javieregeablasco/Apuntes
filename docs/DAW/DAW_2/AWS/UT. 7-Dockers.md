@@ -37,20 +37,16 @@ schedule: 96h - 3h/s
 ### 1.3 - Conceptos clave de docker
 
 ![Descripción de la imagen](../AWS/ut7/doc-2.png){ .original }
+![Descripción de la imagen](../AWS/ut7/docker/dock-2-2.jpeg){ .original }
 
-!!! tip "Docker Engine"  
+!!! tip "Docker Engine"
     - Docker Engine es el motor de contenedores de Docker.
-    - Utiliza funciones del sistema operativo (especialmente del kernel de Linux) para crear entornos aislados llamados contenedores.
-    !!! abstract "Docker Engine está compuesto por:"
-        1. **Docker Daemon (dockerd):**
-          - Docker CLI
-          - API REST de Docker  
+    - Utiliza funciones del kernel de Linux (**namespaces** para el aislamiento y **cgroups** para limitar recursos) para crear entornos aislados llamados contenedores.
 
-        1. **Sus funciones principales son:**  
-          - Construir imágenes
-          - Ejecutar y supervisar contenedores
-          - Gestionar redes, volúmenes y almacenamiento
-          - Descargar imágenes desde registros (Docker Hub, **AWS ECR**, etc.)
+    !!! abstract "Docker Engine está compuesto por:"
+        - **Docker Daemon (`dockerd`)**: proceso en segundo plano que construye imágenes, ejecuta y supervisa contenedores, gestiona redes, volúmenes y almacenamiento, y descarga imágenes desde registros (Docker Hub, Amazon ECR, etc.).
+        - **API REST**: interfaz por la que los clientes se comunican con el daemon.
+        - **Docker CLI (`docker`)**: cliente de línea de comandos que envía órdenes al daemon a través de la API.
 
 !!! tip "Imagen:"  
 
