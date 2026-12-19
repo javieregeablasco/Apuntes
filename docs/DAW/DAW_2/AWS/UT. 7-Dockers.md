@@ -208,11 +208,12 @@ Docker sigue una arquitectura **cliente-servidor** formada por tres partes: el *
 
 #### 1.4.2 Conceptos básicos de Kubernetes
 
-Principio fundamental: el usuario declara el **estado deseado** y Kubernetes trabaja continuamente para que el **estado actual** coincida con él.
+!!! info "Principio de Kubernetes:"
+    - El usuario declara el **estado deseado** y Kubernetes trabaja continuamente para que el **estado actual** coincida con él.
 
-**Recursos más importantes de un cluster:**
+!!! tip "Recursos más importantes de un cluster:"
 
-1. **Nodo (Node)**: máquina física o virtual donde se ejecutan los Pods. Hay dos tipos:
+    !!! abstract ":one: - **Nodo (Node)**: máquina física o virtual donde se ejecutan los Pods.<br>   Hay dos tipos:""
     - **Control plane node** (antes *master*): gestiona el cluster (API Server, etcd, Scheduler, Controller Manager).
     - **Worker node**: ejecuta las aplicaciones (kubelet, kube-proxy y container runtime).
 
