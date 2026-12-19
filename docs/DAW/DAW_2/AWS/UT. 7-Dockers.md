@@ -254,7 +254,7 @@ Docker sigue una arquitectura **cliente-servidor** formada por tres partes: el *
 !!! tip "Amazon ECS (Elastic Container Service)"
     - **ECS** permite desplegar contenedores en AWS.
     - El proceso general de despliegue es el siguiente:
-        ![img](./ut7/img-7-1.png)
+        ![img](./ut7/img-7-1.png){.margintop10 .sietecinco }
 <!--
     !!! tip "Pasos generales para desplegar un contenedor en AWS (ECS)"
         - Crear **la imagen del contenedor** (Dockerfile y docker build).
