@@ -241,7 +241,7 @@ Docker sigue una arquitectura **cliente-servidor** formada por tres partes: el *
         - Algunos (`emptyDir`) se borran con el Pod.
         - Para datos persistentes se usan **PersistentVolume (PV)** y **PersistentVolumeClaim (PVC)**.
 
-## **2 - ¿Cómo desplegar contenedores en AWS?**
+## 2 - ¿Cómo desplegar contenedores en AWS?
 
 <!-- - Los pasos básicos para desplegar un contenedor en AWS son los siguientes.
 - A continuación, los veremos más en detalle. -->
@@ -324,7 +324,7 @@ Docker sigue una arquitectura **cliente-servidor** formada por tres partes: el *
 
 - Es ideal para desarrolladores que quieren centrarse en el código y dejar toda la infraestructura a AWS.
 
-## 3 - ECR
+## 3 - Amazon ECR
 
 - Cuando se desarrollan aplicaciones con Docker, resulta imprescindible disponer de un repositorio adecuado para almacenar las imágenes generadas.
 - **Docker Hub** resulta ser una opción idónea para la distribución de **imágenes públicas** pero, el **código propietario** requiere un entorno privado, seguro y con alta disponibilidad.
@@ -344,17 +344,17 @@ Docker sigue una arquitectura **cliente-servidor** formada por tres partes: el *
 
 - Creamos nuestro repositorio privado. Indicamos la ruta y en configuración de las etiquetas de imagen seleccionamos immutable.
 
-    ![Descripción de la imagen](../AWS/ut7/ECR-2.png){ .cien .marco .marginbottom20}
+    ![Descripción de la imagen](../AWS/ut7/ECR-2.png){ .cien .marco .marginbottom30}
 
 - Motivos por los cuales se recomienda seleccionar immutable:
 
-    1. Evita sobrescrituras accidentales o malintencionadas.  
+    1. **Evita sobrescrituras accidentales o malintencionadas**.  
     Una vez publicada una imagen con una etiqueta (v1.0.0, latest...), ya no puede ser reemplazada por otra imagen posterior.
 
-    1. Garantiza la trazabilidad de versiones.  
+    1. **Garantiza la trazabilidad de versiones**.  
     La inmutabilidad asegura que cada etiqueta corresponde siempre a la misma imagen.
 
-    1. Mejora la seguridad y aporta estabilidad a los despliegues.
+    1. **Mejora la seguridad y aporta estabilidad a los despliegues**.
     Si las etiquetas cambian su contenido, se pueden generar despliegues impredecibles. La inmutabilidad contribuye a que cada despliegue sea reproducible y consistente.
 
 #### 3.1.3 Descargar una imagen
@@ -385,13 +385,11 @@ Docker sigue una arquitectura **cliente-servidor** formada por tres partes: el *
     ![Descripción de la imagen](../AWS/ut7/ECR-5.png){ .leftochozero .margintop10 .marco .marginbottom20 }
 
 - Copiamos la primera línea de comando. Al ejecutar el comando desde la CLI de la interfaz de AWS, no debemos modificar nada.  
-
-- Al ya disponer de la imagen, tampoco es necesario ejecutar el segundo comando.
-
     ![Descripción de la imagen](../AWS/ut7/ECR-6.png){ .cien .marginbottom20 }
 
-- Ejecutamos el comando 3 con el que etiquetaremos la imagen que subiremos al repositorio.  
-- Cambiaremos el nombre de la imagen así como la versión para poder modificarla.  
+- Al ya disponer de la imagen, no es necesario ejecutar el segundo comando.
+
+- Ejecutamos el comando 3 con el que etiquetaremos la imagen que subiremos al repositorio. Sí cambiaremos el nombre de la imagen así como la versión para poder modificarla.  
 
     ![Descripción de la imagen](../AWS/ut7/ECR-7.png){ .cien }
 
