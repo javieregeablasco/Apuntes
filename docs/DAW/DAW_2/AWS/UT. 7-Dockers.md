@@ -150,42 +150,26 @@ schedule: 96h - 3h/s
 
 #### 1.4.2 Conceptos básicos de Kubernetes
 
-- **Lista de los recursos** más importantes dentro de un cluster:
+Principio fundamental: el usuario declara el **estado deseado** y Kubernetes trabaja continuamente para que el **estado actual** coincida con él.
 
-    1. **Nodo (Node)**  
-    Máquina física o virtual donde Kubernetes ejecuta contenedores.  
-    Puede ser:  
+**Recursos más importantes de un cluster:**
 
-        - Master node → gestiona el cluster
-        - Worker node → ejecuta las aplicaciones
+1. **Nodo (Node)**: máquina física o virtual donde se ejecutan los Pods. Hay dos tipos:
+    - **Control plane node** (antes *master*): gestiona el cluster (API Server, etcd, Scheduler, Controller Manager).
+    - **Worker node**: ejecuta las aplicaciones (kubelet, kube-proxy y container runtime).
 
-    1. **Pod**  
-    Es la unidad mínima en Kubernetes.  
-    Un Pod puede contener uno o varios contenedores que funcionan como una unidad.  
+1. **Pod**: unidad mínima de despliegue. Contiene uno o varios contenedores que **comparten red (misma IP) y almacenamiento**. Los Pods son **efímeros**: si uno muere, se crea otro con distinta IP.
 
-    1. **Deployment**  
-    Define:
-        - Cuántos Pods se necesitan  
-        - cómo se actualizan
-        - cómo se mantienen en ejecución
-        - Kubernetes garantiza que el estado deseado coincida con el estado real.
+1. **Deployment**: define cuántas réplicas de un Pod se necesitan, cómo se actualizan (rolling updates) y cómo se mantienen en ejecución. Gestiona los Pods mediante un **ReplicaSet**.
 
-    1. **Service**
+1. **Service**: abstracción de red que da una IP y un nombre DNS estables a un conjunto de Pods y reparte el tráfico entre ellos. Tipos comunes:
+    - **ClusterIP**: accesible solo dentro del cluster (por defecto).
+    - **NodePort**: abre un puerto en todos los nodos para acceder desde fuera.
+    - **LoadBalancer**: crea un balanceador externo en proveedores cloud (por ejemplo, AWS).
 
-        - Abstracción de red:
-        - Permite que los Pods sean accesibles dentro o fuera del cluster.
+1. **Namespace**: organiza y aísla recursos dentro del cluster (útil con varios equipos o proyectos).
 
-- **Tipos comunes:**
-
-    1. ClusterIP (interno)
-    1. NodePort
-    1. LoadBalancer (externo, usado en nubes como AWS)
-
-- **Namespace:**  
-Sirve para organizar recursos dentro del cluster (útil en empresas con varios equipos/proyectos).
-
-- **Volúmenes (Volumes):**  
-Permiten persistir datos incluso cuando los Pods mueren y se recrean.
+1. **Volúmenes**: almacenamiento para los Pods. Algunos (`emptyDir`) se borran con el Pod; para datos persistentes se usan **PersistentVolume (PV)** y **PersistentVolumeClaim (PVC)**.
 
 ## **2 - ¿Cómo desplegar contenedores en AWS?**
 
