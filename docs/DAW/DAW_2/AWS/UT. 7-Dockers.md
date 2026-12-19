@@ -213,9 +213,10 @@ Docker sigue una arquitectura **cliente-servidor** formada por tres partes: el *
 
 !!! tip "Recursos más importantes de un cluster:"
 
-    !!! abstract ":one: - **Nodo (Node)**: máquina física o virtual donde se ejecutan los Pods.<br>   Hay dos tipos:""
-    - **Control plane node** (antes *master*): gestiona el cluster (API Server, etcd, Scheduler, Controller Manager).
-    - **Worker node**: ejecuta las aplicaciones (kubelet, kube-proxy y container runtime).
+    !!! abstract ":one: - **Nodo (Node)**: máquina física o virtual donde se ejecutan los Pods."
+        - Hay dos tipos:
+            1. **Control plane node** (antes *master*): gestiona el cluster (API Server, etcd, Scheduler, Controller Manager).
+            1. **Worker node**: ejecuta las aplicaciones (kubelet, kube-proxy y container runtime).
 
 1. **Pod**: unidad mínima de despliegue. Contiene uno o varios contenedores que **comparten red (misma IP) y almacenamiento**. Los Pods son **efímeros**: si uno muere, se crea otro con distinta IP.
 
