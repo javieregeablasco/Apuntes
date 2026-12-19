@@ -182,7 +182,7 @@ Docker sigue una arquitectura **cliente-servidor** formada por tres partes: el *
 
 #### 1.4.1 ¿Para qué sirve Kubernetes?
 
-- Kubernetes ayuda a:
+<!-- - Kubernetes ayuda a:
 
     1. Ejecutar aplicaciones distribuidas en muchos contenedores.
     1. Escalar de forma automática cuando aumenta la carga.
@@ -192,7 +192,19 @@ Docker sigue una arquitectura **cliente-servidor** formada por tres partes: el *
     1. Programar contenedores en nodos disponibles.
     1. Gestionar redes y almacenamiento persistente para contenedores.
 
-- Es decir, permite ejecutar aplicaciones complejas en producción sin preocuparte de la infraestructura paso a paso.
+- Es decir, permite ejecutar aplicaciones complejas en producción sin preocuparte de la infraestructura paso a paso. -->
+
+!!! tip "Kubernetes ayuda a:"
+
+    1. Ejecutar aplicaciones distribuidas en muchos contenedores.
+    1. Escalar de forma automática cuando aumenta la carga.
+    1. Reiniciar contenedores si fallan.
+    1. Distribuir la carga entre múltiples nodos.
+    1. Actualizar versiones de la aplicación sin interrupciones (rolling updates).
+    1. Programar contenedores en nodos disponibles.
+    1. Gestionar redes y almacenamiento persistente para contenedores.
+
+    !!! abstract "Es decir, permite ejecutar aplicaciones complejas en producción sin preocuparte de la infraestructura paso a paso."
 
 #### 1.4.2 Conceptos básicos de Kubernetes
 
