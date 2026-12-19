@@ -38,10 +38,9 @@ schedule: 96h - 3h/s
 
 - Docker funciona mediante **imágenes**, **contenedores** y **mecanismos de aislamiento a nivel de sistema operativo** gestionados por el motor de ejecución **Docker engine**.
 
-### 1.3 - Conceptos clave de docker
+### 1.2.1 - Conceptos clave de docker
 
 <!-- ![Descripción de la imagen](../AWS/ut7/doc-2.png){ .original } -->
-<!-- ![Descripción de la imagen](../AWS/ut7/docker/dock-2-2.jpeg){ .original } -->
 ![Descripción de la imagen](../AWS/ut7/docker/dock-2-4.jpeg){ .original }
 
 !!! tip "Docker Engine"
@@ -127,6 +126,36 @@ schedule: 96h - 3h/s
         # Bind mount (carpeta del host)
         docker run -d -v /home/usuario/web:/usr/share/nginx/html nginx
         ```
+
+### 1.2.2 Arquitectura de Docker: cliente, host y registro
+
+![Descripción de la imagen](../AWS/ut7/docker/dock-2-2.jpeg){ .original }
+
+Docker sigue una arquitectura **cliente-servidor** formada por tres partes: el **cliente**, el **host** (donde está el daemon) y el **registro**.
+
+!!! tip "Componentes de la arquitectura"
+    - **Client (cliente):** es la herramienta con la que el usuario da órdenes (`docker` CLI). No ejecuta nada por sí mismo: envía las peticiones al daemon a través de la **API REST**.
+    - **Host (anfitrión):** máquina (física o virtual) donde se ejecuta el **Docker daemon (`dockerd`)**, que es quien realmente hace el trabajo. En el host se almacenan las **imágenes** locales y se ejecutan los **contenedores**.
+    - **Registry (registro):** servicio remoto que almacena imágenes (Docker Hub, Amazon ECR...). En el diagrama aparecen imágenes como Python, Redis o Tomcat.
+
+!!! abstract "Comandos típicos cliente"
+    | Comando | Qué hace | Flujo en el diagrama |
+    |---|---|---|
+    | `docker build` | Construye una **imagen** a partir de un Dockerfile. | Cliente → daemon → la imagen queda almacenada en el host. |
+    | `docker pull` | **Descarga** una imagen desde el registro. | Cliente → daemon → registro → la imagen se guarda en el host. |
+    | `docker run` | **Crea y arranca un contenedor** a partir de una imagen. | Cliente → daemon → imagen local → contenedor. |
+
+!!! example "Qué ocurre al ejecutar `docker run redis`"
+    1. El cliente envía la orden al daemon.
+    1. El daemon busca la imagen `redis` en el host.
+    1. Si **no existe en local**, la descarga automáticamente del registro (equivale a un `docker pull`).
+    1. El daemon crea un contenedor a partir de esa imagen y lo arranca.
+
+!!! note "Ideas clave"
+    - Cliente y daemon pueden estar en la **misma máquina** o en máquinas distintas (el cliente puede controlar un daemon remoto).
+    - Las **imágenes** del host son plantillas de solo lectura; de una misma imagen se pueden crear **varios contenedores** (en el diagrama, dos contenedores a partir de las imágenes locales).
+    - Las flechas **discontinuas** representan operaciones con el registro y la construcción de imágenes; la flecha **continua** de `docker run` representa la creación del contenedor.
+    - `docker push` (no aparece en el diagrama) hace el camino inverso a `pull`: **sube** una imagen del host al registro.
 
 ### 1.4 Kubernetes
 
