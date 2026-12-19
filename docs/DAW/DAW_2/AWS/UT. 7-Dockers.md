@@ -168,7 +168,7 @@ Docker sigue una arquitectura **cliente-servidor** formada por tres partes: el *
     1. Automatizada
 
 !!! tip ""
-    Kubernetes es un sistema que gestiona clusters de servidores y se encarga de ejecutar contenedores (normalmente Docker o cualquier imagen compatible con el estándar OCI) de forma:
+    **Kubernetes es un sistema que gestiona clusters de servidores y se encarga de ejecutar contenedores (normalmente Docker o cualquier imagen compatible con el estándar OCI) de forma:**
 
     1. Distribuida
     1. Resiliente
@@ -176,6 +176,9 @@ Docker sigue una arquitectura **cliente-servidor** formada por tres partes: el *
     1. Automatizada
 
 - Fue desarrollado por Google basándose en más de 10 años de experiencia gestionando contenedores internamente (Borg), y actualmente lo mantiene la Cloud Native Computing Foundation (CNCF).  
+
+!!! info ""
+    Fue desarrollado por Google basándose en más de 10 años de experiencia gestionando contenedores internamente (Borg), y actualmente lo mantiene la Cloud Native Computing Foundation (CNCF).  
 
 #### 1.4.1 ¿Para qué sirve Kubernetes?
 
