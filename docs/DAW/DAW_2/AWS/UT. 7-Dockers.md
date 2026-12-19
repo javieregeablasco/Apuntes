@@ -32,6 +32,8 @@ schedule: 96h - 3h/s
 
 ### 1.2 ¿Cómo Funciona Docker?
 
+![Descripción de la imagen](../AWS/ut7/docker/dock-2-3.jpeg){ .original }
+
 - Docker funciona mediante **imágenes**, **contenedores** y **mecanismos de aislamiento a nivel de sistema operativo** gestionados por el motor de ejecución **Docker engine**.
 
 ### 1.3 - Conceptos clave de docker
@@ -170,6 +172,8 @@ Principio fundamental: el usuario declara el **estado deseado** y Kubernetes tra
 1. **Namespace**: organiza y aísla recursos dentro del cluster (útil con varios equipos o proyectos).
 
 1. **Volúmenes**: almacenamiento para los Pods. Algunos (`emptyDir`) se borran con el Pod; para datos persistentes se usan **PersistentVolume (PV)** y **PersistentVolumeClaim (PVC)**.
+
+
 
 ## **2 - ¿Cómo desplegar contenedores en AWS?**
 
