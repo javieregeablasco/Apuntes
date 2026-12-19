@@ -36,7 +36,7 @@ schedule: 96h - 3h/s
 
 ### 1.3 - Conceptos clave de docker
 
-![Descripción de la imagen](../AWS/ut7/doc-2.png){ .original }
+<!-- ![Descripción de la imagen](../AWS/ut7/doc-2.png){ .original } -->
 ![Descripción de la imagen](../AWS/ut7/docker/dock-2-2.jpeg){ .original }
 
 !!! tip "Docker Engine"
@@ -50,10 +50,11 @@ schedule: 96h - 3h/s
 
 !!! tip "Imagen:"  
 
-    - **La imagen** es **una plantilla de solo lectura** que se utiliza para **crear contenedores**. A partir de una imagen pueden crearse **múltiples contenedores**.
-    - Las imágenes, además de tener su sistema de ficheros predefinido, tienen una serie de parámetros predefinidos (comandos, de variables de entorno, etc.) con valores por defecto y que se pueden personalizar en el momento de crear el contenedor.
-    - **Docker Engine** permite crear nuevas imágenes basándose en imágenes existentes, normalmente mediante un **Dockerfile**.
+    - **La imagen** es **una plantilla de solo lectura** que se utiliza para **crear contenedores**. A partir de una misma imagen pueden crearse **múltiples contenedores**.
+    - **Las imágenes**, además de tener su sistema de ficheros predefinido, tienen una serie de parámetros predefinidos (comandos, de variables de entorno, etc.) con valores por defecto y que se pueden personalizar en el momento de crear el contenedor.
     - **Una imagen** está formada por **capas** (layers). Al construir **una nueva imagen**, Docker reutiliza las capas de la imagen original y añade **únicamente las capas modificadas**.  
+    - **Las imágenes** pueden descargarse desde **registros públicos** (Docker Hub) o **privados** (Amazon ECR, GitHub Container Registry, etc.).
+    - **Docker Engine** permite crear nuevas imágenes basándose en imágenes existentes, normalmente mediante un **Dockerfile**.
 
 !!! tip "Contenedor (container):"  
     - Un contenedor es un paquete ejecutable independiente que incluye todo lo necesario para ejecutar una aplicación: código, tiempo de ejecución, herramientas del sistema, librerías y configuración.
@@ -66,7 +67,30 @@ schedule: 96h - 3h/s
         - Es posible referirse a un contenedor usando solo los primeros caracteres de su ID, siempre que dicho prefijo sea único.  
 
 !!! tip "Dockerfile:"  
-    - Un Dockerfile es un archivo de texto que contiene instrucciones para construir una imagen Docker, incluyendo la imagen base, los paquetes necesarios y la configuración del entorno.  
+    - **El Dockerfile** es un archivo de texto plano **sin extensión** que contiene instrucciones para construir una imagen Docker, incluyendo la imagen base, los paquetes necesarios y la configuración del entorno.
+    !!! abstract "Ejemplo de Dockerfile"
+        ```bash
+        # Elige la imagen base
+        FROM node:20-alpine
+
+        # Fija el directorio de trabajo dentro del contenedor
+        WORKDIR /app
+        
+        # Copia los archivos de dependencias
+        COPY package*.json ./
+        
+        # Instala solo las dependencias de producción
+        RUN npm ci --omit=dev
+        
+        # Copia el resto del código
+        COPY . .
+        
+        # Documenta el puerto que usa la aplicación
+        EXPOSE 3000
+        
+        # Comando que se ejecuta al iniciar el contenedor
+        CMD ["node", "server.js"]
+        ``` 
 
 !!! tip "Registro (registry):"
     - Las imágenes Docker se almacenan en registros, que actúan como repositorios de imágenes de contenedores.
