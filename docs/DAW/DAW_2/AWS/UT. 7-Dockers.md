@@ -226,17 +226,17 @@ Docker sigue una arquitectura **cliente-servidor** formada por tres partes: el *
         - Define cuántas réplicas de un Pod se necesitan, cómo se actualizan (rolling updates) y cómo se mantienen en ejecución.
         - Gestiona los Pods mediante un **ReplicaSet**.
 
-    !!! abstract ":three: - Service"
+    !!! abstract ":four: - Service"
         - Abstracción de red que da una IP y un nombre DNS estables a un conjunto de Pods y reparte el tráfico entre ellos.
         - Tipos comunes:
             1. **ClusterIP**: accesible solo dentro del cluster (por defecto).
             1. **NodePort**: abre un puerto en todos los nodos para acceder desde fuera.
             1. **LoadBalancer**: crea un balanceador externo en proveedores cloud (por ejemplo, AWS).
 
-    !!! abstract ":four: - Namespace"
+    !!! abstract ":five: - Namespace"
         - Organiza y aísla recursos dentro del cluster (útil con varios equipos o proyectos).
 
-    !!! abstract ":five: - Volúmenes"
+    !!! abstract ":six: - Volúmenes"
         - Almacenamiento para los Pods.
         - Algunos (`emptyDir`) se borran con el Pod.
         - Para datos persistentes se usan **PersistentVolume (PV)** y **PersistentVolumeClaim (PVC)**.
