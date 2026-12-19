@@ -144,6 +144,7 @@ Docker sigue una arquitectura **cliente-servidor** formada por tres partes: el *
     | `docker build` | Construye una **imagen** a partir de un Dockerfile (la imagen queda almacenada en el host).|
     | `docker pull` | **Descarga** una imagen desde el registro (la imagen se guarda en el host).|
     | `docker run` | **Crea y arranca un contenedor** a partir de una imagen. |
+    | `docker push`| Hace el camino inverso a `pull`: **Sube** una imagen del host al registro.|
 
 !!! example "Qué ocurre al ejecutar `docker run redis`"
     1. El cliente envía la orden al daemon.
@@ -154,8 +155,6 @@ Docker sigue una arquitectura **cliente-servidor** formada por tres partes: el *
 !!! note "Ideas clave"
     - Cliente y daemon pueden estar en la **misma máquina** o en máquinas distintas (el cliente puede controlar un daemon remoto).
     - Las **imágenes** del host son plantillas de solo lectura; de una misma imagen se pueden crear **varios contenedores** (en el diagrama, dos contenedores a partir de las imágenes locales).
-    - Las flechas **discontinuas** representan operaciones con el registro y la construcción de imágenes; la flecha **continua** de `docker run` representa la creación del contenedor.
-    - `docker push` (no aparece en el diagrama) hace el camino inverso a `pull`: **sube** una imagen del host al registro.
 
 ### 1.4 Kubernetes
 
