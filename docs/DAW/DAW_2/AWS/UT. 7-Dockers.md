@@ -251,9 +251,11 @@ Docker sigue una arquitectura **cliente-servidor** formada por tres partes: el *
     1. Orquestar y escalar aplicaciones.
     1. Ejecutar contenedores con o sin gestión directa de servidores, según el servicio utilizado.
 
-- En el caso de **Amazon ECS (Elastic Container Service)**, el proceso general de despliegue es el siguiente:
-![img](./ut7/img-7-1.png)
-
+!!! tip "Amazon ECS (Elastic Container Service)"
+    - **ECS** permite desplegar contenedores en AWS.
+    - El proceso general de despliegue es el siguiente:
+        ![img](./ut7/img-7-1.png)
+<!--
     !!! tip "Pasos generales para desplegar un contenedor en AWS (ECS)"
         - Crear **la imagen del contenedor** (Dockerfile y docker build).
         - Crear **un repositorio en Amazon ECR**, autenticar Docker, etiquetar y subir la imagen (docker push).
@@ -261,7 +263,8 @@ Docker sigue una arquitectura **cliente-servidor** formada por tres partes: el *
         - Definir **la Task Definition** (imagen, CPU, memoria, puertos, variables de entorno, logs, roles).
         - Preparar la red (VPC, subredes y grupos de seguridad), si no se usa la VPC por defecto.
         - Crear un **clúster ECS** y elegir el tipo de capacidad (Fargate o EC2).
-        - Crear un **servicio ECS**, que lanza y mantiene las tareas, gestiona el escalado y la disponibilidad, y opcionalmente se integra con un balanceador de carga.
+        - Crear un **servicio ECS**, que lanza y mantiene las tareas, gestiona el escalado y la disponibilidad, y opcionalmente se integra con un balanceador de carga. 
+-->
 
 ### 2.1 Amazon ECR (Elastic Container Registry)
 
