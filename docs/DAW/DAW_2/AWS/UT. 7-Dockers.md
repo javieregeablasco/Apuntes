@@ -29,6 +29,8 @@ schedule: 96h - 3h/s
 
 - Docker es una plataforma que permite crear, empaquetar y ejecutar aplicaciones dentro de **contenedores**.  
 - **Un contenedor** es un entorno aislado que contiene todo lo necesario para ejecutar una aplicación: código, librerías, configuraciones y dependencias.
+- El punto de partida es el **Dockerfile**, documento de texto, sobre el cual docker crea un imagen. El contenedor resultante es una imagen en ejecución.  
+- El flujo habitual parte de un **Dockerfile** (archivo de texto con instrucciones), a partir del cual Docker construye una **imagen**. Un **contenedor** es una instancia en ejecución de esa imagen.
 
 ### 1.2 ¿Cómo Funciona Docker?
 
