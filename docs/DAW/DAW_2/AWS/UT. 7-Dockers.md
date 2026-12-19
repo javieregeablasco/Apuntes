@@ -156,11 +156,19 @@ Docker sigue una arquitectura **cliente-servidor** formada por tres partes: el *
     - Cliente y daemon pueden estar en la **misma máquina** o en máquinas distintas (el cliente puede controlar un daemon remoto).
     - Las **imágenes** del host son plantillas de solo lectura. De una misma imagen se pueden crear **varios contenedores**.
 
-### 1.4 Kubernetes
+### 1.3 Kubernetes
 
 ![Descripción de la imagen](../AWS/ut7/docker/dock-2-5.jpeg){ .original }
 
 - Kubernetes es un sistema que gestiona clusters de servidores y se encarga de ejecutar contenedores (normalmente Docker o cualquier imagen compatible con el estándar OCI) de forma:
+
+    1. Distribuida
+    1. Resiliente
+    1. Escalable
+    1. Automatizada
+
+!!! tip ""
+    Kubernetes es un sistema que gestiona clusters de servidores y se encarga de ejecutar contenedores (normalmente Docker o cualquier imagen compatible con el estándar OCI) de forma:
 
     1. Distribuida
     1. Resiliente
