@@ -154,7 +154,7 @@ Docker sigue una arquitectura **cliente-servidor** formada por tres partes: el *
 
 !!! note "Ideas clave"
     - Cliente y daemon pueden estar en la **misma máquina** o en máquinas distintas (el cliente puede controlar un daemon remoto).
-    - Las **imágenes** del host son plantillas de solo lectura; de una misma imagen se pueden crear **varios contenedores** (en el diagrama, dos contenedores a partir de las imágenes locales).
+    - Las **imágenes** del host son plantillas de solo lectura; de una misma imagen se pueden crear **varios contenedores**.
 
 ### 1.4 Kubernetes
 
