@@ -154,7 +154,7 @@ Docker sigue una arquitectura **cliente-servidor** formada por tres partes: el *
 
 !!! note "Ideas clave"
     - Cliente y daemon pueden estar en la **misma máquina** o en máquinas distintas (el cliente puede controlar un daemon remoto).
-    - Las **imágenes** del host son plantillas de solo lectura; de una misma imagen se pueden crear **varios contenedores**.
+    - Las **imágenes** del host son plantillas de solo lectura. De una misma imagen se pueden crear **varios contenedores**.
 
 ### 1.4 Kubernetes
 
@@ -203,8 +203,6 @@ Principio fundamental: el usuario declara el **estado deseado** y Kubernetes tra
 1. **Namespace**: organiza y aísla recursos dentro del cluster (útil con varios equipos o proyectos).
 
 1. **Volúmenes**: almacenamiento para los Pods. Algunos (`emptyDir`) se borran con el Pod; para datos persistentes se usan **PersistentVolume (PV)** y **PersistentVolumeClaim (PVC)**.
-
-
 
 ## **2 - ¿Cómo desplegar contenedores en AWS?**
 
