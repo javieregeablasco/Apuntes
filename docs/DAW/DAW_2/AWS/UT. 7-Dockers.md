@@ -69,25 +69,25 @@ schedule: 96h - 3h/s
 !!! tip "Dockerfile:"  
     - **El Dockerfile** es un archivo de texto plano **sin extensión** que contiene instrucciones para construir una imagen Docker, incluyendo la imagen base, los paquetes necesarios y la configuración del entorno.
     !!! abstract "Ejemplo de Dockerfile"
-        ```bash
+        ```dockerfile
         # Elige la imagen base
         FROM node:20-alpine
 
         # Fija el directorio de trabajo dentro del contenedor
         WORKDIR /app
-        
+
         # Copia los archivos de dependencias
         COPY package*.json ./
-        
+
         # Instala solo las dependencias de producción
         RUN npm ci --omit=dev
-        
+
         # Copia el resto del código
         COPY . .
-        
+
         # Documenta el puerto que usa la aplicación
         EXPOSE 3000
-        
+
         # Comando que se ejecuta al iniciar el contenedor
         CMD ["node", "server.js"]
         ``` 
