@@ -27,6 +27,8 @@ schedule: 96h - 3h/s
 
 ### 1.1 Introducción
 
+![Descripción de la imagen](../AWS/ut7/docker/dock-2-3.jpeg){ .original }
+
 - Docker es una plataforma que permite crear, empaquetar y ejecutar aplicaciones dentro de **contenedores**.  
 - **Un contenedor** es un entorno aislado que contiene todo lo necesario para ejecutar una aplicación: código, librerías, configuraciones y dependencias.
 - El punto de partida es el **Dockerfile**, documento de texto, sobre el cual docker crea un imagen. El contenedor resultante es una imagen en ejecución.  
@@ -34,7 +36,98 @@ schedule: 96h - 3h/s
 
 ### 1.2 ¿Cómo Funciona Docker?
 
-![Descripción de la imagen](../AWS/ut7/docker/dock-2-3.jpeg){ .original }
+- Docker funciona mediante **imágenes**, **contenedores** y **mecanismos de aislamiento a nivel de sistema operativo** gestionados por el motor de ejecución **Docker engine**.
+
+### 1.3 - Conceptos clave de docker
+
+<!-- ![Descripción de la imagen](../AWS/ut7/doc-2.png){ .original } -->
+<!-- ![Descripción de la imagen](../AWS/ut7/docker/dock-2-2.jpeg){ .original } -->
+![Descripción de la imagen](../AWS/ut7/docker/dock-2-4.jpeg){ .original }
+
+!!! tip "Docker Engine"
+    - Docker Engine es el motor de contenedores de Docker.
+    - Utiliza funciones del kernel de Linux (**namespaces** para el aislamiento y **cgroups** para limitar recursos) para crear entornos aislados llamados contenedores.
+
+    !!! abstract "Docker Engine está compuesto por:"
+        - **Docker Daemon (`dockerd`)**: proceso en segundo plano que construye imágenes, ejecuta y supervisa contenedores, gestiona redes, volúmenes y almacenamiento, y descarga imágenes desde registros (Docker Hub, Amazon ECR, etc.).
+        - **API REST**: interfaz por la que los clientes se comunican con el daemon.
+        - **Docker CLI (`docker`)**: cliente de línea de comandos que envía órdenes al daemon a través de la API.
+
+!!! tip "Imagen:"  
+
+    - **La imagen** es **una plantilla de solo lectura** que se utiliza para **crear contenedores**. A partir de una misma imagen pueden crearse **múltiples contenedores**.
+    - **Las imágenes**, además de tener su sistema de ficheros predefinido, tienen una serie de parámetros predefinidos (comandos, de variables de entorno, etc.) con valores por defecto y que se pueden personalizar en el momento de crear el contenedor.
+    - **Una imagen** está formada por **capas** (layers). Al construir **una nueva imagen**, Docker reutiliza las capas de la imagen original y añade **únicamente las capas modificadas**.  
+    - **Las imágenes** pueden descargarse desde **registros públicos** (Docker Hub) o **privados** (Amazon ECR, GitHub Container Registry, etc.).
+    - **Docker Engine** permite crear nuevas imágenes basándose en imágenes existentes, normalmente mediante un **Dockerfile**.
+
+!!! tip "Contenedor (container):"  
+    - Un contenedor es un paquete ejecutable independiente que incluye todo lo necesario para ejecutar una aplicación: código, tiempo de ejecución, herramientas del sistema, librerías y configuración.
+    - Los contenedores comparten el kernel del sistema anfitrión, lo que los hace ligeros y eficientes.  
+    !!! abstract "Características de un contenedor"
+        - Son instancias ejecutables de una imagen.  
+        - Pueden ser creados, arrancados, detenidos, reiniciados y eliminados.
+        - Cada contenedor Docker posee un identificador único (ID) de 64 caracteres (normalmente se utiliza la versión corta de 12 caracteres).
+        - Los comandos de Docker aceptan tanto el ID completo como el reducido.
+        - Es posible referirse a un contenedor usando solo los primeros caracteres de su ID, siempre que dicho prefijo sea único.  
+
+!!! tip "Dockerfile:"  
+    - **El Dockerfile** es un archivo de texto plano **sin extensión** que contiene instrucciones para construir **una imagen**, incluyendo **la imagen base**, los paquetes necesarios y la configuración del entorno.
+    !!! abstract "Ejemplo de Dockerfile"
+        ```dockerfile
+        # Elige la imagen base
+        FROM node:20-alpine
+
+        # Fija el directorio de trabajo dentro del contenedor
+        WORKDIR /app
+
+        # Copia los archivos de dependencias
+        COPY package*.json ./
+
+        # Instala solo las dependencias de producción
+        RUN npm ci --omit=dev
+
+        # Copia el resto del código
+        COPY . .
+
+        # Documenta el puerto que usa la aplicación
+        EXPOSE 3000
+
+        # Comando que se ejecuta al iniciar el contenedor
+        CMD ["node", "server.js"]
+        ``` 
+
+!!! tip "Registro (registry):"
+    - **Las imágenes Docker se almacenan en registros**, que actúan como repositorios de imágenes de contenedores.
+    - [**Docker Hub**](https://hub.docker.com/) es el registro público más conocido, aunque las organizaciones suelen emplear registros privados como **AWS ECR**.  
+
+!!! tip "Contenerización:"
+    - El proceso de empaquetar una aplicación y todas sus dependencias en un contenedor se conoce como contenerización.
+    - Gracias a ello, los contenedores pueden ejecutarse de forma uniforme en cualquier sistema que disponga de Docker.
+
+!!! tip "Resiliencia y escalabilidad"
+    - Los contenedores son ligeros y portátiles, lo que permite **escalar aplicaciones** fácilmente creando múltiples instancias de un mismo contenedor. Para gestionar esas réplicas y repartir la carga se utilizan orquestadores (Docker Compose, Docker Swarm, Kubernetes, Amazon ECS...).
+    - Los contenedores pueden reiniciarse automáticamente si fallan, siempre que se configure una **política de reinicio** (`--restart`) o los gestione un orquestador. Esto contribuye a la **resiliencia** de las aplicaciones.
+
+!!! tip "Contenedores efímeros y persistencia de datos"
+    - Los contenedores son **efímeros**: los cambios que se realizan en su sistema de ficheros se guardan en una capa de escritura que **se pierde cuando el contenedor se elimina** (`docker rm`). Al detenerlo y volver a arrancarlo, los datos se conservan.
+    - Por eso, las aplicaciones en contenedores deberían ser **sin estado (stateless)** y guardar los datos importantes fuera del contenedor.
+
+    !!! abstract "Formas de conseguir persistencia"
+        - **Volúmenes (volumes):** almacenamiento gestionado por Docker, independiente del ciclo de vida del contenedor. Es la opción recomendada.
+        - **Bind mounts:** montan en el contenedor una carpeta concreta del sistema anfitrión. Útiles en desarrollo.
+        - **tmpfs:** almacenamiento en memoria RAM, **no persistente**. Se usa para datos temporales o sensibles.
+
+    !!! example "Ejemplos"
+        ```bash
+        # Volumen gestionado por Docker
+        docker volume create datos
+        docker run -d -v datos:/var/lib/mysql mysql:8
+
+        # Bind mount (carpeta del host)
+        docker run -d -v /home/usuario/web:/usr/share/nginx/html nginx
+        ```
+### 1.2 ¿Cómo Funciona Docker?
 
 - Docker funciona mediante **imágenes**, **contenedores** y **mecanismos de aislamiento a nivel de sistema operativo** gestionados por el motor de ejecución **Docker engine**.
 
