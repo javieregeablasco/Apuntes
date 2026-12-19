@@ -100,6 +100,29 @@ schedule: 96h - 3h/s
     - El proceso de empaquetar una aplicación y todas sus dependencias en un contenedor se conoce como contenerización.
     - Gracias a ello, los contenedores pueden ejecutarse de forma uniforme en cualquier sistema que disponga de Docker.
 
+!!! tip "Resiliencia y escalabilidad"
+    - Los contenedores son ligeros y portátiles, lo que permite **escalar aplicaciones** fácilmente creando múltiples instancias de un mismo contenedor. Para gestionar esas réplicas y repartir la carga se utilizan orquestadores (Docker Compose, Docker Swarm, Kubernetes, Amazon ECS...).
+    - Los contenedores pueden reiniciarse automáticamente si fallan, siempre que se configure una **política de reinicio** (`--restart`) o los gestione un orquestador. Esto contribuye a la **resiliencia** de las aplicaciones.
+
+!!! tip "Contenedores efímeros y persistencia de datos"
+    - Los contenedores son **efímeros**: los cambios que se realizan en su sistema de ficheros se guardan en una capa de escritura que **se pierde cuando el contenedor se elimina** (`docker rm`). Al detenerlo y volver a arrancarlo, los datos se conservan.
+    - Por eso, las aplicaciones en contenedores deberían ser **sin estado (stateless)** y guardar los datos importantes fuera del contenedor.
+
+    !!! abstract "Formas de conseguir persistencia"
+        - **Volúmenes (volumes):** almacenamiento gestionado por Docker, independiente del ciclo de vida del contenedor. Es la opción recomendada.
+        - **Bind mounts:** montan en el contenedor una carpeta concreta del sistema anfitrión. Útiles en desarrollo.
+        - **tmpfs:** almacenamiento en memoria RAM, **no persistente**. Se usa para datos temporales o sensibles.
+
+    !!! example "Ejemplos"
+        ```bash
+        # Volumen gestionado por Docker
+        docker volume create datos
+        docker run -d -v datos:/var/lib/mysql mysql:8
+
+        # Bind mount (carpeta del host)
+        docker run -d -v /home/usuario/web:/usr/share/nginx/html nginx
+        ```
+
 ### 1.4 Kubernetes
 
 - Kubernetes es un sistema que gestiona clusters de servidores y se encarga de ejecutar contenedores (normalmente Docker o cualquier imagen compatible con el estándar OCI) de forma:
