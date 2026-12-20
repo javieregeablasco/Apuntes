@@ -389,7 +389,7 @@ Docker sigue una arquitectura **cliente-servidor** formada por tres partes: el *
 
 - Al ya disponer de la imagen, no es necesario ejecutar el segundo comando.
 
-- Ejecutamos el comando 3 con el que etiquetaremos la imagen que subiremos al repositorio. Sí cambiaremos el nombre de la imagen así como la versión para poder modificarla.  
+- Ejecutamos el comando 3 con el que etiquetaremos la imagen que subiremos al repositorio. Cambiaremos el nombre de la imagen así como la versión para poder modificarla.  
 
     ![Descripción de la imagen](../AWS/ut7/ECR-7.png){ .cien }
 
@@ -409,16 +409,24 @@ Docker sigue una arquitectura **cliente-servidor** formada por tres partes: el *
 
 ### 4.1 Introducción
 
-- Después de crear el repositorio y subir nuestra imagen, deberemos levantar nuestro contenedor.
-- En la siguiente infografía se pueden ver los pasos a seguir.
+!!! tip "Amazon ECS (Elastic Container Service) es el servicio de AWS para ejecutar y orquestar contenedores Docker de forma gestionada."
+    1. **ECS** permite desplegar aplicaciones en contenedores y se encarga de tareas como el arranque, la supervisión, el escalado y la recuperación de los contenedores. Con **Fargate** no es necesario administrar servidores y con **EC2** sí se desea administrar las instancias.
+    1. Las aplicaciones se ejecutan dentro de **clústeres**, utilizando **infraestructura EC2** (con mayor control) o **Fargate (modelo serverless)**.
 
-![ecs](./ut7/img-7-2.png)
+!!! tip "Proceso de creación de un contenedor en AWS"
+    - El proceso general de despliegue es el siguiente:
+        ![img](./ut7/img-7-2.png){.margintop10 .sietecinco }
 
-- **Amazon ECS** (Elastic Container Service) es el servicio de AWS para ejecutar y orquestar contenedores Docker de forma gestionada.
+<!-- - Después de crear el repositorio y subir nuestra imagen, deberemos levantar nuestro contenedor. -->
+<!-- - En la siguiente infografía se pueden ver los pasos a seguir. -->
 
-- **ECS** permite desplegar aplicaciones en contenedores y se encarga de tareas como el arranque, la supervisión, el escalado y la recuperación de los contenedores. Con **Fargate** no es necesario administrar servidores y con **EC2** sí se desea administrar las instancias.
+<!-- ![ecs](./ut7/img-7-2.png) -->
 
-- Las aplicaciones se ejecutan dentro de **clústeres**, utilizando **infraestructura EC2** (con mayor control) o **Fargate (modelo serverless)**.
+<!-- - **Amazon ECS** (Elastic Container Service) es el servicio de AWS para ejecutar y orquestar contenedores Docker de forma gestionada. -->
+
+<!-- - **ECS** permite desplegar aplicaciones en contenedores y se encarga de tareas como el arranque, la supervisión, el escalado y la recuperación de los contenedores. Con **Fargate** no es necesario administrar servidores y con **EC2** sí se desea administrar las instancias. -->
+
+<!-- - Las aplicaciones se ejecutan dentro de **clústeres**, utilizando **infraestructura EC2** (con mayor control) o **Fargate (modelo serverless)**. -->
 
 ### 4.2 Acceder a ECS
 
