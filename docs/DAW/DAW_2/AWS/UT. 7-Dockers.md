@@ -410,7 +410,8 @@ Docker sigue una arquitectura **cliente-servidor** formada por tres partes: el *
 ### 4.1 Introducción
 
 !!! tip "Amazon ECS (Elastic Container Service) es el servicio de AWS para ejecutar y orquestar contenedores Docker de forma gestionada."
-    1. **ECS** permite desplegar aplicaciones en contenedores y se encarga de tareas como el arranque, la supervisión, el escalado y la recuperación de los contenedores. Con **Fargate** no es necesario administrar servidores y con **EC2** sí se desea administrar las instancias.
+    1. **ECS** permite desplegar aplicaciones en contenedores y se encarga de tareas como el arranque, la supervisión, el escalado y la recuperación de los contenedores.
+    1. Con **Fargate** no es necesario administrar servidores y con **EC2** sí se desea administrar las instancias.
     1. Las aplicaciones se ejecutan dentro de **clústeres**, utilizando **infraestructura EC2** (con mayor control) o **Fargate (modelo serverless)**.
 
 !!! tip "Proceso de creación de un contenedor en AWS"
