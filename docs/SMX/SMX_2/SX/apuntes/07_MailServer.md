@@ -295,15 +295,15 @@ schedule: 233h - 7h/w
 #### 8.2.2 Paso 2 - El servidor de origen (instancia 2)
 
 !!! note "Idea principal"
-    - El servidor del dominio de origen autentica al usuario, guarda el mensaje en una cola, **busca en el DNS el servidor de destino** y se lo entrega.
-    - En el servidor de origen entre en juego 2 aplicaciones:
+    - El servidor del dominio de origen autentica al usuario, guarda el mensaje en una cola, **busca en el DNS, el servidor de destino** y se lo entrega.
+    - En el servidor de origen entran en juego 2 aplicaciones:
         - **Postfix**, que recibe el mensaje del cliente y lo entrega al siguiente servidor.
         - **Dovecot**, que autentica al usuario y deposita el mensaje en su buzón.  
 
 !!! success "Como funciona la autenticación"
     1. **swaks** se identifica con **AUTH LOGIN** usando el **usuario** `alumno` (sin dominio) y la contraseña.
     1. **Postfix**, que no tiene lista de usuarios, pregunta a Dovecot por un socket interno (/var/spool/postfix/private/auth).
-    1. **Dovecot** comprueba esas credenciales con el sistema operativo (PAM). En la instancia 2 existe un usuario Linux llamado alumno que se creó durante el lanzamiento de la plantilla de AWS en CloudFormation.
+    1. **Dovecot** comprueba esas credenciales con el sistema operativo (PAM). En la instancia 2 existe un usuario llamado alumno (que se creó durante el lanzamiento de la plantilla de AWS en CloudFormation).
     1. **Si coincide**, Dovecot responde que es válido y Postfix contesta `235 2.7.0 Authentication successful`.
     1. El cliente ya ha terminado su trabajo: a partir de aquí, es **Postfix** quien se encarga de que el mensaje llegue a su destino, aunque el cliente se desconecte.
 
@@ -321,22 +321,22 @@ schedule: 233h - 7h/w
 
 !!! tip "Seguir un mensaje por su identificador"
     ```bash
-    sudo grep ID /var/log/mail.log
+    sudo grep <ID> /var/log/mail.log
     ```
     - Sustituir `<ID>` por el identificador de cola que anotaste en el paso 1, por ejemplo `4A1B2C3D4E`.
 
 !!! tip "Tareas a realizar"
     !!! abstract "Entender el protocolo:"
         - **Enviar** un correo desde la instancia 1 y **anotar** su identificador de cola.
-        - **Acceder** al tratamiento de un mensaje por su identificador o leyendo el `log` de **Postfix**.  
-        - **Seguir** ese mensaje en el log de la instancia 2. Se debería ver, en este orden:
+        - ==**Acceder** al tratamiento de un mensaje por su identificador== o leyendo el `log` de **Postfix**.  
+        - ==**Seguir** ese mensaje en el log de la instancia 2==. Se debería ver, en este orden:  
         :one: `postfix/submission/smtpd[PID]: ID:...`: Se ha establecido la conexión con el cliente y se ha recibido el mensaje.  
         :two: `postfix/cleanup[PID]: ID:...`: Se ha procesado el mensaje y se ha puesto en cola.  
         :three: `postfix/qmgr[PID]: ID:...`: Se ha sacado de la cola y se ha enviado al servidor de destino.  
         :four: `postfix/smtp[PID]: ID:...`: Se ha establecido la conexión con el servidor de destino y se ha entregado el mensaje.  
         :five: `postfix/qmgr[PID]`: Se ha eliminado el mensaje de la cola.  
 
-        - **Buscar** `sasl_username` y `sasl_method`     
+        - ==**Buscar**== `sasl_username` y `sasl_method`:     
         :one: → **sasl_username=alumno**: el servidor sabe quién envía porque se ha autenticado.  
         :two: → **sasl_method=LOGIN**: el método de autenticación que ha usado.
 
@@ -351,7 +351,7 @@ schedule: 233h - 7h/w
         - `postqueue -p` muestra los mensajes que están en cola.
         - `postqueue -f` fuerza a Postfix a reintentar la entrega inmediatamente, sin esperar al siguiente intento automático.
 
-    !!! question "Preguntas a responder"
+    !!! question "==Preguntas a responder=="
         1.  ¿Qué diferencia hay entre el puerto 25 y el 587 en este servidor?
         2.  ¿Cómo sabe el servidor a qué máquina entregar el mensaje?
         3.  En el experimento, ¿qué vió el usuario en el cliente? ¿Por qué?
@@ -394,7 +394,7 @@ El mismo programa escucha en dos puertos con reglas distintas: el 587 exige TLS 
         - Desde la instancia 1 enviar un correo al destinatario `TU-NOMBRE@mre.es` con `--server mail.mre.es --port 25`
         - Buscar la línea donde aparece el rechazo en la instancia 3 y ==realizar captura de pantalla==.
 
-    !!! abstract "Experimento :two: El servidor no es un relé abierto, solo acepta correos para su dominio"
+    !!! abstract "Experimento :two:: El servidor no es un relé abierto, solo acepta correos para su dominio"
         - Lanzar un script con:  
         ```bash
         swaks --to alumno@gmail.com \
@@ -404,7 +404,7 @@ El mismo programa escucha en dos puertos con reglas distintas: el 587 exige TLS 
         ```
         - Observar y ==Realizar captura de pantalla== de como el servidor responde `Relay access denied`: Solo acepta correo para su dominio.
 
-    !!! abstract "Experimento :three: Suplantación del remitente:"
+    !!! abstract "Experimento :three:: Suplantación del remitente:"
         - Lanzar un script con
         ```bash
         swaks --to serenred@mre.es --from director@edu.gva.es \
@@ -414,7 +414,7 @@ El mismo programa escucha en dos puertos con reglas distintas: el 587 exige TLS 
         - Comprobar y ==Realizar captura de pantalla== de como el servidor lo acepta, aunque **ese remitente no exista** y nadie ha demostrado ser él. 
         - Esto es el spoofing, y el motivo de que existan **SPF**, **DKIM** y **DMARC** (aquí no están configurados).
 
-    !!! question "Preguntas a responder"
+    !!! question "==Preguntas a responder=="
         1. ¿Por qué este servidor no pide contraseña y el de la instancia 2 sí?
         1. ¿Qué diferencia hay entre el identificador de cola y el message-id?
         1. ¿Qué riesgo tiene que un servidor acepte cualquier remitente?
@@ -482,7 +482,7 @@ El mismo programa escucha en dos puertos con reglas distintas: el 587 exige TLS 
           PASS TU_CONTRASEÑA
           ```
 
-    !!! question "Preguntas a responder"
+    !!! question "==Preguntas a responder=="
         1. ¿Cuántas líneas Received: hay? ¿Por qué esa cantidad?
         1. ¿Por qué cambia el fichero de new a cur?
         1.  Si leyeras el correo desde el móvil y el ordenador, ¿qué protocolo mantendría ambos al día?
@@ -504,20 +504,20 @@ El mismo programa escucha en dos puertos con reglas distintas: el 587 exige TLS 
     - Veremos las carpetas del buzón y el mensaje completo.
     - Localizar la línea **Received** y las cabeceras **From**, **To**, **Subject**, **Date** y **Message-ID**.
 
-!!! tip "Ver la conversación IMAP""
-    - Para evidenciar el mecanismo de consulta, podemos usar `curl` para hablar IMAP con el servidor.
+!!! tip "Ver la conversación IMAP"
+    - Para evidenciar el mecanismo de consulta, podemos usar `curl` para hablar IMAP con el servidor.  
     ```bash
     curl -v -k -u serenred:TU_CONTRASEÑA "imaps://buzon.mre.es/INBOX;UID=1"
-    ´´´
+    ```
 
     !!! abstract "Explicación de la línea de comandos"
-        - Con -v aparece el diálogo: líneas > (lo que envía el cliente) y < (lo que responde el servidor).
-        - Buscar **LOGIN**, **SELECT** y **FETCH**, los mismos comandos que escribiste a mano en el paso 4. 
-    - El cliente de correo es, en esencia, un programa que habla IMAP.
+        - Con -v aparece el diálogo: líneas `> (lo que envía el cliente)` y `< (lo que responde el servidor)`.
+        - ==Buscar **LOGIN**, **SELECT** y **FETCH**, los mismos comandos que escribiste a mano en el paso 4==. 
+    !!! info "El cliente de correo es, en esencia, un programa que habla IMAP"
 
 !!! tip "¿Cómo encuentra el servidor?"
     - El cliente usa el registro A del buzón. El MX solo lo usan los servidores para decidir a dónde enviar.
-    - Comprobarlo con:
+    - ==Comprobarlo con==:
     ```bash
     dig +short A buzon.mre.es
     dig +short MX mre.es
