@@ -411,8 +411,7 @@ Docker sigue una arquitectura **cliente-servidor** formada por tres partes: el *
 
 !!! tip "Amazon ECS (Elastic Container Service) es el servicio de AWS para ejecutar y orquestar contenedores Docker de forma gestionada."
     1. **ECS** permite desplegar aplicaciones en contenedores y se encarga de tareas como el arranque, la supervisión, el escalado y la recuperación de los contenedores.
-    1. Con **Fargate** no es necesario administrar servidores y con **EC2** sí se desea administrar las instancias.
-    1. Las aplicaciones se ejecutan dentro de **clústeres**, utilizando **infraestructura EC2** (con mayor control) o **Fargate (modelo serverless)**.
+    1. Las aplicaciones se ejecutan dentro de **clústeres**, utilizando **infraestructura EC2** (con mayor control) o **Fargate (modelo serverless)** sí no se desea administrar las instancias.
 
 !!! tip "Proceso de creación de un contenedor en AWS"
     - El proceso general de despliegue es el siguiente:
@@ -448,20 +447,30 @@ Docker sigue una arquitectura **cliente-servidor** formada por tres partes: el *
 
 ### 4.4 Crear una tarea a partir de una definición de tarea
 
-- Una **tarea (Task)** es una **instancia en ejecución** de una **definición de tarea (Task Definition)**, que actúa como plantilla.
+- Una **tarea (Task)** es una **instancia en ejecución** de una **definición de tarea (Task Definition)**.
+- Una definición de tarea es la plantilla (en JSON o YAML) que describe cómo ejecutar contenedores en AWS.
 
-- La definición de tarea especifica:
+- La definición de tarea especifica, entre otras cosas:
 
-    1. La imagen del contenedor a ejecutar.
-    2. Los recursos asignados (CPU y memoria).
-    3. Los puertos, las variables de entorno y otros parámetros (tipo de lanzamiento, roles IAM, configuración de logs, etc.).
+    1. **Contenedores** (hasta 10): imagen, puertos, variables de entorno y comando de arranque.
+    1. **CPU y memoria**: obligatorias a nivel de tarea en Fargate. En EC2 pueden definirse por contenedor.
+    1. **Modo de red**: por ejemplo awsvpc, bridge o host. Fargate exige awsvpc, que da a cada tarea su propia interfaz de red e IP privada.
+    1. **Roles IAM**:
+        - **Task role**: permisos de la aplicación para llamar a servicios de AWS.
+        - **Task execution role**: permisos de ECS para descargar imágenes privadas de ECR, enviar logs o leer secretos.
+    1. **Logs**: normalmente con el driver awslogs hacia CloudWatch.
+    1. **Secretos**: desde Secrets Manager o Parameter Store, sin escribirlos en texto plano.
+    1. **Volúmenes**: por ejemplo EFS para almacenamiento persistente y compartido.
+    1. **Compatibilidad**: requiresCompatibilities indica para qué tipos de infraestructura debe validarse.
+
+!!! warning "Importante"
+    - Las revisiones no se modifican.
+    - Cada cambio genera una nueva revisión de tarea.
 
 - Cuando una tarea se lanza:
 
     1. Se ejecuta en un **clúster ECS**.
     2. Pone en funcionamiento **uno o varios contenedores** según lo definido.
-
-- Las tareas permiten ejecutar aplicaciones como **microservicios**, **aplicaciones web** o procesos puntuales.
 
 - Una tarea puede lanzarse:
 
