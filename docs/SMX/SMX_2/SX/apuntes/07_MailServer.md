@@ -523,7 +523,7 @@ El mismo programa escucha en dos puertos con reglas distintas: el 587 exige TLS 
     dig +short MX mre.es
     ```
 
-#### 8.2.6 Resumen de comandos
+#### 8.2.6 Resumen de comandost
 
 |Función|Comando|
 |-------|-------|
