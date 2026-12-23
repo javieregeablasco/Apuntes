@@ -10,7 +10,7 @@ keywords: SMX, SMR, SX, SR
 schedule: 233h - 7h/w
 ---
 
-![Descripción de la imagen](./img_6/img_6_1.png){ .img2 .marginbottom40}
+![Descripción de la imagen](./img_8/img-8-0.png){ .img2 .marginbottom40}
 
 **Resultados de aprendizaje y criterios de evaluacion que se evaluarán en esta unidad.**  
 
@@ -72,69 +72,234 @@ schedule: 233h - 7h/w
     1. El servidor devuelve una respuesta HTTP.
     1. El navegador interpreta los datos recibidos y muestra la página web.
 
+<!--
 !!! example "Ejemplo de comunicación HTTP/1.1 sobre TCP"
 
     === "Establecimiento TCP"
-        === "Paso :one:"
-            - **El cliente envía SYN**
 
-                ![Cliente envía SYN](./img_8/img-8-3.png){.margintop10}
+        === "Paso :one:"
+
+            **El cliente envía SYN**
+
+            ![Cliente envía SYN](./img_8/img-8-3.png){.margintop10}
 
         === "Paso :two:"
-            - **El servidor responde con SYN-ACK**
 
-                ![Servidor responde con SYN-ACK](./img_8/img-8-3.png){.margintop10}
+            **El servidor responde con SYN-ACK**
+
+            ![Servidor responde con SYN-ACK](./img_8/img-8-3.png){.margintop10}
 
         === "Paso :three:"
-            - **El cliente envía ACK**
 
-                ![Cliente envía ACK](./img_8/img-8-3.png){.margintop10}
+            **El cliente envía ACK**
+
+            ![Cliente envía ACK](./img_8/img-8-3.png){.margintop10}
 
     === "Intercambio HTTP"
-        === "Paso :one:"
-            - **El cliente envía la solicitud GET**
 
-                ![Cliente envía GET](./img_8/img-8-4.png){.margintop10}
+        === "Paso :one:"
+
+            **El cliente envía la solicitud GET**
+
+            ![Cliente envía GET](./img_8/img-8-4.png){.margintop10}
 
         === "Paso :two:"
-            - **El servidor procesa la solicitud GET**
 
-                ![Servidor procesa GET](./img_8/img-8-5.png){.margintop10}
+            **El servidor procesa la solicitud GET**
+
+            ![Servidor procesa GET](./img_8/img-8-5.png){.margintop10}
 
         === "Paso :three:"
-            - **El servidor envía la respuesta 200 (OK)**
 
-                ![Servidor envía 200 OK](./img_8/img-8-6.png){.margintop10}
+            **El servidor envía la respuesta 200 (OK)**
+
+            ![Servidor envía 200 OK](./img_8/img-8-6.png){.margintop10}
 
     === "Cierre TCP"
+
         En HTTP/1.1 la conexión es persistente: puede reutilizarse para varias
         solicitudes y cualquiera de las dos partes puede iniciar el cierre.
         En este ejemplo lo inicia el cliente.
 
         === "Paso :one:"
-            - **El cliente envía FIN**
 
-                ![Cliente envía FIN](./img_8/img-8-7.png){.margintop10}
+            **El cliente envía FIN**
+
+            ![Cliente envía FIN](./img_8/img-8-7.png){.margintop10}
 
         === "Paso :two:"
-            - **El servidor envía ACK**
 
-                ![Servidor envía ACK](./img_8/img-8-8.png){.margintop10}
+            **El servidor envía ACK**
+
+            ![Servidor envía ACK](./img_8/img-8-8.png){.margintop10}
 
         === "Paso :three:"
-            - **El servidor envía FIN**
 
-                ![Servidor envía FIN](./img_8/img-8-9.png){.margintop10}
+            **El servidor envía FIN**
+
+            ![Servidor envía FIN](./img_8/img-8-9.png){.margintop10}
 
         === "Paso :four:"
-            - **El cliente envía el ACK final**
 
-                ![Cliente envía el ACK final](./img_8/img-8-10.png){.margintop10}
+            **El cliente envía el ACK final**
 
-http://www.ejemplo.com/index.html
+            ![Cliente envía el ACK final](./img_8/img-8-10.png){.margintop10}
+-->
 
-El navegador solicita el documento index.html al servidor.
+!!! example "Ejemplo de comunicación HTTP/1.1 sobre TCP"
 
+    === "Establecimiento TCP"
+
+        !!! tip "Paso :one:"
+
+            **El cliente envía SYN**
+
+            ![Cliente envía SYN](./img_8/img-8-3.png)
+
+        !!! tip "Paso :two:"
+
+            **El servidor responde con SYN-ACK**
+
+            ![Servidor responde con SYN-ACK](./img_8/img-8-4.png)
+
+        !!! tip "Paso :three:"
+
+            **El cliente envía ACK**
+
+            ![Cliente envía ACK](./img_8/img-8-5.png)
+
+    === "Intercambio HTTP"
+
+        !!! tip "Paso :one:"
+
+            **El cliente envía la solicitud GET**
+
+            ![Cliente envía GET](./img_8/img-8-6.png)
+
+        !!! tip "Paso :two:"
+
+            **El servidor procesa la solicitud GET**
+
+            ![Servidor procesa GET](./img_8/img-8-7.png)
+
+        !!! tip "Paso :three:"
+
+            **El servidor envía la respuesta 200 (OK)**
+
+            ![Servidor envía 200 OK](./img_8/img-8-8.png)
+
+    === "Cierre TCP"
+
+        En HTTP/1.1 la conexión es persistente: puede reutilizarse para varias solicitudes y cualquiera de las dos partes puede iniciar el cierre.<br>En este ejemplo lo inicia el cliente.
+
+        !!! tip "Paso :one:"
+
+            **El cliente envía FIN**
+
+            ![Cliente envía FIN](./img_8/img-8-9.png)
+
+        !!! tip "Paso :two:"
+
+            **El servidor envía ACK**
+
+            ![Servidor envía ACK](./img_8/img-8-10.png)
+
+        !!! tip "Paso :three:"
+
+            **El servidor envía FIN**
+
+            ![Servidor envía FIN](./img_8/img-8-11.png)
+
+        !!! tip "Paso :four:"
+
+            **El cliente envía el ACK final**
+
+            ![Cliente envía el ACK final](./img_8/img-8-10.png)
+
+## 3 - Resumen de características de HTTP
+
+- Protocolo cliente-servidor: el cliente solicita información y el servidor responde.
+- Sin estado (stateless): cada petición es independiente. El protocolo no recuerda automáticamente las peticiones anteriores.
+- Extensible: permite añadir cabeceras para proporcionar información adicional.
+- Independiente del contenido: puede transportar diferentes tipos de información, como HTML, imágenes, vídeos, documentos PDF o datos JSON.
+
+!!! tip "¿Qué significa que HTTP no tiene estado?"
+    - Imaginemos que un usuario accede a una tienda online:
+        1. Consulta un producto.
+        1. Añade el producto al carrito.
+        1. Accede a otro producto.
+    - HTTP no recuerda automáticamente que el usuario había añadido un producto al carrito.
+    - Para mantener esa información, las aplicaciones web utilizan mecanismos como las **cookies** y las **sesiones**.
+
+## 4 - Comunicación HTTP: Peticiones y respuestas
+
+- Una comunicación HTTP está formada por dos tipos de mensajes:
+    1. **Petición HTTP**: mensaje que envía el cliente al servidor.
+    1. **Respuesta HTTP**: mensaje que envía el servidor al cliente.
+
+### 4.1. Petición HTTP
+
+- Una petición HTTP/1.1 contiene:
+    1. Una línea inicial que indica el método, el recurso solicitado y la versión HTTP.
+    1. Una serie de cabeceras con información adicional.
+    1. Una línea en blanco que separa las cabeceras del contenido.
+    1. Un cuerpo (o body) opcional.
+
+    !!! example "Ejemplo:"
+        ```http
+        GET /index.html HTTP/1.1
+        Host: `www.aules.edu.gva.es`
+        Accept: text/html
+        Accept-Language: es-ES
+        ```
+
+        !!! info "Dónde"
+            |Elemento|Significado|
+            |||
+            |GET|Método utilizado para solicitar información.|
+            |/index.html|Recurso que queremos obtener.|
+            |HTTP/1.1|Versión del protocolo.|
+            |Host|Nombre del servidor al que se dirige la petición.|
+            |Accept|Tipo de contenido que acepta el cliente.|
+            |Accept-Language|Idioma preferido por el cliente.|
+        
+        - La cabecera Host es especialmente importante porque permite que un mismo servidor web aloje diferentes sitios web utilizando una misma dirección IP.
+
+### 4.2. Respuesta HTTP
+
+- Cuando el servidor recibe una petición, devuelve una respuesta.
+
+    !!! example "Ejemplo:"
+        ```http
+        HTTP/1.1 200 OK
+        Content-Type: text/html; charset=UTF-8
+        Content-Length: 1250
+        Server: Apache
+
+        <!DOCTYPE html>
+        <html>
+          <head>
+            <title>Mi página</title>
+          </head>
+          <body>
+            <h1>Hola mundo</h1>
+          </body>
+        </html>
+        ```
+
+        !!! info "Dónde"
+            |Elemento|Significado|
+            |||
+            |HTTP/1.1|Versión del protocolo.|
+            |200 OK|Resultado de la petición.|
+            |Content-Type|Tipo de contenido enviado.|
+            |Content-Length|Tamaño del contenido en bytes.|
+            |Server|Información sobre el servidor web.|
+            |Body|Contenido que ha solicitado el cliente.|
+
+        - En este ejemplo, el servidor ha encontrado el documento solicitado y lo ha enviado al navegador en formato HTML.
+
+## 5 - Cabeceras HTTP
 <!-- https://www.youtube.com/watch?v=s6n5Izpw1OI
 
 https://claude.ai/chat/dffbeaea-79ff-3a4a-8f88-8f1251a4f1c2 
