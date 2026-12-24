@@ -329,6 +329,7 @@ schedule: 233h - 7h/w
 
 !!! tip "Tipos de contenido (MIME)"
     - La cabecera Content-Type permite indicar qué tipo de información se está enviando.
+
     |Tipo MIME|Contenido|
     |||
     |text/html|Página HTML|
@@ -342,8 +343,8 @@ schedule: 233h - 7h/w
     ```http
     Content-Type: image/png
     ```
+    → Indica que el contenido que devuelve el servidor es una imagen PNG.
 
-Indica que el contenido que devuelve el servidor es una imagen PNG.
 
 ## 6 - Códigos de estado HTTP
 
