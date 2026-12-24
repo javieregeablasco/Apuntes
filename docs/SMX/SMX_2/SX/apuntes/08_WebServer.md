@@ -301,41 +301,47 @@ schedule: 233h - 7h/w
 
 ## 5 - Cabeceras HTTP
 
-Las cabeceras (headers) son campos que permiten intercambiar información adicional entre el cliente y el servidor.
+- Las cabeceras (headers) son campos que permiten intercambiar información adicional entre el cliente y el servidor.
 
-Se utilizan para indicar características del contenido, preferencias del cliente, información de la conexión y otras opciones de comunicación.
+- Se utilizan para indicar características del contenido, preferencias del cliente, información de la conexión y otras opciones de comunicación.
 
-Podemos clasificarlas según dónde aparecen.
-Cabeceras de petición
-Cabecera	Función
-Host	Indica el nombre del servidor al que nos dirigimos.
-User-Agent	Identifica el navegador o programa cliente.
-Accept	Indica los formatos de contenido que acepta el cliente.
-Accept-Language	Indica los idiomas preferidos.
-Content-Type	Indica el formato de los datos enviados en el cuerpo de la petición.
-Content-Length	Indica el tamaño del cuerpo enviado.
-Cabeceras de respuesta
-Cabecera	Función
-Content-Type	Indica el formato de los datos devueltos.
-Content-Length	Indica el tamaño del contenido enviado.
-Content-Language	Indica el idioma del contenido.
-Cache-Control	Establece instrucciones para almacenar información en caché.
-Server	Puede identificar el software del servidor web.
-Location	Indica una dirección de destino, por ejemplo, en una redirección.
-Tipos de contenido (MIME)
-La cabecera Content-Type permite indicar qué tipo de información se está enviando.
+- Se pueden clasificar según dónde aparecen.
 
-Algunos ejemplos:
-Tipo MIME	Contenido
-text/html	Página HTML
-text/css	Hoja de estilos CSS
-text/plain	Texto sin formato
-image/jpeg	Imagen JPEG
-image/png	Imagen PNG
-application/pdf	Documento PDF
-application/json	Datos JSON
-Por ejemplo:
-Content-Type: image/png
+!!! tip "Cabeceras de petición"
+    |Cabecera|Función|
+    |||
+    |Host|Indica el nombre del servidor al que nos dirigimos.|
+    |User-Agent|Identifica el navegador o programa cliente.|
+    |Accept|Indica los formatos de contenido que acepta el cliente.|
+    |Accept-Language|Indica los idiomas preferidos.|
+    |Content-Type|Indica el formato de los datos enviados en el cuerpo de la petición.|
+    |Content-Length|Indica el tamaño del cuerpo enviado.|
+
+!!! tip "Cabeceras de respuesta"
+    |Cabecera|Función|
+    |||
+    |Content-Type|Indica el formato de los datos devueltos.|
+    |Content-Length|Indica el tamaño del contenido enviado.|
+    |Content-Language|Indica el idioma del contenido.|
+    |Cache-Control|Establece instrucciones para almacenar información en caché.|
+    |Server|Puede identificar el software del servidor web.|
+    |Location|Indica una dirección de destino, por ejemplo, en una redirección.|
+
+!!! tip "Tipos de contenido (MIME)"
+    - La cabecera Content-Type permite indicar qué tipo de información se está enviando.
+    |Tipo MIME|Contenido|
+    |||
+    |text/html|Página HTML|
+    |text/css|Hoja de estilos CSS|
+    |text/plain|Texto sin formato|
+    |image/jpeg|Imagen JPEG|
+    |image/png|Imagen PNG|
+    |application/pdf|Documento PDF|
+    |application/json|Datos JSON|
+    - Ejemplo:
+    ```http
+    Content-Type: image/png
+    ```
 
 Indica que el contenido que devuelve el servidor es una imagen PNG.
 
