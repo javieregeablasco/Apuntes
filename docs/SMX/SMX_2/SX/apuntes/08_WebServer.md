@@ -447,12 +447,19 @@ schedule: 233h - 7h/w
         - **Cache-Control: no-cache y Pragma: no-cache**: Indican que no se guarde esta redirección en caché.
         - **Connection: close**: Cierra esa conexión HTTP inmediatamente después de enviar la redirección.
 
+!!! example "Ejemplo: Mostrar información detallada de la comunicación:"
+    ```powershell
+    curl.exe -v "http://portal.edu.gva.es/aules/"
+    ```
+    ![img](./img_8/img-8-16.png){.leftsietecinco}
+    !!! abstract "Explicación de la respuesta"
+        - **Resolución y conexión**: portal.edu.gva.es resolvió a 195.77.20.100 (sin IPv6) y se abrió la conexión en el puerto 80 (HTTP) desde tu IP local 192.168.1.193.
+        - **Petición enviada (>)**: Un GET /aules/ HTTP/1.1 con cabecera Host: portal.edu.gva.es y curl/8.23.0.
+        - **Respuesta recibida (<)**: HTTP/1.1 307 Temporary Redirect apuntando con Location: a [https://portal.edu.gva.es/aules/](https://portal.edu.gva.es/aules/), y cierre inmediato de la conexión.
 
-Ejemplo 3. Mostrar información detallada de la comunicación:
-curl -v https://example.com
 
+## HASTA AQUI
 
-Muestra información sobre la conexión y el intercambio HTTP o HTTPS.
 8.3. Wireshark
 Wireshark permite capturar y analizar los paquetes que circulan por una interfaz de red.
 
