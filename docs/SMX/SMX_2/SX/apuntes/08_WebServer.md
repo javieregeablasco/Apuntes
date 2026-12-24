@@ -342,13 +342,13 @@ schedule: 233h - 7h/w
 
     - Ejemplo:  
     `Content-Type: image/png`  
-    → Indica que el contenido que devuelve el servidor es una imagen PNG.
+    → Indica que el contenido que devuelve el servidor es una imagen en formato `PNG`.
 
 ## 6 - Códigos de estado HTTP
 
 - Cuando el servidor devuelve una respuesta, incluye un código numérico que indica el resultado de la petición.
 
-- Los códigos se agrupan en cinco categorías:
+- Los códigos se agrupan en **cinco categorías**:
 
     |Código|Significado|
     |||
@@ -382,8 +382,6 @@ schedule: 233h - 7h/w
     - **Error 503**: el servicio web está temporalmente indisponible.
     !!! tip ""
         Desde el punto de vista de un técnico de sistemas, interpretar estos códigos ayuda a localizar dónde puede estar el problema.
-
-MDN+1
 
 ## 7 - Métodos HTTP
 
