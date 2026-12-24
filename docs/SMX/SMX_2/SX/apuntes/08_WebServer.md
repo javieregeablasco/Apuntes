@@ -350,8 +350,9 @@ schedule: 233h - 7h/w
 
 - Los códigos se agrupan en cinco categorías:
 
-Código	Significado
-1xx	Información: la petición continúa procesándose.
+|Código|Significado|
+|||
+|1xx|Información: la petición continúa procesándose.|
 2xx	Éxito: la petición se ha realizado correctamente.
 3xx	Redirección: se necesita realizar otra acción para obtener el recurso.
 4xx	Error del cliente: existe un problema en la petición.
