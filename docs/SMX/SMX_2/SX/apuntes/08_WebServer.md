@@ -300,11 +300,198 @@ schedule: 233h - 7h/w
         - En este ejemplo, el servidor ha encontrado el documento solicitado y lo ha enviado al navegador en formato HTML.
 
 ## 5 - Cabeceras HTTP
+
+Las cabeceras (headers) son campos que permiten intercambiar información adicional entre el cliente y el servidor.
+
+Se utilizan para indicar características del contenido, preferencias del cliente, información de la conexión y otras opciones de comunicación.
+
+Podemos clasificarlas según dónde aparecen.
+Cabeceras de petición
+Cabecera	Función
+Host	Indica el nombre del servidor al que nos dirigimos.
+User-Agent	Identifica el navegador o programa cliente.
+Accept	Indica los formatos de contenido que acepta el cliente.
+Accept-Language	Indica los idiomas preferidos.
+Content-Type	Indica el formato de los datos enviados en el cuerpo de la petición.
+Content-Length	Indica el tamaño del cuerpo enviado.
+Cabeceras de respuesta
+Cabecera	Función
+Content-Type	Indica el formato de los datos devueltos.
+Content-Length	Indica el tamaño del contenido enviado.
+Content-Language	Indica el idioma del contenido.
+Cache-Control	Establece instrucciones para almacenar información en caché.
+Server	Puede identificar el software del servidor web.
+Location	Indica una dirección de destino, por ejemplo, en una redirección.
+Tipos de contenido (MIME)
+La cabecera Content-Type permite indicar qué tipo de información se está enviando.
+
+Algunos ejemplos:
+Tipo MIME	Contenido
+text/html	Página HTML
+text/css	Hoja de estilos CSS
+text/plain	Texto sin formato
+image/jpeg	Imagen JPEG
+image/png	Imagen PNG
+application/pdf	Documento PDF
+application/json	Datos JSON
+Por ejemplo:
+Content-Type: image/png
+
+Indica que el contenido que devuelve el servidor es una imagen PNG.
+
+## 6 - Códigos de estado HTTP
+
+Cuando el servidor devuelve una respuesta, incluye un código numérico que indica el resultado de la petición.
+
+Los códigos se agrupan en cinco categorías:
+Código	Significado
+1xx	Información: la petición continúa procesándose.
+2xx	Éxito: la petición se ha realizado correctamente.
+3xx	Redirección: se necesita realizar otra acción para obtener el recurso.
+4xx	Error del cliente: existe un problema en la petición.
+5xx	Error del servidor: el servidor no ha podido completar la petición.
+Códigos más habituales
+Código	Nombre	Significado
+200	OK	La petición se ha realizado correctamente.
+201	Created	Se ha creado un recurso.
+301	Moved Permanently	El recurso se ha trasladado permanentemente.
+302	Found	Redirección temporal.
+304	Not Modified	El recurso no ha cambiado y puede utilizarse la copia almacenada.
+400	Bad Request	La petición contiene errores.
+401	Unauthorized	Se necesita autenticación.
+403	Forbidden	El servidor deniega el acceso.
+404	Not Found	El recurso solicitado no existe o no está disponible.
+500	Internal Server Error	Error interno del servidor.
+502	Bad Gateway	Un servidor intermediario ha recibido una respuesta no válida.
+503	Service Unavailable	El servicio no está disponible temporalmente.
+Ejemplos de diagnóstico
+- Error 404: el servidor funciona, pero no encuentra el recurso solicitado.
+- Error 403: el servidor ha recibido la petición, pero no permite acceder al recurso.
+- Error 500: el servidor ha encontrado un problema al procesar la petición.
+- Error 503: el servicio web está temporalmente indisponible.
+Desde el punto de vista de un técnico de sistemas, interpretar estos códigos ayuda a localizar dónde puede estar el problema.
+
+MDN+1
+
+## 7 - Métodos HTTP
+
+Los métodos HTTP indican qué operación quiere realizar el cliente sobre un recurso del servidor.
+
+Los más habituales son:
+Método	Función	Ejemplo
+GET	Obtener información.	Descargar una página web.
+POST	Enviar información al servidor.	Enviar un formulario.
+PUT	Crear o sustituir un recurso en una dirección determinada.	Actualizar un recurso.
+DELETE	Eliminar un recurso.	Solicitar el borrado de un archivo gestionado por una aplicación.
+HEAD	Obtener las cabeceras sin descargar el cuerpo de la respuesta.	Comprobar información de un recurso.
+OPTIONS	Consultar las opciones de comunicación admitidas.	Consultar los métodos permitidos.
+En la navegación habitual, el método que más utilizamos es GET, ya que normalmente solicitamos información al servidor.
+
+Importante: enviar una petición DELETE no significa que el servidor vaya a borrar directamente un archivo de su disco. El servidor debe tener configurada una aplicación que permita realizar esa operación y comprobar sus permisos.
+
+MDN
+
+## 8 - HTTP y HTTPS
+
+HTTP permite intercambiar información entre un cliente y un servidor, pero por sí solo no cifra los datos transmitidos.
+
+Esto significa que, si utilizamos HTTP sin cifrado, un atacante que consiga interceptar el tráfico podría llegar a leer la información intercambiada.
+
+Para solucionar este problema se utiliza HTTPS.
+
+HTTPS (Hypertext Transfer Protocol Secure) es HTTP protegido mediante TLS (Transport Layer Security).
+
+TLS proporciona principalmente:
+- Confidencialidad: cifra la comunicación para evitar que terceros puedan leerla.
+- Integridad: permite detectar modificaciones de los datos durante la transmisión.
+- Autenticación del servidor: permite comprobar su identidad mediante certificados digitales.
+
+
+HTTP
+Sin cifrado TLS
+La información no está protegida mediante TLS.
+
+
+
+HTTPS
+Con cifrado TLS
+La comunicación está protegida mediante TLS.
+
+
+Por este motivo, actualmente la mayoría de los sitios web utilizan HTTPS.
+
+Como técnicos de sistemas, debemos comprobar que los servidores web ofrecen HTTPS correctamente y que sus certificados digitales son válidos.
+
+## 9 - Herramientas para analizar HTTP
+
+Un técnico de sistemas debe saber comprobar si un servidor web funciona correctamente y analizar las comunicaciones entre clientes y servidores.
+
+Podemos utilizar distintas herramientas.
+8.1. Navegador web
+Los navegadores incluyen herramientas para desarrolladores que permiten observar las peticiones HTTP.
+
+En Firefox:
+1. Abrir una página web.
+2. Pulsar F12.
+3. Seleccionar la pestaña Red (Network).
+4. Recargar la página.
+5. Seleccionar una de las peticiones realizadas.
+Podremos consultar:
+- URL solicitada.
+- Método HTTP.
+- Código de estado.
+- Dirección IP del servidor.
+- Cabeceras de petición.
+- Cabeceras de respuesta.
+- Tiempo de respuesta.
+- Tamaño de los datos transferidos.
+planet.mozilla.org
+
+
+Esta herramienta es especialmente interesante para comprender qué sucede cuando visitamos una página web.
+8.2. cURL
+curl es una herramienta de línea de comandos que permite realizar peticiones HTTP y HTTPS.
+
+Está disponible en Windows, Linux y macOS.
+
+Ejemplo 1. Consultar una página web:
+curl http://example.com
+
+
+Muestra el contenido devuelto por el servidor.
+
+Ejemplo 2. Mostrar las cabeceras de respuesta:
+curl -I https://example.com
+
+
+Permite consultar el código de estado y las cabeceras HTTP sin descargar el cuerpo de la respuesta.
+
+Ejemplo 3. Mostrar información detallada de la comunicación:
+curl -v https://example.com
+
+
+Muestra información sobre la conexión y el intercambio HTTP o HTTPS.
+8.3. Wireshark
+Wireshark permite capturar y analizar los paquetes que circulan por una interfaz de red.
+
+Podemos utilizarlo para estudiar las comunicaciones HTTP.
+habr.com
+
+
+Por ejemplo, podemos utilizar el filtro:
+http
+
+
+Para visualizar los paquetes HTTP que Wireshark reconoce.
+
+En una comunicación HTTPS, el contenido HTTP está cifrado mediante TLS, por lo que normalmente no podremos leer directamente las peticiones y respuestas sin disponer de mecanismos específicos de descifrado.
+
+<!-- https://chatgpt.com/c/6b2b8ddf-9e80-83eb-b4d5-b91e232bf4ee -->
+
 <!-- https://www.youtube.com/watch?v=s6n5Izpw1OI
 
 https://claude.ai/chat/dffbeaea-79ff-3a4a-8f88-8f1251a4f1c2 
 
-https://chatgpt.com/c/6b2b8ddf-9e80-83eb-b4d5-b91e232bf4ee
 
 https://www.youtube.com/watch?v=UFSaK7Pv-aA
 
