@@ -430,20 +430,21 @@ schedule: 233h - 7h/w
 
 - curl es una herramienta de línea de comandos que permite realizar peticiones HTTP y HTTPS.
 
-!!! example "Ejemplo 1. Consultar una página web:"
+!!! example "Ejemplo: Consultar una página web:"
     ```powershell
-    curl http://portal.edu.gva.es/aules/
+    curl "http://portal.edu.gva.es/aules/"
     ```
     ![img](./img_8/img-8-14.png)
 
+!!! example "Ejemplo: Mostrar las cabeceras de respuesta:"
+    ```powershell
+    curl.exe -I "http://portal.edu.gva.es/aules/"
+    ```
+    ![img](./img_8/img-8-15.png){.leftsietecinco}
 
 
 
-Muestra el contenido devuelto por el servidor.
-
-Ejemplo 2. Mostrar las cabeceras de respuesta:
-curl -I https://example.com
-
+PS C:\WINDOWS\system32>
 
 Permite consultar el código de estado y las cabeceras HTTP sin descargar el cuerpo de la respuesta.
 
