@@ -237,7 +237,7 @@ schedule: 233h - 7h/w
     1. **Petición HTTP**: mensaje que envía el cliente al servidor.
     1. **Respuesta HTTP**: mensaje que envía el servidor al cliente.
 
-### 4.1. Petición HTTP
+### 4.1 Petición HTTP
 
 - Una petición HTTP/1.1 contiene:
     1. Una línea inicial que indica el método, el recurso solicitado y la versión HTTP.
@@ -265,7 +265,7 @@ schedule: 233h - 7h/w
         
         - La cabecera Host es especialmente importante porque permite que un mismo servidor web aloje diferentes sitios web utilizando una misma dirección IP.
 
-### 4.2. Respuesta HTTP
+### 4.2 Respuesta HTTP
 
 - Cuando el servidor recibe una petición, devuelve una respuesta.
 
@@ -416,12 +416,15 @@ schedule: 233h - 7h/w
 
 ## 9 - Herramientas para analizar HTTP
 
-Un técnico de sistemas debe saber comprobar si un servidor web funciona correctamente y analizar las comunicaciones entre clientes y servidores.
+- Podemos utilizar distintas herramientas.
 
-Podemos utilizar distintas herramientas.
-8.1. Navegador web
-Los navegadores incluyen herramientas para desarrolladores que permiten observar las peticiones HTTP.
+### 9.1 Navegador web
 
+- Los navegadores incluyen herramientas para desarrolladores que permiten observar las peticiones HTTP.
+
+- Se accede a la herramienta pulsando **F12** y accediendo a **Red**
+
+![img](./img_8/img-8-13.png)
 En Firefox:
 1. Abrir una página web.
 2. Pulsar F12.
