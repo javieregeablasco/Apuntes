@@ -340,18 +340,16 @@ schedule: 233h - 7h/w
         |application/pdf|Documento PDF|
         |application/json|Datos JSON|
 
-    - Ejemplo:
-    ```http
-    Content-Type: image/png
-    ```
+    - Ejemplo:  
+    `Content-Type: image/png`  
     → Indica que el contenido que devuelve el servidor es una imagen PNG.
-
 
 ## 6 - Códigos de estado HTTP
 
-Cuando el servidor devuelve una respuesta, incluye un código numérico que indica el resultado de la petición.
+- Cuando el servidor devuelve una respuesta, incluye un código numérico que indica el resultado de la petición.
 
-Los códigos se agrupan en cinco categorías:
+- Los códigos se agrupan en cinco categorías:
+
 Código	Significado
 1xx	Información: la petición continúa procesándose.
 2xx	Éxito: la petición se ha realizado correctamente.
