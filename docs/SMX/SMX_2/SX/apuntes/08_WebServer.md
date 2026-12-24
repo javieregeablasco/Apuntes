@@ -350,27 +350,31 @@ schedule: 233h - 7h/w
 
 - Los códigos se agrupan en cinco categorías:
 
-|Código|Significado|
-|||
-|1xx|Información: la petición continúa procesándose.|
-2xx	Éxito: la petición se ha realizado correctamente.
-3xx	Redirección: se necesita realizar otra acción para obtener el recurso.
-4xx	Error del cliente: existe un problema en la petición.
-5xx	Error del servidor: el servidor no ha podido completar la petición.
-Códigos más habituales
-Código	Nombre	Significado
-200	OK	La petición se ha realizado correctamente.
-201	Created	Se ha creado un recurso.
-301	Moved Permanently	El recurso se ha trasladado permanentemente.
-302	Found	Redirección temporal.
-304	Not Modified	El recurso no ha cambiado y puede utilizarse la copia almacenada.
-400	Bad Request	La petición contiene errores.
-401	Unauthorized	Se necesita autenticación.
-403	Forbidden	El servidor deniega el acceso.
-404	Not Found	El recurso solicitado no existe o no está disponible.
-500	Internal Server Error	Error interno del servidor.
-502	Bad Gateway	Un servidor intermediario ha recibido una respuesta no válida.
-503	Service Unavailable	El servicio no está disponible temporalmente.
+    |Código|Significado|
+    |||
+    |1xx|Información: la petición continúa procesándose.|
+    |2xx|Éxito: la petición se ha realizado correctamente.|
+    |3xx|Redirección: se necesita realizar otra acción para obtener el recurso.|
+    |4xx|Error del cliente: existe un problema en la petición.|
+    |5xx|Error del servidor: el servidor no ha podido completar la petición.|
+
+- **Códigos más habituales**
+
+    |Código|Nombre|Significado|
+    ||||
+    |200|OK|La petición se ha realizado correctamente.|
+    |201|Created|Se ha creado un recurso.|
+    |301|Moved Permanently|El recurso se ha trasladado permanentemente.|
+    |302|Found|Redirección temporal.|
+    |304|Not Modified|El recurso no ha cambiado y puede utilizarse la copia almacenada.|
+    |400|Bad Request|La petición contiene errores.|
+    |401|Unauthorized|Se necesita autenticación.|
+    |403|Forbidden|El servidor deniega el acceso.|
+    |404|Not Found|El recurso solicitado no existe o no está disponible.|
+    |500|Internal Server Error|Error interno del servidor.|
+    |502|Bad Gateway|Un servidor intermediario ha recibido una respuesta no válida.|
+    |503|Service Unavailable|El servicio no está disponible temporalmente.|
+
 Ejemplos de diagnóstico
 - Error 404: el servidor funciona, pero no encuentra el recurso solicitado.
 - Error 403: el servidor ha recibido la petición, pero no permite acceder al recurso.
