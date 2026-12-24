@@ -385,21 +385,19 @@ schedule: 233h - 7h/w
 
 ## 7 - Métodos HTTP
 
-- Los métodos HTTP indican qué operación quiere realizar el cliente sobre un recurso del servidor.
+- Los **métodos HTTP** indican qué operación **quiere realizar el cliente** sobre un recurso del servidor.
 
 - Los más habituales son:
-|Método|Función|Ejemplo|
-|GET|Obtener información.|Descargar una página web.|
-|POST|Enviar información al servidor.|Enviar un formulario.|
-|PUT|Crear o sustituir un recurso en una dirección determinada.|Actualizar un recurso.|
-|DELETE|Eliminar un recurso.|Consultar las opciones de comunicación admitidas.|Consultar los métodos permitidos.|
+
+    |Método|Función|Ejemplo|
+    ||||
+    |GET|Obtener información.|Descargar una página web.|
+    |POST|Enviar información al servidor.|Enviar un formulario.|
+    |PUT|Crear o sustituir un recurso en una dirección determinada.|Actualizar un recurso.|
+    |DELETE|Eliminar un recurso.|Consultar las opciones de comunicación admitidas.|Consultar los métodos permitidos.|
 
 !!! warning ""
-    En la navegación habitual, el método que más utilizamos es GET, ya que normalmente solicitamos información al servidor.
-
-Importante: enviar una petición DELETE no significa que el servidor vaya a borrar directamente un archivo de su disco. El servidor debe tener configurada una aplicación que permita realizar esa operación y comprobar sus permisos.
-
-MDN
+    En la navegación habitual, el método que más utilizamos es **GET**, ya que normalmente solicitamos información al servidor.
 
 ## 8 - HTTP y HTTPS
 
