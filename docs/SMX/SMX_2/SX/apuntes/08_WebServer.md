@@ -441,12 +441,12 @@ schedule: 233h - 7h/w
     curl.exe -I "http://portal.edu.gva.es/aules/"
     ```
     ![img](./img_8/img-8-15.png){.leftsietecinco}
+    !!! abstract "Explicación de la respuesta"
+        - **HTTP/1.1 307 Temporary Redirect**: El servidor no atiende la petición en texto plano por HTTP, sino que redirige al navegador/cliente de forma temporal.
+        - **Location**: [https://portal.edu.gva.es/aules/](https://portal.edu.gva.es/aules/): Le indica que vuelva a hacer exactamente la misma petición, pero usando HTTPS (conexión cifrada).
+        - **Cache-Control: no-cache y Pragma: no-cache**: Indican que no se guarde esta redirección en caché.
+        - **Connection: close**: Cierra esa conexión HTTP inmediatamente después de enviar la redirección.
 
-
-
-PS C:\WINDOWS\system32>
-
-Permite consultar el código de estado y las cabeceras HTTP sin descargar el cuerpo de la respuesta.
 
 Ejemplo 3. Mostrar información detallada de la comunicación:
 curl -v https://example.com
