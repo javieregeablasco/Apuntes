@@ -375,12 +375,13 @@ schedule: 233h - 7h/w
     |502|Bad Gateway|Un servidor intermediario ha recibido una respuesta no válida.|
     |503|Service Unavailable|El servicio no está disponible temporalmente.|
 
-Ejemplos de diagnóstico
-- Error 404: el servidor funciona, pero no encuentra el recurso solicitado.
-- Error 403: el servidor ha recibido la petición, pero no permite acceder al recurso.
-- Error 500: el servidor ha encontrado un problema al procesar la petición.
-- Error 503: el servicio web está temporalmente indisponible.
-Desde el punto de vista de un técnico de sistemas, interpretar estos códigos ayuda a localizar dónde puede estar el problema.
+!!! example "Ejemplos de diagnóstico"
+    - **Error 404**: el servidor funciona, pero no encuentra el recurso solicitado.
+    - **Error 403**: el servidor ha recibido la petición, pero no permite acceder al recurso.
+    - **Error 500**: el servidor ha encontrado un problema al procesar la petición.
+    - **Error 503**: el servicio web está temporalmente indisponible.
+    !!! tip ""
+        Desde el punto de vista de un técnico de sistemas, interpretar estos códigos ayuda a localizar dónde puede estar el problema.
 
 MDN+1
 
