@@ -330,15 +330,16 @@ schedule: 233h - 7h/w
 !!! tip "Tipos de contenido (MIME)"
     - La cabecera Content-Type permite indicar qué tipo de información se está enviando.
 
-    |Tipo MIME|Contenido|
-    |||
-    |text/html|Página HTML|
-    |text/css|Hoja de estilos CSS|
-    |text/plain|Texto sin formato|
-    |image/jpeg|Imagen JPEG|
-    |image/png|Imagen PNG|
-    |application/pdf|Documento PDF|
-    |application/json|Datos JSON|
+        |Tipo MIME|Contenido|
+        |||
+        |text/html|Página HTML|
+        |text/css|Hoja de estilos CSS|
+        |text/plain|Texto sin formato|
+        |image/jpeg|Imagen JPEG|
+        |image/png|Imagen PNG|
+        |application/pdf|Documento PDF|
+        |application/json|Datos JSON|
+
     - Ejemplo:
     ```http
     Content-Type: image/png
