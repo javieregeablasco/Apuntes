@@ -412,21 +412,7 @@ schedule: 233h - 7h/w
     1. **Integridad**: Permite detectar modificaciones de los datos durante la transmisión.
     1. **Autenticación del servidor**: Permite comprobar su identidad mediante certificados digitales.
 
-
-HTTP
-Sin cifrado TLS
-La información no está protegida mediante TLS.
-
-
-
-HTTPS
-Con cifrado TLS
-La comunicación está protegida mediante TLS.
-
-
-Por este motivo, actualmente la mayoría de los sitios web utilizan HTTPS.
-
-Como técnicos de sistemas, debemos comprobar que los servidores web ofrecen HTTPS correctamente y que sus certificados digitales son válidos.
+- Por este motivo, la mayoría de los sitios web utilizan HTTPS y los propios navegadores alertan sobre los servidores que no aceptan conexiones HTTPS.
 
 ## 9 - Herramientas para analizar HTTP
 
