@@ -424,33 +424,19 @@ schedule: 233h - 7h/w
 
 - Se accede a la herramienta pulsando **F12** y accediendo a **Red**
 
-![img](./img_8/img-8-13.png)
-En Firefox:
-1. Abrir una página web.
-2. Pulsar F12.
-3. Seleccionar la pestaña Red (Network).
-4. Recargar la página.
-5. Seleccionar una de las peticiones realizadas.
-Podremos consultar:
-- URL solicitada.
-- Método HTTP.
-- Código de estado.
-- Dirección IP del servidor.
-- Cabeceras de petición.
-- Cabeceras de respuesta.
-- Tiempo de respuesta.
-- Tamaño de los datos transferidos.
-planet.mozilla.org
+    ![img](./img_8/img-8-13.png)
+
+### 9.2 cURL
+
+- curl es una herramienta de línea de comandos que permite realizar peticiones HTTP y HTTPS.
+
+!!! example "Ejemplo 1. Consultar una página web:"
+    ```powershell
+    curl http://portal.edu.gva.es/aules/
+    ```
+    ![img](./img_8/img-8-14.png)
 
 
-Esta herramienta es especialmente interesante para comprender qué sucede cuando visitamos una página web.
-8.2. cURL
-curl es una herramienta de línea de comandos que permite realizar peticiones HTTP y HTTPS.
-
-Está disponible en Windows, Linux y macOS.
-
-Ejemplo 1. Consultar una página web:
-curl http://example.com
 
 
 Muestra el contenido devuelto por el servidor.
