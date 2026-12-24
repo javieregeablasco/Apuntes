@@ -397,22 +397,20 @@ schedule: 233h - 7h/w
     |DELETE|Eliminar un recurso.|Consultar las opciones de comunicación admitidas.|Consultar los métodos permitidos.|
 
 !!! warning ""
-    En la navegación habitual, el método que más utilizamos es **GET**, ya que normalmente solicitamos información al servidor.
+    En la mayoría de los casos, el método más utilizado es **GET**, ya que normalmente solicitamos información al servidor.
 
 ## 8 - HTTP y HTTPS
 
-HTTP permite intercambiar información entre un cliente y un servidor, pero por sí solo no cifra los datos transmitidos.
+- **HTTP** permite intercambiar información entre un cliente y un servidor, pero resulta tremedamente inseguro al no cifrar los datos transmitidos.
 
-Esto significa que, si utilizamos HTTP sin cifrado, un atacante que consiga interceptar el tráfico podría llegar a leer la información intercambiada.
+- Para solucionar este problema se utiliza **HTTPS**.
 
-Para solucionar este problema se utiliza HTTPS.
+- HTTPS (Hypertext Transfer Protocol Secure) es **HTTP protegido mediante TLS** (Transport Layer Security).
 
-HTTPS (Hypertext Transfer Protocol Secure) es HTTP protegido mediante TLS (Transport Layer Security).
-
-TLS proporciona principalmente:
-- Confidencialidad: cifra la comunicación para evitar que terceros puedan leerla.
-- Integridad: permite detectar modificaciones de los datos durante la transmisión.
-- Autenticación del servidor: permite comprobar su identidad mediante certificados digitales.
+- TLS proporciona principalmente:
+    1. **Confidencialidad**: Cifra la comunicación para evitar que terceros puedan leerla.
+    1. **Integridad**: Permite detectar modificaciones de los datos durante la transmisión.
+    1. **Autenticación del servidor**: Permite comprobar su identidad mediante certificados digitales.
 
 
 HTTP
