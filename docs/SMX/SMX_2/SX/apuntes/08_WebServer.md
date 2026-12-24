@@ -405,9 +405,9 @@ schedule: 233h - 7h/w
 
 - Para solucionar este problema se utiliza **HTTPS**.
 
-- HTTPS (Hypertext Transfer Protocol Secure) es **HTTP protegido mediante TLS** (Transport Layer Security).
+- **HTTPS** (Hypertext Transfer Protocol Secure) es **HTTP protegido mediante TLS** (Transport Layer Security).
 
-- TLS proporciona principalmente:
+- **TLS** proporciona principalmente:
     1. **Confidencialidad**: Cifra la comunicación para evitar que terceros puedan leerla.
     1. **Integridad**: Permite detectar modificaciones de los datos durante la transmisión.
     1. **Autenticación del servidor**: Permite comprobar su identidad mediante certificados digitales.
@@ -424,7 +424,7 @@ schedule: 233h - 7h/w
 
 - Se accede a la herramienta pulsando **F12** y accediendo a **Red**
 
-    ![img](./img_8/img-8-13.png)
+    ![img](./img_8/img-8-13.png){.marco}
 
 ### 9.2 cURL
 
