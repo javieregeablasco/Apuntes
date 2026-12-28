@@ -401,18 +401,87 @@ schedule: 233h - 7h/w
 
 ## 8 - HTTP y HTTPS
 
+<!-- https://robertheaton.com/2014/03/27/how-does-https-actually-work/ -->
+<!-- https://www.geeksforgeeks.org/html/explain-working-of-https/ -->
+<!-- https://certcontrol.pro/blog/https-explained.html -->
+<!-- https://anushadasari.medium.com/the-https-protocol-explained-under-the-hood-c7bd9f9aaa7b -->
+
 - **HTTP** permite intercambiar información entre un cliente y un servidor, pero resulta tremedamente inseguro al no cifrar los datos transmitidos.
 
 - Para solucionar este problema se utiliza **HTTPS**.
 
-- **HTTPS** (Hypertext Transfer Protocol Secure) es **HTTP protegido mediante TLS** (Transport Layer Security).
-
-- **TLS** proporciona principalmente:
-    1. **Confidencialidad**: Cifra la comunicación para evitar que terceros puedan leerla.
-    1. **Integridad**: Permite detectar modificaciones de los datos durante la transmisión.
-    1. **Autenticación del servidor**: Permite comprobar su identidad mediante certificados digitales.
+- El protocolo **HTTPS** combina el sistema HTTP tradicional con una capa de cifrado **TLS** para garantizar la **confidencialidad**, la **integridad** de los datos en tránsito y la **identidad** del servidor mediante **certificados digitales**.
 
 - Por este motivo, la mayoría de los sitios web utilizan HTTPS y los propios navegadores alertan sobre los servidores que no aceptan conexiones HTTPS.
+
+    !!! warning ""
+        Aunque la información mostrada por navegador asegure que **la conexión es segura**, eso no implica que el sitio web sea legítimo, carezca de programas maliciosos o maneje la información de forma segura en sus servidores.  
+        ![img](./img_8/img-8-17.png){.sietecinco .marco .margintop10}
+
+### 8.1 Conceptos clave de HTTPS
+
+!!! tip "Conceptos Clave de HTTPS"
+    1. **HTTPS** (**HyperText Transfer Protocol Secure**) es la **versión segura** del protocolo HTTP tradicional, la cual transmite la información cifrada mediante el protocolo **TLS** (Transport Layer Security, el sucesor de SSL).
+    1. A diferencia de HTTP, que envía los datos en texto plano mediante el **puerto 80**, HTTPS opera a través del **puerto 443** protegiendo la comunicación entre el navegador y el servidor.
+
+!!! abstract "Funcionamiento de HTTPS"
+    ![img](./img_8/img-8-18.png){.cien .marco .margintop10 .marginbottom20}
+
+    !!! tip ":one: - Conexión TCP:"
+        - Cliente y servidor abren la conexión mediante el intercambio **SYN, SYN + ACK y ACK**. En esta fase todavía no hay cifrado.
+
+    !!! tip ":two: - Saludo y acuerdo de claves:"
+        - El cliente envía un **ClientHello** con las versiones de TLS y los conjuntos de cifrado (*cipher suites*) que admite, un número aleatorio y su **clave pública efímera**.
+        - El servidor responde con un **ServerHello**, en el que elige la versión y el conjunto de cifrado, y aporta su propio número aleatorio y su **clave pública efímera**.
+        - Mediante **(EC)DHE**, cada parte calcula por separado el mismo secreto compartido y deriva de él las claves de sesión. Estas claves **nunca viajan por la red**.
+
+    !!! tip ":three: - Autenticación del servidor:"
+        - El servidor envía, ya cifrados, su **certificado digital**, que contiene el dominio, su **clave pública** y la firma de una Autoridad de Certificación (CA).
+        - Con **CertificateVerify**, el servidor firma los datos de la negociación y demuestra que posee la **clave privada** correspondiente.
+        - El navegador comprueba la cadena de confianza hasta una CA reconocida, el dominio, las fechas de validez y las firmas.
+        - Ambas partes envían un mensaje **Finished** para confirmar que la negociación no ha sido alterada.
+
+    !!! tip ":four: - Transferencia de datos:"
+        - HTTPS combina criptografía **asimétrica** (para autenticar y acordar claves) y cifrado **simétrico** (para proteger los datos).
+        - Las peticiones y respuestas HTTP viajan cifradas con algoritmos como **AES-GCM** o **ChaCha20-Poly1305**, que además detectan cualquier modificación.
+
+### 8.2 Ejemplo de conexión sobre TLSv1.3
+
+!!! example "Ejemplo de conexión sobre TLSv1.3"
+    - Si ejecutamos el comando:
+    ```powershell
+    & "C:\Program Files\Git\usr\bin\openssl.exe" s_client -connect www.google.com:443 -tls1_3 -brief
+    ```
+    - Veremos lo siguiente:
+    ![img](./img_8/img-8-19.png){.cien .marginbottom20 .margintop10}
+    - La conexión ha funcionado: se ha negociado TLS 1.3 y el certificado es válido.
+
+        |Línea|Qué significa|Paso de la imagen|
+        |||:-:|
+        |Protocol version: **TLSv1.3**|La versión usada|2|
+        |Negotiated TLS1.3 group:<br>**X25519MLKEM768**|Cómo se ha acordado el secreto compartido|2|
+        |Peer certificate: **CN=www.google.com**|El certificado que presenta el servidor|3|
+        |Signature type:<br>**ecdsa_secp256r1_sha256**|La firma de CertificateVerify, con la que el servidor demuestra que tiene la clave privada|3|
+        |Verification: OK|La cadena de confianza se ha validado|3|
+        |Ciphersuite:<br>**TLS_AES_256_GCM_SHA384**|AES-256-GCM cifra los datos y SHA-384 se usa al derivar las claves|4|
+
+### 8.3 Resumen: Diferencias rápidas entre HTTP y HTTPS
+
+| Propiedad                  | HTTP                            | HTTPS                                |
+| -------------------------- | ------------------------------- |  |
+| **Puerto predeterminado**  | 80                         | 443                             |
+| **Cifrado**                | Ninguno (texto plano) | TLS / SSL                       |
+| **Alteración de datos**    | Posible sin detección      | Detectada inmediatamente        |
+| **Identidad del servidor** | No verificada         | Verificada mediante certificado |
+
+### 8.4 Lo que HTTPS NO garantiza
+
+- El icono del candado en la barra de direcciones suele malinterpretarse:
+
+- **No garantiza la honestidad del sitio:** Un sitio de *phishing* o estafa puede obtener y utilizar un certificado HTTPS totalmente válido.
+- **No garantiza la seguridad del servidor:** HTTPS protege el transporte de datos, pero no evita fallos de seguridad internos como inyección SQL o contraseñas débiles en el servidor.
+- **No garantiza la ausencia de malware:** Se pueden descargar archivos maliciosos de forma totalmente cifrada a través de HTTPS.
+- **No protege los datos tras su llegada al servidor:** Solo asegura la información en tránsito, no la forma en que el servidor almacena o gestiona la información después.
 
 ## 9 - Herramientas para analizar HTTP
 
@@ -457,23 +526,13 @@ schedule: 233h - 7h/w
         - **Petición enviada (>)**: Un GET /aules/ HTTP/1.1 con cabecera Host: portal.edu.gva.es y curl/8.23.0.
         - **Respuesta recibida (<)**: HTTP/1.1 307 Temporary Redirect apuntando con Location: a [https://portal.edu.gva.es/aules/](https://portal.edu.gva.es/aules/), y cierre inmediato de la conexión.
 
+### 9.3 Wireshark
 
-## HASTA AQUI
+- Wireshark permite capturar y analizar los paquetes que circulan por una interfaz de red.
 
-8.3. Wireshark
-Wireshark permite capturar y analizar los paquetes que circulan por una interfaz de red.
+- Podemos utilizarlo para estudiar las comunicaciones HTTP.
 
-Podemos utilizarlo para estudiar las comunicaciones HTTP.
-habr.com
-
-
-Por ejemplo, podemos utilizar el filtro:
-http
-
-
-Para visualizar los paquetes HTTP que Wireshark reconoce.
-
-En una comunicación HTTPS, el contenido HTTP está cifrado mediante TLS, por lo que normalmente no podremos leer directamente las peticiones y respuestas sin disponer de mecanismos específicos de descifrado.
+- En una comunicación HTTPS, el contenido HTTP está cifrado mediante TLS, por lo que normalmente no podremos leer directamente las peticiones y respuestas sin disponer de mecanismos específicos de descifrado.
 
 <!-- https://chatgpt.com/c/6b2b8ddf-9e80-83eb-b4d5-b91e232bf4ee -->
 
