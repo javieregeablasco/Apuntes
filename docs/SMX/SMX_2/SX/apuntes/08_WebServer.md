@@ -534,6 +534,37 @@ schedule: 233h - 7h/w
 
 - En una comunicación HTTPS, el contenido HTTP está cifrado mediante TLS, por lo que normalmente no podremos leer directamente las peticiones y respuestas sin disponer de mecanismos específicos de descifrado.
 
+## 10 - Servidor HTTP Apache 2.4
+
+- [**Apache HTTP Server**](https://httpd.apache.org/docs/2.4/), conocido como `Apache` o `httpd`, es un servidor web de código abierto mantenido por la **Apache Software Foundation**.
+- Nació en 1995 y es una de las piezas clásicas de Internet, incluida la pila LAMP (Linux, Apache, MySQL y PHP).
+- Su función básica es recibir peticiones HTTP o HTTPS de los clientes, como un navegador, y devolver una respuesta.
+-  Puede ser un archivo estático (HTML, imágenes, CSS) o contenido generado por una aplicación.
+- Sus principales características son:
+    1. **Arquitectura modular**: se activan solo las funciones necesarias, como mod_ssl, mod_rewrite o mod_proxy.
+    1. **Multiplataforma**: funciona en Linux, otros sistemas tipo Unix y Windows.
+    1. **Sitios virtuales**: un mismo servidor puede alojar varios sitios web.
+    1. **Seguridad**: admite HTTPS con TLS, autenticación y control de acceso.
+
+### 10.1  Qué es un servidor web
+
+- Un servidor web es **un programa** que espera peticiones de los clientes y les responde con recursos: páginas, imágenes, datos u otros archivos.
+- El término también se usa para la máquina que ejecuta ese programa.
+- El modelo es **cliente-servidor**: el cliente (normalmente un navegador) inicia la comunicación y el servidor contesta. 
+- Por defecto se usa el puerto 80 para HTTP y el 443 para HTTPS.
+
+
+1.  Funcionamiento de un servidor web y del protocolo HTTP
+2.  Instalación en Linux y Windows
+3.  Estructura de archivos y configuración básica
+4.  Módulos y MPM
+5.  Sitios virtuales
+6.  HTTPS y certificados TLS
+7.  Control de acceso y autenticación
+8.  Proxy inverso y rendimiento
+9.  Registros, diagnóstico y seguridad
+
+
 <!-- https://chatgpt.com/c/6b2b8ddf-9e80-83eb-b4d5-b91e232bf4ee -->
 
 <!-- https://www.youtube.com/watch?v=s6n5Izpw1OI
